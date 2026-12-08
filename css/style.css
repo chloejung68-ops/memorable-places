@@ -13,7 +13,7 @@
   --title: #3b7cb0;       /* post titles */
   --teal: #23806f;        /* dates and little headings */
   --post: #d7ecfb;        /* light blue post boxes */
-  --soft: #bfe1f8;        /* tabs, chips */
+  --soft: #bfe1f8;        /* tabs and buttons */
   --cream: #f7fbff;       /* cards inside posts */
   --line: #a9d3f2;        /* blue borders */
   --muted: #6a8aa3;
@@ -271,50 +271,6 @@ button {
 
 .keep-reading:hover {
   text-decoration: underline;
-}
-
-
-/* --- Home page: filter + sort box --- */
-
-.trips-head .post-text {
-  margin-top: 4px;
-}
-
-.trips-controls {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
-  margin-top: 16px;
-}
-
-/* Region filter chips: all / asia / europe */
-.chips {
-  display: flex;
-  gap: 8px;
-}
-
-.chip,
-.sort-btn {
-  padding: 4px 18px;
-  border: 2px solid #fff;
-  border-radius: 999px;
-  background-color: var(--soft);
-  color: var(--navy);
-  font-family: var(--hand-font);
-  font-size: 18px;
-}
-
-.chip.active {
-  background-color: var(--navy);
-  color: #fff;
-}
-
-.trips-count {
-  margin-top: 10px;
-  color: var(--muted);
-  font-size: 14px;
-  font-style: italic;
 }
 
 
@@ -858,7 +814,7 @@ button {
   font-size: 15px;
 }
 
-/* Used by the filter tabs and region chips to hide things */
+/* Used by the filter tabs to hide a section */
 .hidden {
   display: none;
 }

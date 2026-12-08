@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Pacifico&family=Patrick+Hand&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=13">
+  <link rel="stylesheet" href="css/style.css?v=14">
 </head>
 <body>
   <!-- Lets keyboard users jump past the menu -->
@@ -47,24 +47,9 @@
     <main class="blog-main" id="main">
       <!-- trips: one blog post per trip -->
       <section id="trips">
-        <div class="post trips-head">
-          <h2 class="post-title"><span aria-hidden="true">⊹ .</span> my trips <span aria-hidden="true">⊹</span></h2>
-          <p class="post-text">Click a trip to see the places, food and photos.</p>
-          <div class="trips-controls">
-            <!-- Region filter (script.js hides posts that don't match) -->
-            <div class="chips">
-              <button class="chip active" aria-pressed="true" data-region="all">all</button>
-              <button class="chip" aria-pressed="false" data-region="asia">asia</button>
-              <button class="chip" aria-pressed="false" data-region="europe">europe</button>
-            </div>
-            <!-- Sort button (script.js reorders the posts by data-date) -->
-            <button class="sort-btn" id="sort-btn">Newest first</button>
-          </div>
-          <p class="trips-count" id="trips-count" aria-live="polite">Showing 5 trips</p>
-        </div>
-
-        <div class="trip-grid" id="trip-grid">
-          <article class="trip-card" data-region="asia" data-date="2024-10">
+        <h2 class="visually-hidden">My trips</h2>
+        <div class="trip-grid">
+          <article class="trip-card">
             <p class="post-date">October 2024</p>
             <div class="post">
               <h3 class="post-title"><span aria-hidden="true">⊹ .</span> <a class="trip-name" href="seoul.html">Seoul</a> <span aria-hidden="true">⊹</span></h3>
@@ -74,7 +59,7 @@
               <a class="keep-reading" href="seoul.html">keep reading :) &gt;&gt;</a>
             </div>
           </article>
-          <article class="trip-card" data-region="europe" data-date="2024-07">
+          <article class="trip-card">
             <p class="post-date">July 2024</p>
             <div class="post">
               <h3 class="post-title"><span aria-hidden="true">⊹ .</span> <a class="trip-name" href="switzerland.html">Switzerland</a> <span aria-hidden="true">⊹</span></h3>
@@ -84,7 +69,7 @@
               <a class="keep-reading" href="switzerland.html">keep reading :) &gt;&gt;</a>
             </div>
           </article>
-          <article class="trip-card" data-region="asia" data-date="2023-04">
+          <article class="trip-card">
             <p class="post-date">April 2023</p>
             <div class="post">
               <h3 class="post-title"><span aria-hidden="true">⊹ .</span> <a class="trip-name" href="tokyo.html">Tokyo</a> <span aria-hidden="true">⊹</span></h3>
@@ -94,7 +79,7 @@
               <a class="keep-reading" href="tokyo.html">keep reading :) &gt;&gt;</a>
             </div>
           </article>
-          <article class="trip-card" data-region="europe" data-date="2022-09">
+          <article class="trip-card">
             <p class="post-date">September 2022</p>
             <div class="post">
               <h3 class="post-title"><span aria-hidden="true">⊹ .</span> <a class="trip-name" href="sicily.html">Sicily</a> <span aria-hidden="true">⊹</span></h3>
@@ -104,13 +89,13 @@
               <a class="keep-reading" href="sicily.html">keep reading :) &gt;&gt;</a>
             </div>
           </article>
-          <article class="trip-card" data-region="asia" data-date="2019-05">
+          <article class="trip-card">
             <p class="post-date">May 2019</p>
             <div class="post">
               <h3 class="post-title"><span aria-hidden="true">⊹ .</span> <a class="trip-name" href="beijing.html">Beijing</a> <span aria-hidden="true">⊹</span></h3>
               <img class="post-photo" src="img/china/china-01.jpg" alt="Selfie with a friend on the Great Wall">
-              <p class="post-text">My first big solo trip! Great Wall, old alleys, and so many dumplings.</p>
-              <p class="post-meta"><img class="flag" src="img/flags/cn.svg" alt=""> China · 5 days · solo trip</p>
+              <p class="post-text">A bit of everything: some days solo, some with family, some with friends. Great Wall, old alleys, and so many dumplings.</p>
+              <p class="post-meta"><img class="flag" src="img/flags/cn.svg" alt=""> China · 5 days · solo, family &amp; friends</p>
               <a class="keep-reading" href="beijing.html">keep reading :) &gt;&gt;</a>
             </div>
           </article>
@@ -141,6 +126,6 @@
     <p>Memorable Places · SI 539 final project · all photos are mine</p>
   </footer>
 
-  <script src="js/script.js?v=13"></script>
+  <script src="js/script.js?v=14"></script>
 </body>
 </html>

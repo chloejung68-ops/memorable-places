@@ -15,19 +15,17 @@ Live site: https://chloejung68-ops.github.io/memorable-places/
 
 ## What the JavaScript does
 
-1. Home page posts can be filtered by region (All / Asia / Europe). It also shows how many trips are showing, and there's a button to sort newest or oldest first.
-2. Photo gallery with thumbnails, prev/next buttons, and the left/right arrow keys.
-3. "Add your photo" lets you pick an image from your computer and adds it to the gallery (it goes away when you reload).
-4. Tabs to show only Places, Food or Photos.
-5. Heart buttons. They're saved in localStorage so they stay red after you reload.
-6. Share button copies the page link.
-7. Clicking any photo opens it bigger (lightbox). Close it with the x, by clicking outside, or with Esc.
+1. Photo gallery with thumbnails, prev/next buttons, and the left/right arrow keys.
+2. "Add your photo" lets you pick an image from your computer and adds it to the gallery (it goes away when you reload).
+3. Tabs to show only Places, Food or Photos.
+4. Heart buttons. They're saved in localStorage so they stay red after you reload.
+5. Share button copies the page link.
+6. Clicking any photo opens it bigger (lightbox). Close it with the x, by clicking outside, or with Esc.
 
 ## Stuff that goes beyond what we did in class
 
 <!-- Edit this list so it matches what was actually new for you. -->
 - Turning my own Figma file into a multi-page site and matching the spacing, colors and fonts
-- Sorting elements with `Array.from()`, `sort()` and `localeCompare()`, then moving them with `appendChild()`
 - `localStorage` for the likes
 - `URL.createObjectURL()` to show a photo picked with `<input type="file">`
 - `navigator.clipboard.writeText()` for the share button
@@ -44,7 +42,7 @@ Live site: https://chloejung68-ops.github.io/memorable-places/
 4. The HTML validator complained that `<figcaption>` was in the middle of a `<figure>`. It has to be the first or last child, so I moved it to the end.
 5. The lightbox wouldn't hide. `.lightbox { display: flex; }` comes after `.hidden { display: none; }` in the CSS so it was winning. Added a `.lightbox.hidden` rule.
 6. Photos straight from my phone were 3-4 MB each. Resized them to 1600px wide (about 0.5 MB).
-7. My first home page had a dotted world map with pins. It was annoying to use: on smaller screens you had to scroll it sideways and the pins were tiny. I replaced it with trip cards that go from 3 columns to 2 to 1, and moved the region filter over to the cards.
+7. My first home page had a dotted world map with pins. It was annoying to use: on smaller screens you had to scroll it sideways and the pins were tiny. I replaced it with simple blog posts, one per trip, that stack nicely on any screen size.
 
 ## Validation
 
