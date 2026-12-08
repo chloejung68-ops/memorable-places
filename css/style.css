@@ -963,12 +963,6 @@ button {
   color: var(--text-subtle);
 }
 
-/* Empty slot: small gray picture icon + "Photo 1" */
-.photo .placeholder-icon {
-  width: 32px;
-  height: 32px;
-}
-
 .photo.tall {
   grid-row: span 2;
 }
@@ -1037,11 +1031,6 @@ button {
 /* Clickable photos in the camera roll open the big viewer */
 .photo > img {
   cursor: zoom-in;
-}
-
-/* "Photo 1" text inside an empty slot */
-.photo-label {
-  font-size: 15px;
 }
 
 /* ---------- Big photo viewer (lightbox) ---------- */

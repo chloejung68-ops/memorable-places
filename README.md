@@ -15,8 +15,7 @@ plain **HTML, CSS and JavaScript** (no frameworks, no build tools).
 |------|---------------|
 | `index.html` | Hero and a dotted map of Europe & Asia with a pin for every trip |
 | `tokyo.html` | Tokyo trip: gallery, places, food, and **my own photos from Japan** |
-| `seoul.html`, `beijing.html`, `switzerland.html` | Same layout with **my own photos from Korea, China and Switzerland** |
-| `sicily.html` | Same layout (camera roll left empty, like the design) |
+| `seoul.html`, `beijing.html`, `sicily.html`, `switzerland.html` | Same layout with **my own photos from Korea, China, Sicily and Switzerland** |
 
 ## Features (what the JavaScript does)
 
@@ -73,7 +72,7 @@ plain **HTML, CSS and JavaScript** (no frameworks, no build tools).
 
 ## Credits
 
-- Design, trip notes, and Japan, Korea, China & Switzerland photos: my own.
+- Design, trip notes, and Japan, Korea, China, Sicily & Switzerland photos: my own.
 - Place and food images: from my Figma design file.
 - Font: [Inter](https://fonts.google.com/specimen/Inter) from Google Fonts.
 - Tools: Figma, VS Code, Chrome DevTools, W3C validators, GitHub Pages.
@@ -87,5 +86,5 @@ memorable-places/
 ├── tokyo.html, seoul.html, beijing.html, sicily.html, switzerland.html
 ├── css/style.css
 ├── js/script.js
-└── img/ (icons, flags, food, places, japan, korea, china, swiss, dot-map.png)
+└── img/ (icons, flags, food, places, japan, korea, china, sicily, swiss, dot-map.png)
 ```
