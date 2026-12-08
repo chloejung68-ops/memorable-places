@@ -979,15 +979,6 @@ button {
   object-fit: cover;
 }
 
-/* Extra photos stay hidden until "View all photos" is clicked */
-.photo.extra {
-  display: none;
-}
-
-.photo-grid.show-all .photo.extra {
-  display: flex;
-}
-
 .caption {
   position: absolute;
   left: 16px;
@@ -1001,12 +992,6 @@ button {
   color: var(--text);
   font-size: 12px;
   font-weight: 500;
-}
-
-.view-all {
-  border: none;
-  background: none;
-  font-size: 15px;
 }
 
 /* "Next trip" banner at the bottom */

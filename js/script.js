@@ -10,7 +10,7 @@
 //   4. City: filter tabs
 //   5. City: like buttons (remembered with localStorage)
 //   6. City: share button (copies the link)
-//   7. City: "View all photos" + big photo viewer (lightbox)
+//   7. City: big photo viewer (lightbox)
 // =========================================================
 
 
@@ -360,27 +360,7 @@ if (shareButton) {
 }
 
 
-// ---------- 7. CITY: "View all photos" in the camera roll ----------
-
-const viewAllButton = document.querySelector("#view-all");
-const photoGrid = document.querySelector(".photo-grid");
-
-if (viewAllButton && photoGrid) {
-  const label = viewAllButton.querySelector("span");
-
-  viewAllButton.addEventListener("click", function () {
-    photoGrid.classList.toggle("show-all");
-
-    if (photoGrid.classList.contains("show-all")) {
-      label.textContent = "Show fewer photos";
-    } else {
-      label.textContent = "View all photos";
-    }
-  });
-}
-
-
-// ---------- CITY: big photo viewer (lightbox) ----------
+// ---------- 7. CITY: big photo viewer (lightbox) ----------
 
 const lightbox = document.querySelector("#lightbox");
 

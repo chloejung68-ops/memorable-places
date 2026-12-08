@@ -27,7 +27,7 @@ plain **HTML, CSS and JavaScript** (no frameworks, no build tools).
 5. **Filter tabs**: show only Places, Food, or Photos.
 6. **Like buttons** that are **remembered with `localStorage`**, so hearts stay red after a reload.
 7. **Share button**: copies the page link to the clipboard.
-8. **"View all photos"** shows the extra photos from each trip, and any photo opens in a **big photo viewer (lightbox)** that closes with ×, a click outside, or Esc.
+8. **Camera roll**: every trip photo is shown in a grid, and any photo opens in a **big photo viewer (lightbox)** that closes with ×, a click outside, or Esc.
 
 ## What goes beyond what we did in class
 
