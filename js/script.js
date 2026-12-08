@@ -1,20 +1,9 @@
-// =========================================================
-// Memorable Places — script.js
-// Small interactions for the home page and the city pages.
-// Every block first checks that its elements exist on the
-// current page, so this one file works on all pages.
-//
-//   1. Search box (every page)
-//   2. Home: trip cards (region filter + sort)
-//   3. City: photo gallery + "Add your photo"
-//   4. City: filter tabs
-//   5. City: like buttons (remembered with localStorage)
-//   6. City: share button (copies the link)
-//   7. City: big photo viewer (lightbox)
-// =========================================================
+// Memorable Places - script.js
+// I use one js file for all the pages, so every part checks
+// if its elements are on the page before doing anything.
 
 
-// ---------- 1. Search box (every page) ----------
+// --- Search box (every page) ---
 
 // Words people might type, and the page each one opens
 const searchPages = {
@@ -49,7 +38,7 @@ if (searchForm) {
     } else if (searchPages[words]) {
       window.location.href = searchPages[words];
     } else {
-      searchMessage.textContent = "No trip to “" + searchInput.value + "” yet";
+      searchMessage.textContent = "No trip to \"" + searchInput.value + "\" yet";
     }
   });
 
@@ -60,7 +49,7 @@ if (searchForm) {
 }
 
 
-// ---------- 2. HOME: trip cards ----------
+// --- home: trip cards ---
 
 const tripGrid = document.querySelector("#trip-grid");
 const tripCards = document.querySelectorAll(".trip-card");
@@ -84,7 +73,7 @@ function updateCount(region) {
 }
 
 
-// ---------- HOME: region filter chips (All / Asia / Europe) ----------
+// --- home: region filter chips (All / Asia / Europe) ---
 
 const chips = document.querySelectorAll(".chip");
 
@@ -114,7 +103,7 @@ for (const chip of chips) {
 }
 
 
-// ---------- HOME: sort button (newest first / oldest first) ----------
+// --- home: sort button (newest first / oldest first) ---
 
 const sortButton = document.querySelector("#sort-btn");
 let newestFirst = true;
@@ -147,7 +136,7 @@ if (sortButton && tripGrid) {
 }
 
 
-// ---------- 3. CITY: hero photo gallery ----------
+// --- city page: hero photo gallery ---
 
 const mainPhoto = document.querySelector("#main-photo");
 const photoCount = document.querySelector("#photo-count");
@@ -218,7 +207,7 @@ if (mainPhoto) {
 }
 
 
-// ---------- CITY: "Add your photo" ----------
+// --- city page: "Add your photo" ---
 
 const addPhotoInput = document.querySelector("#add-photo-input");
 
@@ -252,7 +241,7 @@ if (addPhotoInput) {
 }
 
 
-// ---------- 4. CITY: filter tabs (All / Places / Food / Photos) ----------
+// --- city page: filter tabs (All / Places / Food / Photos) ---
 
 const tabs = document.querySelectorAll(".tab");
 const sections = document.querySelectorAll("[data-section]");
@@ -280,7 +269,7 @@ for (const tab of tabs) {
 }
 
 
-// ---------- 5. CITY: heart (like) buttons ----------
+// --- city page: heart (like) buttons ---
 // localStorage keeps small pieces of text in the browser,
 // so the hearts are still red after a reload or on the next visit.
 
@@ -319,7 +308,7 @@ for (const button of likeButtons) {
 }
 
 
-// ---------- 6. CITY: share button ----------
+// --- city page: share button ---
 
 const shareButton = document.querySelector("#share-btn");
 
@@ -333,7 +322,7 @@ if (shareButton) {
         shareMessage.textContent = "Link copied!";
       })
       .catch(function () {
-        shareMessage.textContent = "Couldn’t copy — use the address bar";
+        shareMessage.textContent = "Couldn't copy, use the address bar";
       });
 
     // Hide the message again after 2 seconds
@@ -344,7 +333,7 @@ if (shareButton) {
 }
 
 
-// ---------- 7. CITY: big photo viewer (lightbox) ----------
+// --- city page: big photo viewer (lightbox) ---
 
 const lightbox = document.querySelector("#lightbox");
 

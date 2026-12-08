@@ -8,13 +8,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=7">
+  <link rel="stylesheet" href="css/style.css?v=8">
 </head>
 <body>
   <!-- Lets keyboard users jump past the menu -->
   <a class="skip-link" href="#main">Skip to main content</a>
 
-  <!-- ===== Navigation ===== -->
+  <!-- navigation -->
   <header class="nav">
     <a class="logo" href="index.html">
       <span class="logo-mark"><img src="img/icons/logo-pin.svg" alt="" width="20" height="20"></span>
@@ -41,25 +41,22 @@
   </header>
 
   <main id="main">
-    <!-- ===== Hero ===== -->
+    <!-- hero -->
     <section class="home-hero">
-      <p class="badge">
-        <img src="img/icons/sparkle.svg" alt="" width="16" height="16">
-        5 cities · 5 countries · 2019 – 2024
-      </p>
+      <p class="badge">5 trips · 2019 to 2024</p>
       <h1 class="home-title">Memorable Places</h1>
       <p class="home-intro">
-        A little archive of the cities I’ve wandered —<br>
-        the spots I loved, the food I still crave, and notes for next time.
+        My travel journal for the places I keep talking about.<br>
+        Where I went, what I ate, and way too many photos.
       </p>
     </section>
 
-    <!-- ===== My trips (one card per city) ===== -->
+    <!-- my trips (one card per city) -->
     <section class="container trips" id="trips">
       <div class="trips-head">
         <div>
-          <h2 class="section-title">Where I’ve been</h2>
-          <p class="section-sub">Pick a trip to see the places, food and photos.</p>
+          <h2 class="section-title">Where I've been</h2>
+          <p class="section-sub">Click a trip to see more.</p>
         </div>
         <div class="trips-controls">
           <!-- Region filter (script.js hides cards that don't match) -->
@@ -77,17 +74,17 @@
 
       <div class="trip-grid" id="trip-grid">
         <a class="trip-card" href="seoul.html" data-region="asia" data-date="2024-10">
-          <img class="trip-photo" src="img/korea/korea-04.jpg" alt="A ‘Be quiet’ sign over hanok rooftops in Bukchon">
+          <img class="trip-photo" src="img/korea/korea-04.jpg" alt="A 'Be quiet' sign over hanok rooftops in Bukchon">
           <div class="trip-body">
             <p class="trip-country"><img class="flag" src="img/flags/kr.svg" alt=""> South Korea · Asia</p>
             <h3 class="trip-name">Seoul</h3>
-            <p class="trip-desc">Four crisp autumn days of palace walks, hanok alleys and street food at midnight.</p>
+            <p class="trip-desc">4 days in Seoul with my family. We walked a lot and ate even more.</p>
             <p class="trip-meta">
               <span><img src="img/icons/calendar.svg" alt="" width="16" height="16"> Oct 2024</span>
               <span><img src="img/icons/clock-gray.svg" alt="" width="16" height="16"> 4 days</span>
               <span><img src="img/icons/heart-blue.svg" alt="" width="16" height="16"> With family</span>
             </p>
-            <span class="trip-link">Open my trip <img src="img/icons/arrow-right-blue.svg" alt="" width="16" height="16"></span>
+            <span class="trip-link">See trip <img src="img/icons/arrow-right-blue.svg" alt="" width="16" height="16"></span>
           </div>
         </a>
         <a class="trip-card" href="switzerland.html" data-region="europe" data-date="2024-07">
@@ -95,13 +92,13 @@
           <div class="trip-body">
             <p class="trip-country"><img class="flag" src="img/flags/ch.svg" alt=""> Switzerland · Europe</p>
             <h3 class="trip-name">Switzerland</h3>
-            <p class="trip-desc">Eight days chasing alpine views by train — and eating way too much cheese.</p>
+            <p class="trip-desc">Took trains all over the Alps with friends. Every view looked fake.</p>
             <p class="trip-meta">
               <span><img src="img/icons/calendar.svg" alt="" width="16" height="16"> Jul 2024</span>
               <span><img src="img/icons/clock-gray.svg" alt="" width="16" height="16"> 8 days</span>
               <span><img src="img/icons/heart-blue.svg" alt="" width="16" height="16"> With friends</span>
             </p>
-            <span class="trip-link">Open my trip <img src="img/icons/arrow-right-blue.svg" alt="" width="16" height="16"></span>
+            <span class="trip-link">See trip <img src="img/icons/arrow-right-blue.svg" alt="" width="16" height="16"></span>
           </div>
         </a>
         <a class="trip-card" href="tokyo.html" data-region="asia" data-date="2023-04">
@@ -109,13 +106,13 @@
           <div class="trip-body">
             <p class="trip-country"><img class="flag" src="img/flags/jp.svg" alt=""> Japan · Asia</p>
             <h3 class="trip-name">Tokyo</h3>
-            <p class="trip-desc">Five days of cherry blossoms, late-night ramen and getting happily lost in neon alleys.</p>
+            <p class="trip-desc">Walked around Asakusa in yukata with my friends and had ramen way too many times.</p>
             <p class="trip-meta">
               <span><img src="img/icons/calendar.svg" alt="" width="16" height="16"> Apr 2023</span>
               <span><img src="img/icons/clock-gray.svg" alt="" width="16" height="16"> 5 days</span>
               <span><img src="img/icons/heart-blue.svg" alt="" width="16" height="16"> With friends</span>
             </p>
-            <span class="trip-link">Open my trip <img src="img/icons/arrow-right-blue.svg" alt="" width="16" height="16"></span>
+            <span class="trip-link">See trip <img src="img/icons/arrow-right-blue.svg" alt="" width="16" height="16"></span>
           </div>
         </a>
         <a class="trip-card" href="sicily.html" data-region="europe" data-date="2022-09">
@@ -123,13 +120,13 @@
           <div class="trip-body">
             <p class="trip-country"><img class="flag" src="img/flags/it.svg" alt=""> Italy · Europe</p>
             <h3 class="trip-name">Sicily</h3>
-            <p class="trip-desc">A week-long road trip of Greek ruins, emerald beaches and a cannoli a day.</p>
+            <p class="trip-desc">A road trip around the island. Volcano, beaches, and a cannoli basically every day.</p>
             <p class="trip-meta">
               <span><img src="img/icons/calendar.svg" alt="" width="16" height="16"> Sep 2022</span>
               <span><img src="img/icons/clock-gray.svg" alt="" width="16" height="16"> 7 days</span>
               <span><img src="img/icons/heart-blue.svg" alt="" width="16" height="16"> Road trip</span>
             </p>
-            <span class="trip-link">Open my trip <img src="img/icons/arrow-right-blue.svg" alt="" width="16" height="16"></span>
+            <span class="trip-link">See trip <img src="img/icons/arrow-right-blue.svg" alt="" width="16" height="16"></span>
           </div>
         </a>
         <a class="trip-card" href="beijing.html" data-region="asia" data-date="2019-05">
@@ -137,25 +134,25 @@
           <div class="trip-body">
             <p class="trip-country"><img class="flag" src="img/flags/cn.svg" alt=""> China · Asia</p>
             <h3 class="trip-name">Beijing</h3>
-            <p class="trip-desc">My first big solo trip — ancient walls, imperial palaces and a lot of dumplings.</p>
+            <p class="trip-desc">My first big solo trip! Great Wall, old alleys, and so many dumplings.</p>
             <p class="trip-meta">
               <span><img src="img/icons/calendar.svg" alt="" width="16" height="16"> May 2019</span>
               <span><img src="img/icons/clock-gray.svg" alt="" width="16" height="16"> 5 days</span>
               <span><img src="img/icons/heart-blue.svg" alt="" width="16" height="16"> Solo trip</span>
             </p>
-            <span class="trip-link">Open my trip <img src="img/icons/arrow-right-blue.svg" alt="" width="16" height="16"></span>
+            <span class="trip-link">See trip <img src="img/icons/arrow-right-blue.svg" alt="" width="16" height="16"></span>
           </div>
         </a>
       </div>
     </section>
   </main>
 
-  <!-- ===== Footer ===== -->
+  <!-- footer -->
   <footer class="footer">
     <p class="footer-brand">Memorable Places</p>
-    <p class="footer-note">© 2026 · All photos taken on my own trips</p>
+    <p class="footer-note">SI 539 final project · all photos are mine</p>
   </footer>
 
-  <script src="js/script.js?v=7"></script>
+  <script src="js/script.js?v=8"></script>
 </body>
 </html>

@@ -1,16 +1,7 @@
-/* =========================================================
-   Memorable Places — style.css
-   One stylesheet for every page (index + 5 city pages).
-   Sections:
-     1. Colors & base
-     2. Shared pieces (nav, buttons, section titles, footer)
-     3. Home page (hero, trip cards)
-     4. City page (breadcrumb, hero, gallery, tabs, cards, photos)
-     5. Small screens
-   ========================================================= */
+/* Memorable Places - style.css (used by all 6 pages) */
 
 
-/* ---------- 1. Colors & base ---------- */
+/* --- Colors & base --- */
 
 /* Colors copied from the Figma file so they are easy to reuse */
 :root {
@@ -70,7 +61,7 @@ button {
 }
 
 
-/* ---------- 2. Shared pieces ---------- */
+/* --- Shared pieces --- */
 
 /* Top navigation bar */
 .nav {
@@ -233,7 +224,7 @@ button {
 }
 
 
-/* ---------- 3. Home page ---------- */
+/* --- Home page --- */
 
 .home-hero {
   display: flex;
@@ -248,7 +239,7 @@ button {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 8px 16px 8px 12px;
+  padding: 8px 16px;
   border-radius: 999px;
   background-color: var(--surface);
   box-shadow: var(--shadow-soft);
@@ -411,7 +402,7 @@ button {
   font-weight: 600;
 }
 
-/* ---------- 4. City page ---------- */
+/* --- City page --- */
 
 /* "← All trips / Tokyo" */
 .breadcrumb {
@@ -942,7 +933,7 @@ button {
   cursor: zoom-in;
 }
 
-/* ---------- Big photo viewer (lightbox) ---------- */
+/* --- Big photo viewer (lightbox) --- */
 
 .lightbox {
   position: fixed;
@@ -986,7 +977,7 @@ button {
   line-height: 1;
 }
 
-/* ---------- Accessibility helpers ---------- */
+/* --- Accessibility helpers --- */
 
 /* Clear outline when you move around with the Tab key */
 a:focus-visible,
@@ -1025,7 +1016,7 @@ input:focus-visible,
 }
 
 
-/* ---------- 5. Smaller screens (tablet + phone) ---------- */
+/* --- Smaller screens (tablet + phone) --- */
 
 /* Laptops / small desktops */
 @media (max-width: 1400px) {
