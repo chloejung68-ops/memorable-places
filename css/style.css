@@ -1,5 +1,5 @@
 /* Memorable Places - style.css (used by all 6 pages) */
-/* Look: an old-school pastel blog. Striped background, baby blue posts,
+/* Look: an old-school pastel blog. Sky background, baby blue posts,
    a script title, handwriting headings and a serif for the text. */
 
 
@@ -29,15 +29,8 @@
 
 body {
   margin: 0;
-  /* vertical pastel stripes, like an old blog background */
-  background-color: #f4faff;
-  background-image: repeating-linear-gradient(90deg,
-    #cfe8fb 0 22px,
-    #f4faff 22px 34px,
-    #fff6d6 34px 50px,
-    #fffdf8 50px 60px,
-    #dff0fc 60px 76px,
-    #fffdf8 76px 86px);
+  /* cartoon sky picture stays still while the page scrolls */
+  background: #b3dcfb url("../img/sky.jpg") center top / cover no-repeat fixed;
   color: var(--text);
   font-family: var(--text-font);
   font-size: 16px;

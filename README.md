@@ -3,7 +3,7 @@
 My final project for SI 539. It's a travel journal site for 5 trips I've taken,
 based on a design I made in Figma ("추천 여행지 - Travel Guide").
 Plain HTML, CSS and JavaScript, no frameworks.
-The look is inspired by old pastel Blogger blogs: striped background, baby blue posts and sidebars.
+The look is inspired by old pastel Blogger blogs: a cartoon sky background, baby blue posts and sidebars.
 
 Live site: https://chloejung68-ops.github.io/memorable-places/
 
@@ -71,6 +71,7 @@ Live site: https://chloejung68-ops.github.io/memorable-places/
 
 - Figma design and all photos are mine
 - Fonts: Pacifico, Patrick Hand and Lora (Google Fonts)
+- Sky background (`img/sky.jpg`): a frame from an ABC (Australia) TV show, not my own image
 - Tools: Figma, VS Code, Chrome DevTools, W3C validators, GitHub Pages
 <!-- If your course asks you to disclose AI help, add it here (e.g. "Built with help from Claude Code"). -->
 
