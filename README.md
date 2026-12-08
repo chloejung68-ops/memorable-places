@@ -3,19 +3,20 @@
 My final project for SI 539. It's a travel journal site for 5 trips I've taken,
 based on a design I made in Figma ("추천 여행지 - Travel Guide").
 Plain HTML, CSS and JavaScript, no frameworks.
+The look is inspired by old pastel Blogger blogs: striped background, pink posts and sidebars.
 
 Live site: https://chloejung68-ops.github.io/memorable-places/
 
 ## Pages
 
-- `index.html` - home page with a card for each trip
+- `index.html` - home page with a blog post for each trip, plus two sidebars
 - `tokyo.html`, `seoul.html`, `beijing.html`, `sicily.html`, `switzerland.html` - one page per trip.
   They all use the same layout: photo gallery, places, food, and my camera roll.
 
 ## What the JavaScript does
 
 1. Search box in the nav. Type a city or country (like "Japan" or "swiss") and press Enter to go to that trip.
-2. Home page cards can be filtered by region (All / Asia / Europe). It also shows how many trips are showing, and there's a button to sort newest or oldest first.
+2. Home page posts can be filtered by region (All / Asia / Europe). It also shows how many trips are showing, and there's a button to sort newest or oldest first.
 3. Photo gallery with thumbnails, prev/next buttons, and the left/right arrow keys.
 4. "Add your photo" lets you pick an image from your computer and adds it to the gallery (it goes away when you reload).
 5. Tabs to show only Places, Food or Photos.
@@ -69,7 +70,7 @@ Live site: https://chloejung68-ops.github.io/memorable-places/
 ## Credits
 
 - Figma design and all photos are mine
-- Font: Inter (Google Fonts)
+- Fonts: Pacifico, Patrick Hand and Lora (Google Fonts)
 - Tools: Figma, VS Code, Chrome DevTools, W3C validators, GitHub Pages
 <!-- If your course asks you to disclose AI help, add it here (e.g. "Built with help from Claude Code"). -->
 

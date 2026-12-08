@@ -1,23 +1,25 @@
 /* Memorable Places - style.css (used by all 6 pages) */
+/* Look: an old-school pastel blog. Striped background, pink posts,
+   a script title, handwriting headings and a serif for the text. */
 
 
 /* --- Colors & base --- */
 
-/* Colors copied from the Figma file so they are easy to reuse */
 :root {
-  --bg: #f2f3f5;
-  --surface: #ffffff;
-  --surface-2: #f7f8fa;
-  --border: #e7e8ec;
-  --text: #121419;
-  --text-muted: #868b95;
-  --text-subtle: #b3b7bf;
-  --ink: #17191e;
-  --accent: #2fa6ee;
-  --accent-soft: #e5f4fd;
-  --warm: #fff4dd;
-  --shadow-soft: 0 1px 3px rgba(18, 23, 38, 0.05), 0 8px 24px rgba(18, 23, 38, 0.06);
-  --shadow-float: 0 2px 6px rgba(18, 23, 38, 0.06), 0 16px 40px -4px rgba(18, 23, 38, 0.14);
+  --pink: #f27d95;        /* big title */
+  --pink-dark: #d9587a;   /* city names */
+  --rose: #8f3c52;        /* normal text */
+  --rose-dark: #7a2f43;   /* links, buttons */
+  --rose-title: #b8476a;  /* post titles */
+  --teal: #23806f;        /* dates and little headings */
+  --teal-soft: #d6f2ec;
+  --post: #ffd7df;        /* pink post boxes */
+  --cream: #fffaf6;       /* cards inside posts */
+  --line: #f5b3c3;        /* pink borders */
+  --muted: #a0697a;
+  --title-font: "Pacifico", cursive;
+  --hand-font: "Patrick Hand", "Comic Sans MS", cursive;
+  --text-font: "Lora", Georgia, serif;
 }
 
 * {
@@ -26,12 +28,19 @@
 
 body {
   margin: 0;
-  background-color: var(--bg);
-  color: var(--text);
-  /* Inter font (loaded from Google Fonts in the HTML) */
-  font-family: "Inter", sans-serif;
-  font-size: 15px;
-  line-height: 1.6;
+  /* vertical pastel stripes, like an old blog background */
+  background-color: #fff6e0;
+  background-image: repeating-linear-gradient(90deg,
+    #ffd9e1 0 22px,
+    #fff6e0 22px 34px,
+    #fff1c7 34px 50px,
+    #fffaf3 50px 60px,
+    #ffe0d1 60px 76px,
+    #fffaf3 76px 86px);
+  color: var(--rose);
+  font-family: var(--text-font);
+  font-size: 16px;
+  line-height: 1.7;
 }
 
 img {
@@ -53,234 +62,274 @@ button {
   cursor: pointer;
 }
 
-/* Centered content column (1320px wide like the Figma frames) */
-.container {
-  width: 100%;
-  max-width: 1320px;
-  margin: 0 auto;
-}
 
+/* --- Header: big script title + tab menu --- */
 
-/* --- Shared pieces --- */
-
-/* Top navigation bar */
-.nav {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  height: 84px;
-  padding: 0 60px;
-}
-
-.logo {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 18px;
-  font-weight: 600;
-  letter-spacing: -0.3px;
-}
-
-.logo-mark {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: 38px;
-  height: 38px;
-  border-radius: 12px;
-  background-color: var(--ink);
-}
-
-.nav-links {
-  display: flex;
-  gap: 36px;
-  font-weight: 500;
-}
-
-.nav-links a {
-  color: var(--text-muted);
-}
-
-.nav-links a:hover,
-.nav-links a.active {
-  color: var(--text);
-}
-
-/* Search box in the nav (city search, see script.js) */
-.search {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.search-input {
-  width: 200px;
-  padding: 12px 18px;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  background-color: var(--surface);
-  color: var(--text);
-  font-family: inherit;
-  font-size: 15px;
-}
-
-.search-message {
-  position: absolute;
-  top: 54px;
-  left: 18px;
-  color: #c2410c;
-  font-size: 13px;
-  white-space: nowrap;
-}
-
-/* Round icon buttons (search, heart, share ...) */
-.circle-btn {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: 46px;
-  height: 46px;
-  border: none;
-  border-radius: 50%;
-  background-color: var(--surface);
-  box-shadow: var(--shadow-soft);
-}
-
-/* Black pill button with an arrow */
-.btn-primary {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 13px 18px 13px 22px;
-  border: none;
-  border-radius: 999px;
-  background-color: var(--ink);
-  color: white;
-  font-size: 15px;
-  font-weight: 500;
-}
-
-.btn-primary:hover {
-  background-color: #000;
-}
-
-/* Small text link with an icon, e.g. "See all trips" */
-.text-link {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-weight: 500;
-}
-
-/* Section heading block: small blue label + title + subtitle */
-.section {
-  padding-bottom: 80px;
-}
-
-.section-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  margin-bottom: 28px;
-}
-
-.eyebrow {
-  margin-bottom: 6px;
-  color: var(--accent);
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 1.5px;
-}
-
-.section-title {
-  font-size: 30px;
-  font-weight: 700;
-  line-height: 1.3;
-  letter-spacing: -0.8px;
-}
-
-.section-sub {
-  margin-top: 6px;
-  color: var(--text-muted);
-}
-
-/* Footer */
-.footer {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 32px 60px;
-  border-top: 1px solid var(--border);
-}
-
-.footer-brand {
-  font-weight: 500;
-}
-
-.footer-note {
-  color: var(--text-muted);
-  font-size: 13px;
-}
-
-
-/* --- Home page --- */
-
-.home-hero {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 20px;
-  padding: 56px 20px 48px;
+.blog-header {
+  padding: 34px 20px 0;
   text-align: center;
 }
 
-.badge {
+.blog-title {
+  color: var(--pink);
+  font-family: var(--title-font);
+  font-size: 66px;
+  font-weight: 400;
+  line-height: 1.3;
+  /* white outline around the letters */
+  text-shadow:
+    3px 3px 0 #fff, -3px -3px 0 #fff, 3px -3px 0 #fff, -3px 3px 0 #fff,
+    0 3px 0 #fff, 0 -3px 0 #fff, 3px 0 0 #fff, -3px 0 0 #fff,
+    0 8px 18px rgba(242, 125, 149, 0.35);
+}
+
+.blog-tagline {
+  margin-top: 4px;
+  color: var(--rose-dark);
+  font-family: var(--hand-font);
+  font-size: 20px;
+}
+
+.tab-menu {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.tab-menu a {
+  padding: 8px 34px 6px;
+  border: 2px solid #fff;
+  border-bottom: none;
+  border-radius: 22px 22px 0 0;
+  background-color: #ffc4d0;
+  color: var(--rose-dark);
+  font-family: var(--hand-font);
+  font-size: 21px;
+}
+
+.tab-menu a:hover,
+.tab-menu a.active {
+  background-color: #fffaf6;
+}
+
+
+/* --- Page layout: left sidebar, posts, right sidebar --- */
+
+.blog {
+  display: grid;
+  grid-template-columns: 210px minmax(0, 1fr) 230px;
+  gap: 24px;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 26px 24px 40px;
+  border-radius: 26px 26px 0 0;
+  background-color: rgba(255, 250, 246, 0.88);
+}
+
+
+/* --- Sidebars --- */
+
+.widget {
+  margin-bottom: 30px;
+}
+
+.widget-title {
+  margin-bottom: 10px;
+  color: var(--teal);
+  font-family: var(--hand-font);
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.widget-text {
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* photo that looks like a polaroid stuck to the page */
+.polaroid {
+  margin: 6px auto 14px;
+  padding: 8px 8px 26px;
+  background-color: #fff;
+  box-shadow: 0 4px 12px rgba(143, 60, 82, 0.2);
+  transform: rotate(-3deg);
+}
+
+.trip-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 15px;
+}
+
+.trip-list li {
+  display: flex;
+  justify-content: space-between;
+  padding: 5px 0;
+  border-bottom: 1px dotted var(--line);
+}
+
+.trip-list a:hover,
+.trip-list a[aria-current="page"] {
+  color: var(--pink-dark);
+  text-decoration: underline;
+}
+
+.trip-list span {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.fav-pics {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.fav-pics img {
+  width: 100%;
+  aspect-ratio: 1;
+  border: 3px solid #fff;
+  object-fit: cover;
+  box-shadow: 0 2px 6px rgba(143, 60, 82, 0.15);
+}
+
+.fav-pics a:hover img {
+  transform: rotate(-2deg);
+}
+
+/* Search box (city search, see script.js) */
+.search {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.search-input {
+  flex: 1;
+  min-width: 0;
+  padding: 7px 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background-color: #fff;
+  color: var(--rose);
+  font-family: var(--text-font);
+  font-size: 14px;
+}
+
+.search-btn {
+  padding: 6px 14px;
+  border: none;
+  border-radius: 999px;
+  background-color: #2378c0;
+  color: #fff;
+  font-size: 13px;
+}
+
+.search-message {
+  width: 100%;
+  color: #b3261e;
+  font-size: 13px;
+}
+
+
+/* --- Posts (shared by home and city pages) --- */
+
+/* teal date above each post */
+.post-date {
+  margin-bottom: 8px;
+  color: var(--teal);
+  font-family: var(--hand-font);
+  font-size: 19px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* pink box */
+.post,
+.city-hero,
+.section,
+.next-trip {
+  margin-bottom: 36px;
+  padding: 26px 30px 30px;
+  border-radius: 6px;
+  background-color: var(--post);
+}
+
+.post-title,
+.section-title {
+  color: var(--rose-title);
+  font-family: var(--hand-font);
+  font-size: 30px;
+  font-weight: 400;
+  line-height: 1.3;
+  text-transform: lowercase;
+}
+
+.post-title a:hover {
+  text-decoration: underline;
+}
+
+.post-photo {
+  width: 100%;
+  max-width: 420px;
+  height: 280px;
+  margin: 20px auto;
+  border: 6px solid #fff;
+  object-fit: cover;
+  box-shadow: 0 3px 10px rgba(143, 60, 82, 0.18);
+}
+
+.post-text {
+  font-size: 16px;
+}
+
+.post-meta {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 8px 16px;
-  border-radius: 999px;
-  background-color: var(--surface);
-  box-shadow: var(--shadow-soft);
-  font-size: 12px;
-  font-weight: 500;
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 14px;
+  font-style: italic;
 }
 
-.home-title {
-  font-size: 72px;
-  font-weight: 800;
-  line-height: 1.15;
-  letter-spacing: -2.5px;
+.flag {
+  width: 22px;
+  height: 15px;
+  object-fit: cover;
 }
 
-.home-intro {
-  color: var(--text-muted);
-  font-size: 18px;
-  line-height: 1.65;
+.keep-reading {
+  display: inline-block;
+  margin-top: 8px;
+  color: var(--rose-dark);
+  font-weight: 600;
 }
 
-/* "Where I've been": title + buttons, then a grid of trip cards */
-.trips {
-  margin-bottom: 90px;
+.keep-reading:hover {
+  text-decoration: underline;
 }
 
-.trips-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 24px;
-  margin-bottom: 12px;
+
+/* --- Home page: filter + sort box --- */
+
+.trips-head .post-text {
+  margin-top: 4px;
 }
 
 .trips-controls {
-  flex-wrap: wrap;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
+  margin-top: 16px;
 }
 
-/* Region filter chips: All / Asia / Europe */
+/* Region filter chips: all / asia / europe */
 .chips {
   display: flex;
   gap: 8px;
@@ -288,246 +337,180 @@ button {
 
 .chip,
 .sort-btn {
-  padding: 10px 18px;
-  border: 1px solid var(--border);
+  padding: 4px 18px;
+  border: 2px solid #fff;
   border-radius: 999px;
-  background-color: var(--surface);
-  color: var(--text);
-  font-size: 15px;
-  font-weight: 500;
+  background-color: #ffc4d0;
+  color: var(--rose-dark);
+  font-family: var(--hand-font);
+  font-size: 18px;
 }
 
 .chip.active {
-  border-color: var(--ink);
-  background-color: var(--ink);
-  color: white;
+  background-color: var(--rose-dark);
+  color: #fff;
 }
 
 .trips-count {
-  margin: 0 0 24px;
-  color: var(--text-muted);
+  margin-top: 10px;
+  color: var(--muted);
   font-size: 14px;
+  font-style: italic;
 }
 
-/* 3 cards per row (2 on tablets, 1 on phones) */
-.trip-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
-}
-
-/* One trip = photo on top, text below. The whole card is a link. */
-.trip-card {
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  border-radius: 28px;
-  background-color: var(--surface);
-  box-shadow: var(--shadow-soft);
-  color: var(--text);
-  text-decoration: none;
-  transition: transform 0.2s, box-shadow 0.2s;
-}
-
-.trip-card:hover {
-  transform: translateY(-4px);
-  box-shadow: var(--shadow-float);
-}
-
-.trip-photo {
-  width: 100%;
-  height: 240px;
-  object-fit: cover;
-}
-
-.trip-body {
-  display: flex;
-  flex-direction: column;
-  flex-grow: 1;
-  padding: 20px 24px 24px;
-}
-
-.trip-country {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin: 0;
-  color: var(--text-muted);
-  font-size: 14px;
-}
-
-.trip-country .flag {
-  width: 20px;
-  height: 14px;
-  border-radius: 3px;
-  object-fit: cover;
-}
-
-.trip-name {
-  margin: 6px 0 8px;
-  font-size: 28px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-}
-
-.trip-desc {
-  margin: 0 0 16px;
-  color: var(--text-muted);
-  font-size: 15px;
-  line-height: 1.5;
-}
-
-.trip-meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 16px;
-  margin: 0 0 18px;
-  font-size: 14px;
-}
-
-.trip-meta span {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-/* "Open my trip →" sits at the bottom of every card */
-.trip-link {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  margin-top: auto;
-  color: var(--accent);
-  font-size: 15px;
-  font-weight: 600;
-}
 
 /* --- City page --- */
 
-/* "← All trips / Tokyo" */
+/* "<- All trips / Tokyo" */
 .breadcrumb {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 20px 0 28px;
-  font-weight: 500;
+  margin-bottom: 18px;
+  font-family: var(--hand-font);
+  font-size: 18px;
 }
 
 .back-link {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 8px 16px 8px 10px;
+  gap: 6px;
+  padding: 2px 14px 2px 10px;
+  border: 2px solid #fff;
   border-radius: 999px;
-  background-color: var(--surface);
-  box-shadow: var(--shadow-soft);
+  background-color: #ffc4d0;
+  color: var(--rose-dark);
 }
 
-.crumb-sep {
-  color: var(--text-subtle);
-}
-
+.crumb-sep,
 .crumb-current {
-  color: var(--text-muted);
+  color: var(--muted);
 }
 
-/* Hero = intro text on the left, photo gallery on the right */
+/* intro + gallery, stacked inside one pink post */
 .city-hero {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 40px;
-  padding-bottom: 72px;
+  flex-direction: column;
+  gap: 26px;
 }
 
 .city-intro {
   display: flex;
   flex-direction: column;
-  gap: 24px;
-  width: 560px;
+  gap: 18px;
 }
 
 .trip-meta {
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
 }
 
 .pill {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 7px 14px 7px 8px;
+  gap: 8px;
+  padding: 2px 12px 2px 8px;
   border-radius: 999px;
-  background-color: var(--surface);
-  font-weight: 500;
+  background-color: #fff;
+  font-size: 14px;
 }
 
 .pill .flag {
-  width: 28px;
-  height: 20px;
-  border-radius: 3px;
+  width: 24px;
+  height: 16px;
 }
 
 .pill.blue {
-  gap: 8px;
-  padding-left: 10px;
-  background-color: var(--accent-soft);
-  color: var(--accent);
+  background-color: var(--teal-soft);
+  color: var(--teal);
 }
 
 .city-name {
-  font-size: 88px;
-  font-weight: 800;
-  line-height: 1.15;
-  letter-spacing: -2.5px;
+  color: var(--pink-dark);
+  font-family: var(--title-font);
+  font-size: 58px;
+  font-weight: 400;
+  line-height: 1.4;
+  text-shadow: 2px 2px 0 #fff, -2px -2px 0 #fff, 2px -2px 0 #fff, -2px 2px 0 #fff;
 }
 
 .city-desc {
-  max-width: 520px;
-  margin-top: 14px;
-  color: var(--text-muted);
-  font-size: 18px;
-  line-height: 1.65;
+  margin-top: 6px;
+  font-size: 17px;
 }
 
 /* 2 x 2 grid of quick facts (When / How long / ...) */
 .facts {
   display: grid;
-  grid-template-columns: 260px 260px;
-  gap: 20px 24px;
-  padding: 8px 0;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 20px;
 }
 
 .fact {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
 }
 
 .fact-icon {
   display: flex;
   justify-content: center;
   align-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 14px;
-  background-color: var(--accent-soft);
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background-color: #fff;
 }
 
 .fact-label {
-  color: var(--text-muted);
-  font-size: 12px;
-  font-weight: 500;
+  color: var(--teal);
+  font-family: var(--hand-font);
+  font-size: 15px;
+  line-height: 1.2;
 }
 
 .fact-value {
   font-weight: 600;
+  line-height: 1.4;
 }
 
 .hero-buttons {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
+}
+
+/* white pill button with an arrow */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 18px 6px 22px;
+  border: 2px solid var(--line);
+  border-radius: 999px;
+  background-color: #fff;
+  color: var(--rose-dark);
+  font-family: var(--hand-font);
+  font-size: 19px;
+}
+
+.btn-primary:hover {
+  background-color: #fff0f3;
+}
+
+/* round icon buttons (heart, share) */
+.circle-btn {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 42px;
+  height: 42px;
+  border: 2px solid var(--line);
+  border-radius: 50%;
+  background-color: #fff;
 }
 
 /* Heart button turns red when "liked" (see script.js) */
@@ -537,21 +520,18 @@ button {
 
 /* Little "Link copied!" note next to the share button */
 .share-message {
-  color: var(--accent);
-  font-size: 13px;
-  font-weight: 500;
+  color: var(--teal);
+  font-family: var(--hand-font);
+  font-size: 16px;
 }
 
 /* Main photo + thumbnails */
-.gallery {
-  width: 660px;
-}
-
 .main-photo {
   position: relative;
-  height: 450px;
-  border-radius: 32px;
+  height: 380px;
+  border: 6px solid #fff;
   overflow: hidden;
+  box-shadow: 0 3px 10px rgba(143, 60, 82, 0.18);
 }
 
 .main-photo > img {
@@ -565,59 +545,58 @@ button {
   display: flex;
   justify-content: center;
   align-items: center;
-  width: 42px;
-  height: 42px;
+  width: 38px;
+  height: 38px;
   border: none;
   border-radius: 50%;
   background-color: rgba(255, 255, 255, 0.92);
 }
 
 .expand-btn {
-  top: 20px;
-  left: 20px;
+  top: 14px;
+  left: 14px;
 }
 
 .prev-btn {
-  right: 74px;
-  bottom: 20px;
+  right: 62px;
+  bottom: 14px;
 }
 
 .next-btn {
-  right: 20px;
-  bottom: 20px;
+  right: 14px;
+  bottom: 14px;
 }
 
 .photo-count {
   position: absolute;
-  left: 20px;
-  bottom: 20px;
+  left: 14px;
+  bottom: 14px;
   display: flex;
   align-items: center;
   gap: 6px;
-  padding: 6px 12px;
+  padding: 2px 12px;
   border-radius: 999px;
-  background-color: rgba(18, 20, 25, 0.75);
-  color: white;
+  background-color: rgba(122, 47, 67, 0.8);
+  color: #fff;
   font-size: 13px;
-  font-weight: 500;
 }
 
 .thumbs {
   display: flex;
-  gap: 12px;
-  margin-top: 16px;
+  gap: 10px;
+  margin-top: 14px;
   overflow-x: auto; /* scroll sideways when photos are added */
   padding-bottom: 4px;
 }
 
 .thumb {
-  width: 150px;
-  height: 94px;
+  flex-shrink: 0;
+  width: 120px;
+  height: 80px;
   padding: 0;
-  border: 3px solid transparent;
-  border-radius: 18px;
+  border: 3px solid #fff;
   overflow: hidden;
-  opacity: 0.7;
+  opacity: 0.75;
   background: none;
 }
 
@@ -628,7 +607,7 @@ button {
 }
 
 .thumb.active {
-  border-color: var(--accent);
+  border-color: var(--pink-dark);
   opacity: 1;
 }
 
@@ -639,80 +618,113 @@ button {
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  gap: 4px;
-  width: 150px;
-  height: 94px;
-  border: 1.5px dashed var(--text-subtle);
-  border-radius: 18px;
-  background-color: var(--surface-2);
-  color: var(--text-muted);
-  font-size: 12px;
-  font-weight: 500;
+  width: 120px;
+  height: 80px;
+  border: 2px dashed var(--pink-dark);
+  background-color: var(--cream);
+  color: var(--rose-dark);
+  font-family: var(--hand-font);
+  font-size: 15px;
 }
 
 /* Filter tabs: All / Places / Food / Photos */
 .filter-bar {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  padding-bottom: 40px;
+  gap: 10px;
+  margin-bottom: 26px;
 }
 
 .tabs {
   display: flex;
-  gap: 4px;
-  padding: 6px;
-  border-radius: 999px;
-  background-color: var(--surface);
-  box-shadow: var(--shadow-soft);
+  gap: 6px;
 }
 
 .tab {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 11px 22px 11px 20px;
-  border: none;
+  gap: 6px;
+  padding: 4px 16px;
+  border: 2px solid #fff;
   border-radius: 999px;
-  background: none;
-  color: var(--text-muted);
-  font-size: 15px;
-  font-weight: 500;
+  background-color: #ffc4d0;
+  color: var(--rose-dark);
+  font-family: var(--hand-font);
+  font-size: 18px;
 }
 
 .tab.active {
-  background-color: var(--ink);
-  color: white;
+  background-color: var(--rose-dark);
+  color: #fff;
 }
 
-/* The icons inside tabs are dark/gray; make them white on the active tab */
+/* The icons inside tabs are dark; make them white on the active tab */
 .tab.active img {
   filter: brightness(0) invert(1);
 }
 
 .filter-summary {
-  color: var(--text-muted);
+  color: var(--teal);
+  font-family: var(--hand-font);
+  font-size: 17px;
 }
 
-/* Three cards in a row */
+/* Section = pink post with a title row */
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.eyebrow {
+  color: var(--teal);
+  font-family: var(--hand-font);
+  font-size: 16px;
+  letter-spacing: 1px;
+}
+
+.section-sub {
+  font-size: 15px;
+  font-style: italic;
+}
+
+/* Small text link with an icon, e.g. "See all trips" */
+.text-link {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--rose-dark);
+  font-family: var(--hand-font);
+  font-size: 18px;
+}
+
+.text-link:hover {
+  text-decoration: underline;
+}
+
+/* Place cards: photo on the left, text on the right */
 .card-row {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
+  gap: 16px;
 }
 
-/* Place card (photo on top, text below) */
 .spot-card {
-  padding: 12px 12px 24px;
-  border-radius: 28px;
-  background-color: var(--surface);
-  box-shadow: var(--shadow-soft);
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr);
+  gap: 18px;
+  padding: 10px;
+  border-radius: 4px;
+  background-color: var(--cream);
 }
 
 .spot-photo {
   position: relative;
-  height: 270px;
-  border-radius: 20px;
+  height: 180px;
   overflow: hidden;
 }
 
@@ -724,53 +736,53 @@ button {
 
 .spot-tag {
   position: absolute;
-  top: 14px;
-  left: 14px;
-  padding: 4px 12px;
+  top: 8px;
+  left: 8px;
+  padding: 0 10px;
   border-radius: 999px;
-  background-color: var(--surface);
+  background-color: #fff;
   font-size: 12px;
-  font-weight: 500;
 }
 
 .spot-photo .like-btn {
   position: absolute;
-  top: 14px;
-  right: 14px;
-  width: 36px;
-  height: 36px;
+  top: 8px;
+  right: 8px;
+  width: 34px;
+  height: 34px;
 }
 
 .spot-text {
-  padding: 0 12px;
+  padding: 4px 6px 4px 0;
 }
 
 .spot-day {
-  margin: 20px 0 8px;
-  color: var(--accent);
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 1.5px;
+  color: var(--teal);
+  font-family: var(--hand-font);
+  font-size: 15px;
+  letter-spacing: 1px;
 }
 
 .spot-title {
-  font-size: 22px;
-  font-weight: 600;
-  letter-spacing: -0.3px;
+  color: var(--rose-title);
+  font-family: var(--hand-font);
+  font-size: 25px;
+  font-weight: 400;
+  line-height: 1.2;
 }
 
 .spot-desc {
-  margin-top: 8px;
-  color: var(--text-muted);
+  margin-top: 6px;
+  font-size: 15px;
 }
 
 .spot-meta {
   display: flex;
-  gap: 16px;
-  margin-top: 14px;
-  color: var(--text-muted);
-  font-size: 12px;
-  font-weight: 500;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 13px;
 }
 
 .spot-meta span {
@@ -779,88 +791,79 @@ button {
   gap: 5px;
 }
 
-/* Food card (round image on the left) */
+/* Food cards: small photo on the left */
 .food-card {
   display: flex;
   align-items: center;
-  gap: 18px;
-  padding: 14px 22px 14px 14px;
-  border-radius: 28px;
-  background-color: var(--surface);
-  box-shadow: var(--shadow-soft);
+  gap: 16px;
+  padding: 10px 16px 10px 10px;
+  border-radius: 4px;
+  background-color: var(--cream);
 }
 
 .food-card > img {
   flex-shrink: 0;
-  width: 116px;
-  height: 116px;
-  border-radius: 22px;
+  width: 96px;
+  height: 96px;
   object-fit: cover;
 }
 
-/* Gray tile with a fork-and-knife icon, for dishes I have no photo of */
+/* Pink tile with a fork-and-knife icon, for dishes I have no photo of */
 .food-icon {
   flex-shrink: 0;
   display: flex;
   justify-content: center;
   align-items: center;
-  width: 116px;
-  height: 116px;
-  border-radius: 22px;
-  background-color: var(--border);
+  width: 96px;
+  height: 96px;
+  background-color: #ffc4d0;
 }
 
 .food-name {
-  font-size: 20px;
-  font-weight: 600;
-  letter-spacing: -0.3px;
+  color: var(--rose-title);
+  font-family: var(--hand-font);
+  font-size: 23px;
+  font-weight: 400;
+  line-height: 1.2;
 }
 
 .food-type {
-  margin-left: 6px;
-  color: var(--text-subtle);
-  font-size: 12px;
-  font-weight: 500;
+  margin-left: 4px;
+  color: var(--muted);
+  font-family: var(--text-font);
+  font-size: 13px;
+  font-style: italic;
 }
 
 .food-desc {
-  margin: 4px 0 8px;
-  color: var(--text-muted);
-  font-size: 13px;
+  margin: 2px 0 6px;
+  font-size: 14px;
   line-height: 1.55;
 }
 
 .rating {
   display: inline-block;
-  padding: 2px 10px;
+  padding: 0 10px;
   border-radius: 999px;
-  background-color: var(--warm);
-  color: #9a6b12;
-  font-size: 12px;
-  font-weight: 500;
+  background-color: #fff1c7;
+  color: #7a5200;
+  font-size: 13px;
 }
 
-/* "From my camera roll" photo grid:
-   1 tall photo on the left, then two columns of 2 photos */
+/* "From my camera roll" photo grid: first photo is tall */
 .photo-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  grid-auto-rows: 282px;
-  gap: 16px;
+  grid-auto-rows: 170px;
+  gap: 10px;
 }
 
 .photo {
   position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  gap: 8px;
-  border-radius: 24px;
-  overflow: hidden;
   margin: 0;
-  background-color: var(--border);
-  color: var(--text-subtle);
+  border: 4px solid #fff;
+  overflow: hidden;
+  background-color: #fff;
 }
 
 .photo.tall {
@@ -871,67 +874,76 @@ button {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  cursor: zoom-in;
 }
 
 .caption {
   position: absolute;
-  left: 16px;
-  bottom: 16px;
+  left: 8px;
+  bottom: 8px;
   display: flex;
   align-items: center;
-  gap: 6px;
-  padding: 6px 12px 6px 10px;
+  gap: 4px;
+  max-width: calc(100% - 16px);
+  padding: 0 10px 0 8px;
   border-radius: 999px;
-  background-color: var(--surface);
-  color: var(--text);
-  font-size: 12px;
-  font-weight: 500;
+  background-color: #fff;
+  color: var(--rose-dark);
+  font-family: var(--hand-font);
+  font-size: 15px;
 }
 
-/* "Next trip" banner at the bottom */
+/* "Next trip" post at the bottom */
 .next-trip {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 36px;
-  margin-bottom: 100px;
-  padding: 12px 48px 12px 12px;
-  border-radius: 36px;
-  background-color: var(--surface);
-  box-shadow: var(--shadow-soft);
+  gap: 22px;
 }
 
 .next-trip > img {
-  width: 380px;
-  height: 210px;
-  border-radius: 26px;
+  width: 220px;
+  height: 150px;
+  border: 5px solid #fff;
   object-fit: cover;
 }
 
 .next-text {
   flex: 1;
+  min-width: 180px;
 }
 
 .next-name {
-  font-size: 48px;
-  font-weight: 800;
-  line-height: 1.2;
-  letter-spacing: -1.5px;
+  color: var(--pink-dark);
+  font-family: var(--title-font);
+  font-size: 36px;
+  line-height: 1.5;
+  text-shadow: 2px 2px 0 #fff, -2px -2px 0 #fff, 2px -2px 0 #fff, -2px 2px 0 #fff;
 }
 
 .next-desc {
-  margin-top: 8px;
-  color: var(--text-muted);
+  font-size: 15px;
 }
 
-/* Used by the filter tabs to hide a section */
+/* Used by the filter tabs and region chips to hide things */
 .hidden {
   display: none;
 }
 
-/* Clickable photos in the camera roll open the big viewer */
-.photo > img {
-  cursor: zoom-in;
+
+/* --- Footer --- */
+
+.footer {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 18px 20px 26px;
+  background-color: rgba(255, 250, 246, 0.88);
+  color: var(--muted);
+  font-family: var(--hand-font);
+  font-size: 17px;
+  text-align: center;
 }
+
 
 /* --- Big photo viewer (lightbox) --- */
 
@@ -943,9 +955,9 @@ button {
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  gap: 16px;
+  gap: 14px;
   padding: 40px;
-  background-color: rgba(18, 20, 25, 0.9);
+  background-color: rgba(122, 47, 67, 0.92);
 }
 
 /* .hidden must win over display: flex above */
@@ -956,26 +968,29 @@ button {
 .lightbox img {
   max-width: 100%;
   max-height: 80vh;
-  border-radius: 20px;
+  border: 8px solid #fff;
 }
 
 .lightbox-caption {
-  color: white;
-  font-weight: 500;
+  color: #fff;
+  font-family: var(--hand-font);
+  font-size: 22px;
 }
 
 .lightbox-close {
   position: absolute;
-  top: 24px;
-  right: 24px;
-  width: 48px;
-  height: 48px;
+  top: 20px;
+  right: 20px;
+  width: 46px;
+  height: 46px;
   border: none;
   border-radius: 50%;
-  background-color: white;
+  background-color: #fff;
+  color: var(--rose-dark);
   font-size: 28px;
   line-height: 1;
 }
+
 
 /* --- Accessibility helpers --- */
 
@@ -985,7 +1000,7 @@ button:focus-visible,
 input:focus-visible,
 .photo > img:focus-visible,
 .add-photo:focus-within {
-  outline: 3px solid var(--accent);
+  outline: 3px solid var(--teal);
   outline-offset: 3px;
 }
 
@@ -995,10 +1010,10 @@ input:focus-visible,
   top: -60px;
   left: 20px;
   z-index: 200;
-  padding: 10px 16px;
+  padding: 8px 16px;
   border-radius: 999px;
-  background-color: var(--ink);
-  color: white;
+  background-color: var(--rose-dark);
+  color: #fff;
 }
 
 .skip-link:focus {
@@ -1016,152 +1031,74 @@ input:focus-visible,
 }
 
 
-/* --- Smaller screens (tablet + phone) --- */
+/* --- Smaller screens --- */
 
-/* Laptops / small desktops */
-@media (max-width: 1400px) {
-  .container {
-    padding: 0 40px;
-  }
-}
-
-/* Tablets: stack the city hero, 2 cards per row */
-@media (max-width: 1100px) {
-  .city-hero {
-    flex-direction: column;
-    align-items: stretch;
+/* Tablets: posts first, then the two sidebars side by side */
+@media (max-width: 1000px) {
+  .blog {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    border-radius: 20px 20px 0 0;
   }
 
-  .city-intro,
-  .gallery {
-    width: 100%;
-  }
-
-  .card-row,
-  .trip-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .search-input {
-    width: 160px;
+  .blog-main {
+    grid-column: 1 / -1;
+    order: -1;
   }
 }
 
 /* Phones */
 @media (max-width: 700px) {
-  /* Nav becomes two rows: logo + links, then a full-width search box */
-  .nav {
-    flex-wrap: wrap;
-    gap: 12px;
-    height: auto;
-    padding: 14px 20px;
+  .blog-header {
+    padding-top: 22px;
   }
 
-  .logo {
-    font-size: 16px;
+  .blog-title {
+    font-size: 38px;
   }
 
-  .logo-mark {
-    width: 34px;
-    height: 34px;
+  .blog-tagline {
+    font-size: 17px;
   }
 
-  .nav-links {
-    gap: 20px;
+  .tab-menu a {
+    padding: 6px 24px 4px;
+    font-size: 19px;
   }
 
-  .search {
-    width: 100%;
+  .blog {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    padding: 18px 12px 30px;
   }
 
-  .search-input {
-    flex: 1;
-    width: auto;
+  .post,
+  .city-hero,
+  .section,
+  .next-trip {
+    padding: 18px 16px 22px;
   }
 
-  .search-message {
-    top: 50px;
+  .post-title,
+  .section-title {
+    font-size: 26px;
   }
 
-  .container {
-    padding: 0 16px;
-  }
-
-  /* Home */
-  .home-hero {
-    padding: 32px 16px 32px;
-  }
-
-  .home-title {
-    font-size: 44px;
-    letter-spacing: -1.5px;
-  }
-
-  .home-intro {
-    font-size: 16px;
-  }
-
-  .home-intro br {
-    display: none;
-  }
-
-  .trips {
-    margin-bottom: 60px;
-  }
-
-  .trip-grid {
-    grid-template-columns: 1fr;
-    gap: 16px;
-  }
-
-  .trip-photo {
-    height: 200px;
-  }
-
-  .trips-head,
-  .section-head,
-  .filter-bar {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 16px;
-  }
-
-  /* City page */
-  .breadcrumb {
-    padding: 12px 0 20px;
-  }
-
-  .city-hero {
-    gap: 28px;
-    padding-bottom: 48px;
+  .post-photo {
+    height: 220px;
   }
 
   .city-name {
-    font-size: 56px;
-  }
-
-  .city-desc {
-    font-size: 16px;
-  }
-
-  .trip-meta {
-    flex-wrap: wrap;
-  }
-
-  .facts {
-    grid-template-columns: 1fr 1fr;
-    gap: 16px 12px;
+    font-size: 44px;
   }
 
   .main-photo {
-    height: 260px;
-    border-radius: 24px;
+    height: 240px;
   }
 
   .thumb,
   .add-photo {
-    width: 110px;
-    height: 72px;
+    width: 96px;
+    height: 66px;
   }
 
   /* Tabs: drop the icons so all four fit */
@@ -1172,90 +1109,46 @@ input:focus-visible,
 
   .tab {
     flex-shrink: 0;
-    padding: 10px 14px;
+    padding: 3px 12px;
   }
 
   .tab img {
     display: none;
   }
 
-  .section {
-    padding-bottom: 56px;
-  }
-
-  .section-title {
-    font-size: 26px;
-  }
-
-  .card-row {
+  .spot-card {
     grid-template-columns: 1fr;
+    gap: 10px;
   }
 
-  .spot-photo {
-    height: 220px;
+  .spot-text {
+    padding: 0 4px 6px;
   }
 
   .food-card > img,
   .food-icon {
-    width: 88px;
-    height: 88px;
+    width: 76px;
+    height: 76px;
   }
 
   .food-type {
     display: block;
-    margin: 2px 0 0;
+    margin: 0;
   }
 
-  /* Camera roll: 2 small columns instead of 3 big ones */
   .photo-grid {
     grid-template-columns: 1fr 1fr;
-    grid-auto-rows: 160px;
-    gap: 10px;
-  }
-
-  .photo {
-    border-radius: 18px;
+    grid-auto-rows: 130px;
+    gap: 8px;
   }
 
   .caption {
-    left: 8px;
-    bottom: 8px;
-    max-width: calc(100% - 16px);
-    font-size: 11px;
-  }
-
-  .next-trip {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 16px;
-    margin-bottom: 60px;
-    padding: 12px 12px 24px;
-    border-radius: 28px;
+    font-size: 13px;
   }
 
   .next-trip > img {
     width: 100%;
-    height: 180px;
-  }
-
-  .next-text {
-    padding: 0 8px;
-  }
-
-  .next-name {
-    font-size: 36px;
-  }
-
-  .next-trip .btn-primary {
-    align-self: flex-start;
-    margin-left: 8px;
-  }
-
-  .footer {
-    flex-direction: column;
-    gap: 8px;
-    padding: 24px 20px;
-    text-align: center;
+    height: 170px;
   }
 
   .lightbox {

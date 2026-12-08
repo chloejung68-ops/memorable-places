@@ -4,155 +4,164 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Memorable Places</title>
-  <!-- Inter font from Google Fonts -->
+  <!-- fonts from Google Fonts: Pacifico (title), Patrick Hand (headings), Lora (text) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=8">
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Pacifico&family=Patrick+Hand&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=10">
 </head>
 <body>
   <!-- Lets keyboard users jump past the menu -->
   <a class="skip-link" href="#main">Skip to main content</a>
 
-  <!-- navigation -->
-  <header class="nav">
-    <a class="logo" href="index.html">
-      <span class="logo-mark"><img src="img/icons/logo-pin.svg" alt="" width="20" height="20"></span>
-      Memorable Places
-    </a>
-    <nav class="nav-links">
-      <a class="active" aria-current="page" href="index.html">Home</a>
-      <a href="#trips">Trips</a>
+  <!-- blog header: big title + tab menu -->
+  <header class="blog-header">
+    <h1 class="blog-title"><a href="index.html">Memorable Places</a></h1>
+    <p class="blog-tagline">where I went, what I ate, and way too many photos</p>
+    <nav class="tab-menu">
+      <a class="active" aria-current="page" href="index.html">home</a>
+      <a href="index.html#trips">trips</a>
     </nav>
-    <!-- Search: type a city or country and press Enter (see script.js) -->
-    <form class="search" id="search-form" role="search">
-      <input class="search-input" id="search-input" type="search" placeholder="Search a city…"
-             aria-label="Search a city or country" list="city-list">
-      <datalist id="city-list">
-        <option value="Tokyo"></option>
-        <option value="Seoul"></option>
-        <option value="Beijing"></option>
-        <option value="Sicily"></option>
-        <option value="Switzerland"></option>
-      </datalist>
-      <button class="circle-btn" type="submit" aria-label="Search"><img src="img/icons/search.svg" alt="" width="20" height="20"></button>
-      <p class="search-message" id="search-message" aria-live="polite"></p>
-    </form>
   </header>
 
-  <main id="main">
-    <!-- hero -->
-    <section class="home-hero">
-      <p class="badge">5 trips · 2019 to 2024</p>
-      <h1 class="home-title">Memorable Places</h1>
-      <p class="home-intro">
-        My travel journal for the places I keep talking about.<br>
-        Where I went, what I ate, and way too many photos.
-      </p>
-    </section>
+  <div class="blog">
+    <!-- left sidebar -->
+    <aside class="sidebar">
+      <section class="widget">
+        <h2 class="widget-title">.about me :)</h2>
+        <img class="polaroid" src="img/swiss/swiss-02.jpg" alt="A turquoise lake seen through the trees">
+        <p class="widget-text">hi! I'm a student at UMich and this is where I keep my trips. mostly photos and food lol</p>
+      </section>
+      <section class="widget">
+        <h2 class="widget-title">.my trips</h2>
+        <ul class="trip-list">
+          <li><a href="seoul.html">Seoul</a> <span>Oct 2024</span></li>
+          <li><a href="switzerland.html">Switzerland</a> <span>Jul 2024</span></li>
+          <li><a href="tokyo.html">Tokyo</a> <span>Apr 2023</span></li>
+          <li><a href="sicily.html">Sicily</a> <span>Sep 2022</span></li>
+          <li><a href="beijing.html">Beijing</a> <span>May 2019</span></li>
+        </ul>
+      </section>
+      <section class="widget">
+        <h2 class="widget-title">.so far</h2>
+        <p class="widget-text">5 trips · 5 countries<br>2019 to 2024</p>
+      </section>
+    </aside>
 
-    <!-- my trips (one card per city) -->
-    <section class="container trips" id="trips">
-      <div class="trips-head">
-        <div>
-          <h2 class="section-title">Where I've been</h2>
-          <p class="section-sub">Click a trip to see more.</p>
+    <main class="blog-main" id="main">
+      <!-- trips: one blog post per trip -->
+      <section id="trips">
+        <div class="post trips-head">
+          <h2 class="post-title"><span aria-hidden="true">⊹ .</span> my trips <span aria-hidden="true">⊹</span></h2>
+          <p class="post-text">Click a trip to see the places, food and photos.</p>
+          <div class="trips-controls">
+            <!-- Region filter (script.js hides posts that don't match) -->
+            <div class="chips">
+              <button class="chip active" aria-pressed="true" data-region="all">all</button>
+              <button class="chip" aria-pressed="false" data-region="asia">asia</button>
+              <button class="chip" aria-pressed="false" data-region="europe">europe</button>
+            </div>
+            <!-- Sort button (script.js reorders the posts by data-date) -->
+            <button class="sort-btn" id="sort-btn">Newest first</button>
+          </div>
+          <p class="trips-count" id="trips-count" aria-live="polite">Showing 5 trips</p>
         </div>
-        <div class="trips-controls">
-          <!-- Region filter (script.js hides cards that don't match) -->
-          <div class="chips">
-            <button class="chip active" aria-pressed="true" data-region="all">All</button>
-            <button class="chip" aria-pressed="false" data-region="asia">Asia</button>
-            <button class="chip" aria-pressed="false" data-region="europe">Europe</button>
-          </div>
-          <!-- Sort button (script.js reorders the cards by data-date) -->
-          <button class="sort-btn" id="sort-btn">Newest first</button>
+
+        <div class="trip-grid" id="trip-grid">
+          <article class="trip-card" data-region="asia" data-date="2024-10">
+            <p class="post-date">October 2024</p>
+            <div class="post">
+              <h3 class="post-title"><span aria-hidden="true">⊹ .</span> <a class="trip-name" href="seoul.html">Seoul</a> <span aria-hidden="true">⊹</span></h3>
+              <img class="post-photo" src="img/korea/korea-04.jpg" alt="A 'Be quiet' sign over hanok rooftops in Bukchon">
+              <p class="post-text">4 days in Seoul with my family. We walked a lot and ate even more.</p>
+              <p class="post-meta"><img class="flag" src="img/flags/kr.svg" alt=""> South Korea · 4 days · with family</p>
+              <a class="keep-reading" href="seoul.html">keep reading :) &gt;&gt;</a>
+            </div>
+          </article>
+          <article class="trip-card" data-region="europe" data-date="2024-07">
+            <p class="post-date">July 2024</p>
+            <div class="post">
+              <h3 class="post-title"><span aria-hidden="true">⊹ .</span> <a class="trip-name" href="switzerland.html">Switzerland</a> <span aria-hidden="true">⊹</span></h3>
+              <img class="post-photo" src="img/swiss/swiss-04.jpg" alt="Hikers by a yellow signpost in green alpine meadows">
+              <p class="post-text">Took trains all over the Alps with friends. Every view looked fake.</p>
+              <p class="post-meta"><img class="flag" src="img/flags/ch.svg" alt=""> Switzerland · 8 days · with friends</p>
+              <a class="keep-reading" href="switzerland.html">keep reading :) &gt;&gt;</a>
+            </div>
+          </article>
+          <article class="trip-card" data-region="asia" data-date="2023-04">
+            <p class="post-date">April 2023</p>
+            <div class="post">
+              <h3 class="post-title"><span aria-hidden="true">⊹ .</span> <a class="trip-name" href="tokyo.html">Tokyo</a> <span aria-hidden="true">⊹</span></h3>
+              <img class="post-photo" src="img/japan/japan-02.jpg" alt="Walking down a busy Asakusa street in a yukata">
+              <p class="post-text">Walked around Asakusa in yukata with my friends and had ramen way too many times.</p>
+              <p class="post-meta"><img class="flag" src="img/flags/jp.svg" alt=""> Japan · 5 days · with friends</p>
+              <a class="keep-reading" href="tokyo.html">keep reading :) &gt;&gt;</a>
+            </div>
+          </article>
+          <article class="trip-card" data-region="europe" data-date="2022-09">
+            <p class="post-date">September 2022</p>
+            <div class="post">
+              <h3 class="post-title"><span aria-hidden="true">⊹ .</span> <a class="trip-name" href="sicily.html">Sicily</a> <span aria-hidden="true">⊹</span></h3>
+              <img class="post-photo" src="img/sicily/sicily-05.jpg" alt="Old volcanic craters on Mount Etna">
+              <p class="post-text">A road trip around the island. Volcano, beaches, and a cannoli basically every day.</p>
+              <p class="post-meta"><img class="flag" src="img/flags/it.svg" alt=""> Italy · 7 days · road trip</p>
+              <a class="keep-reading" href="sicily.html">keep reading :) &gt;&gt;</a>
+            </div>
+          </article>
+          <article class="trip-card" data-region="asia" data-date="2019-05">
+            <p class="post-date">May 2019</p>
+            <div class="post">
+              <h3 class="post-title"><span aria-hidden="true">⊹ .</span> <a class="trip-name" href="beijing.html">Beijing</a> <span aria-hidden="true">⊹</span></h3>
+              <img class="post-photo" src="img/china/china-01.jpg" alt="Selfie with a friend on the Great Wall">
+              <p class="post-text">My first big solo trip! Great Wall, old alleys, and so many dumplings.</p>
+              <p class="post-meta"><img class="flag" src="img/flags/cn.svg" alt=""> China · 5 days · solo trip</p>
+              <a class="keep-reading" href="beijing.html">keep reading :) &gt;&gt;</a>
+            </div>
+          </article>
         </div>
-      </div>
+      </section>
+    </main>
 
-      <p class="trips-count" id="trips-count" aria-live="polite">Showing 5 trips</p>
-
-      <div class="trip-grid" id="trip-grid">
-        <a class="trip-card" href="seoul.html" data-region="asia" data-date="2024-10">
-          <img class="trip-photo" src="img/korea/korea-04.jpg" alt="A 'Be quiet' sign over hanok rooftops in Bukchon">
-          <div class="trip-body">
-            <p class="trip-country"><img class="flag" src="img/flags/kr.svg" alt=""> South Korea · Asia</p>
-            <h3 class="trip-name">Seoul</h3>
-            <p class="trip-desc">4 days in Seoul with my family. We walked a lot and ate even more.</p>
-            <p class="trip-meta">
-              <span><img src="img/icons/calendar.svg" alt="" width="16" height="16"> Oct 2024</span>
-              <span><img src="img/icons/clock-gray.svg" alt="" width="16" height="16"> 4 days</span>
-              <span><img src="img/icons/heart-blue.svg" alt="" width="16" height="16"> With family</span>
-            </p>
-            <span class="trip-link">See trip <img src="img/icons/arrow-right-blue.svg" alt="" width="16" height="16"></span>
-          </div>
-        </a>
-        <a class="trip-card" href="switzerland.html" data-region="europe" data-date="2024-07">
-          <img class="trip-photo" src="img/swiss/swiss-04.jpg" alt="Hikers by a yellow signpost in green alpine meadows">
-          <div class="trip-body">
-            <p class="trip-country"><img class="flag" src="img/flags/ch.svg" alt=""> Switzerland · Europe</p>
-            <h3 class="trip-name">Switzerland</h3>
-            <p class="trip-desc">Took trains all over the Alps with friends. Every view looked fake.</p>
-            <p class="trip-meta">
-              <span><img src="img/icons/calendar.svg" alt="" width="16" height="16"> Jul 2024</span>
-              <span><img src="img/icons/clock-gray.svg" alt="" width="16" height="16"> 8 days</span>
-              <span><img src="img/icons/heart-blue.svg" alt="" width="16" height="16"> With friends</span>
-            </p>
-            <span class="trip-link">See trip <img src="img/icons/arrow-right-blue.svg" alt="" width="16" height="16"></span>
-          </div>
-        </a>
-        <a class="trip-card" href="tokyo.html" data-region="asia" data-date="2023-04">
-          <img class="trip-photo" src="img/japan/japan-02.jpg" alt="Walking down a busy Asakusa street in a yukata">
-          <div class="trip-body">
-            <p class="trip-country"><img class="flag" src="img/flags/jp.svg" alt=""> Japan · Asia</p>
-            <h3 class="trip-name">Tokyo</h3>
-            <p class="trip-desc">Walked around Asakusa in yukata with my friends and had ramen way too many times.</p>
-            <p class="trip-meta">
-              <span><img src="img/icons/calendar.svg" alt="" width="16" height="16"> Apr 2023</span>
-              <span><img src="img/icons/clock-gray.svg" alt="" width="16" height="16"> 5 days</span>
-              <span><img src="img/icons/heart-blue.svg" alt="" width="16" height="16"> With friends</span>
-            </p>
-            <span class="trip-link">See trip <img src="img/icons/arrow-right-blue.svg" alt="" width="16" height="16"></span>
-          </div>
-        </a>
-        <a class="trip-card" href="sicily.html" data-region="europe" data-date="2022-09">
-          <img class="trip-photo" src="img/sicily/sicily-05.jpg" alt="Old volcanic craters on Mount Etna">
-          <div class="trip-body">
-            <p class="trip-country"><img class="flag" src="img/flags/it.svg" alt=""> Italy · Europe</p>
-            <h3 class="trip-name">Sicily</h3>
-            <p class="trip-desc">A road trip around the island. Volcano, beaches, and a cannoli basically every day.</p>
-            <p class="trip-meta">
-              <span><img src="img/icons/calendar.svg" alt="" width="16" height="16"> Sep 2022</span>
-              <span><img src="img/icons/clock-gray.svg" alt="" width="16" height="16"> 7 days</span>
-              <span><img src="img/icons/heart-blue.svg" alt="" width="16" height="16"> Road trip</span>
-            </p>
-            <span class="trip-link">See trip <img src="img/icons/arrow-right-blue.svg" alt="" width="16" height="16"></span>
-          </div>
-        </a>
-        <a class="trip-card" href="beijing.html" data-region="asia" data-date="2019-05">
-          <img class="trip-photo" src="img/china/china-01.jpg" alt="Selfie with a friend on the Great Wall">
-          <div class="trip-body">
-            <p class="trip-country"><img class="flag" src="img/flags/cn.svg" alt=""> China · Asia</p>
-            <h3 class="trip-name">Beijing</h3>
-            <p class="trip-desc">My first big solo trip! Great Wall, old alleys, and so many dumplings.</p>
-            <p class="trip-meta">
-              <span><img src="img/icons/calendar.svg" alt="" width="16" height="16"> May 2019</span>
-              <span><img src="img/icons/clock-gray.svg" alt="" width="16" height="16"> 5 days</span>
-              <span><img src="img/icons/heart-blue.svg" alt="" width="16" height="16"> Solo trip</span>
-            </p>
-            <span class="trip-link">See trip <img src="img/icons/arrow-right-blue.svg" alt="" width="16" height="16"></span>
-          </div>
-        </a>
-      </div>
-    </section>
-  </main>
+    <!-- right sidebar -->
+    <aside class="sidebar">
+      <section class="widget">
+        <h2 class="widget-title">.whatcha looking for?</h2>
+        <!-- search: type a city or country and press Enter (see script.js) -->
+        <form class="search" id="search-form" role="search">
+          <input class="search-input" id="search-input" type="search" placeholder="search a city..."
+                 aria-label="Search a city or country" list="city-list">
+          <datalist id="city-list">
+            <option value="Tokyo"></option>
+            <option value="Seoul"></option>
+            <option value="Beijing"></option>
+            <option value="Sicily"></option>
+            <option value="Switzerland"></option>
+          </datalist>
+          <button class="search-btn" type="submit">search</button>
+          <p class="search-message" id="search-message" aria-live="polite"></p>
+        </form>
+      </section>
+      <section class="widget">
+        <h2 class="widget-title">.fav pics</h2>
+        <div class="fav-pics">
+          <a href="seoul.html"><img src="img/korea/korea-05.jpg" alt="Cherry blossoms in Seoul"></a>
+          <a href="sicily.html"><img src="img/sicily/sicily-02.jpg" alt="A blue bay in Sicily"></a>
+          <a href="beijing.html"><img src="img/china/china-03.jpg" alt="A dragon lantern in Beijing"></a>
+          <a href="switzerland.html"><img src="img/swiss/swiss-03.jpg" alt="Friends at a waterfall in Switzerland"></a>
+        </div>
+      </section>
+      <section class="widget">
+        <h2 class="widget-title">.made with</h2>
+        <p class="widget-text">HTML, CSS and JavaScript for SI 539 &lt;3</p>
+      </section>
+    </aside>
+  </div>
 
   <!-- footer -->
   <footer class="footer">
-    <p class="footer-brand">Memorable Places</p>
-    <p class="footer-note">SI 539 final project · all photos are mine</p>
+    <p>Memorable Places · SI 539 final project · all photos are mine</p>
   </footer>
 
-  <script src="js/script.js?v=8"></script>
+  <script src="js/script.js?v=10"></script>
 </body>
 </html>

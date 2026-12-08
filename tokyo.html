@@ -4,307 +4,352 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Tokyo · Memorable Places</title>
+  <!-- fonts from Google Fonts: Pacifico (title), Patrick Hand (headings), Lora (text) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=8">
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Pacifico&family=Patrick+Hand&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=10">
 </head>
 <body>
   <!-- Lets keyboard users jump past the menu -->
   <a class="skip-link" href="#main">Skip to main content</a>
 
-  <!-- navigation -->
-  <header class="nav">
-    <a class="logo" href="index.html">
-      <span class="logo-mark"><img src="img/icons/logo-pin.svg" alt="" width="20" height="20"></span>
-      Memorable Places
-    </a>
-    <nav class="nav-links">
-      <a href="index.html">Home</a>
-      <a class="active" aria-current="page" href="index.html#trips">Trips</a>
+  <!-- blog header: big title + tab menu -->
+  <header class="blog-header">
+    <p class="blog-title"><a href="index.html">Memorable Places</a></p>
+    <p class="blog-tagline">where I went, what I ate, and way too many photos</p>
+    <nav class="tab-menu">
+      <a href="index.html">home</a>
+      <a class="active" href="index.html#trips">trips</a>
     </nav>
-    <!-- Search: type a city or country and press Enter (see script.js) -->
-    <form class="search" id="search-form" role="search">
-      <input class="search-input" id="search-input" type="search" placeholder="Search a city…"
-             aria-label="Search a city or country" list="city-list">
-      <datalist id="city-list">
-        <option value="Tokyo"></option>
-        <option value="Seoul"></option>
-        <option value="Beijing"></option>
-        <option value="Sicily"></option>
-        <option value="Switzerland"></option>
-      </datalist>
-      <button class="circle-btn" type="submit" aria-label="Search"><img src="img/icons/search.svg" alt="" width="20" height="20"></button>
-      <p class="search-message" id="search-message" aria-live="polite"></p>
-    </form>
   </header>
 
-  <main class="container" id="main">
-    <!-- breadcrumb -->
-    <div class="breadcrumb">
-      <a class="back-link" href="index.html">
-        <img src="img/icons/arrow-left.svg" alt="" width="16" height="16">
-        All trips
-      </a>
-      <span class="crumb-sep">/</span>
-      <span class="crumb-current">Tokyo</span>
-    </div>
+  <div class="blog">
+    <!-- left sidebar -->
+    <aside class="sidebar">
+      <section class="widget">
+        <h2 class="widget-title">.about me :)</h2>
+        <img class="polaroid" src="img/swiss/swiss-02.jpg" alt="A turquoise lake seen through the trees">
+        <p class="widget-text">hi! I'm a student at UMich and this is where I keep my trips. mostly photos and food lol</p>
+      </section>
+      <section class="widget">
+        <h2 class="widget-title">.my trips</h2>
+        <ul class="trip-list">
+          <li><a href="seoul.html">Seoul</a> <span>Oct 2024</span></li>
+          <li><a href="switzerland.html">Switzerland</a> <span>Jul 2024</span></li>
+          <li><a href="tokyo.html" aria-current="page">Tokyo</a> <span>Apr 2023</span></li>
+          <li><a href="sicily.html">Sicily</a> <span>Sep 2022</span></li>
+          <li><a href="beijing.html">Beijing</a> <span>May 2019</span></li>
+        </ul>
+      </section>
+      <section class="widget">
+        <h2 class="widget-title">.so far</h2>
+        <p class="widget-text">5 trips · 5 countries<br>2019 to 2024</p>
+      </section>
+    </aside>
 
-    <!-- hero: intro + photo gallery -->
-    <section class="city-hero">
-      <div class="city-intro">
-        <div class="trip-meta">
-          <span class="pill"><img class="flag" src="img/flags/jp.svg" alt=""> Japan · East Asia</span>
-          <span class="pill blue"><img src="img/icons/calendar-blue.svg" alt="" width="16" height="16"> Apr 2023 · 5 days</span>
-        </div>
-
-        <div>
-          <h1 class="city-name">Tokyo</h1>
-          <p class="city-desc">Walked around Asakusa in yukata with my friends and had ramen way too many times.</p>
-        </div>
-
-        <div class="facts">
-          <div class="fact">
-            <span class="fact-icon"><img src="img/icons/calendar.svg" alt="" width="20" height="20"></span>
-            <div><p class="fact-label">When</p><p class="fact-value">April 2023</p></div>
-          </div>
-          <div class="fact">
-            <span class="fact-icon"><img src="img/icons/clock-blue.svg" alt="" width="20" height="20"></span>
-            <div><p class="fact-label">How long</p><p class="fact-value">5 days</p></div>
-          </div>
-          <div class="fact">
-            <span class="fact-icon"><img src="img/icons/heart-blue.svg" alt="" width="20" height="20"></span>
-            <div><p class="fact-label">Travelled</p><p class="fact-value">With friends</p></div>
-          </div>
-          <div class="fact">
-            <span class="fact-icon"><img src="img/icons/sun-blue.svg" alt="" width="20" height="20"></span>
-            <div><p class="fact-label">Weather</p><p class="fact-value">Spring · 18°C</p></div>
-          </div>
-        </div>
-
-        <div class="hero-buttons">
-          <a class="btn-primary" href="#photos">
-            See all photos
-            <img src="img/icons/arrow-right-white.svg" alt="" width="18" height="18">
-          </a>
-          <button class="circle-btn like-btn" aria-label="Like this trip" aria-pressed="false" data-like-id="tokyo-trip"><img src="img/icons/heart.svg" alt="" width="18" height="18"></button>
-          <button class="circle-btn" id="share-btn" aria-label="Copy link to this trip"><img src="img/icons/share.svg" alt="" width="18" height="18"></button>
-          <span class="share-message" id="share-message" aria-live="polite"></span>
-        </div>
-      </div>
-
-      <!-- Gallery: click a thumbnail or the arrows (see script.js) -->
-      <div class="gallery">
-        <div class="main-photo">
-          <img id="main-photo" src="img/japan/japan-02.jpg" alt="Walking down a busy Asakusa street in a yukata">
-          <button class="photo-btn expand-btn" id="expand-photo" aria-label="View photo larger">
-            <img src="img/icons/expand.svg" alt="" width="17" height="17">
-          </button>
-          <span class="photo-count">
-            <img src="img/icons/image-white.svg" alt="" width="16" height="16">
-            <span id="photo-count">1 / 3</span>
-          </span>
-          <button class="photo-btn prev-btn" id="prev-photo" aria-label="Previous photo"><img src="img/icons/chevron-left.svg" alt="" width="18" height="18"></button>
-          <button class="photo-btn next-btn" id="next-photo" aria-label="Next photo"><img src="img/icons/chevron-right.svg" alt="" width="18" height="18"></button>
-        </div>
-        <div class="thumbs">
-          <button class="thumb active"><img src="img/japan/japan-02.jpg" alt="Walking down a busy Asakusa street in a yukata"></button>
-          <button class="thumb"><img src="img/japan/japan-04.jpg" alt="The golden flame on the Asahi building across the river"></button>
-          <button class="thumb"><img src="img/japan/japan-10.jpg" alt="Standing between bright red shrine pillars"></button>
-          <!-- Choosing a file adds it to the gallery (see script.js) -->
-          <label class="add-photo">
-            <input class="visually-hidden" id="add-photo-input" type="file" accept="image/*">
-            <img src="img/icons/plus-gray.svg" alt="" width="20" height="20">
-            Add your photo
-          </label>
-        </div>
-      </div>
-    </section>
-
-    <!-- filter tabs -->
-    <div class="filter-bar">
-      <div class="tabs">
-        <button class="tab active" aria-pressed="true" data-filter="all"><img src="img/icons/grid-white.svg" alt="" width="18" height="18"> All</button>
-        <button class="tab" aria-pressed="false" data-filter="places"><img src="img/icons/landmark.svg" alt="" width="18" height="18"> Places</button>
-        <button class="tab" aria-pressed="false" data-filter="food"><img src="img/icons/utensils.svg" alt="" width="18" height="18"> Food</button>
-        <button class="tab" aria-pressed="false" data-filter="photos"><img src="img/icons/image-gray.svg" alt="" width="18" height="18"> Photos</button>
-      </div>
-      <p class="filter-summary">3 places · 3 foods · photos</p>
-    </div>
-
-    <!-- places -->
-    <section class="section" data-section="places">
-      <div class="section-head">
-        <div>
-          <p class="eyebrow">PLACES</p>
-          <h2 class="section-title">Places I loved</h2>
-          <p class="section-sub">My favorite spots from this trip.</p>
-        </div>
-        <a class="text-link" href="index.html#trips">
-          <img src="img/icons/arrow-right-dark.svg" alt="" width="18" height="18">
-          See all trips
+    <main class="blog-main" id="main">
+      <!-- breadcrumb -->
+      <div class="breadcrumb">
+        <a class="back-link" href="index.html">
+          <img src="img/icons/arrow-left.svg" alt="" width="16" height="16">
+          All trips
         </a>
+        <span class="crumb-sep">/</span>
+        <span class="crumb-current">Tokyo</span>
       </div>
-      <div class="card-row">
-        <article class="spot-card">
-          <div class="spot-photo">
-            <img src="img/japan/japan-02.jpg" alt="Walking down a busy Asakusa street in a yukata">
-            <span class="spot-tag">Temple · Heritage</span>
-            <button class="circle-btn like-btn" aria-label="Like Asakusa in a Yukata" aria-pressed="false" data-like-id="tokyo-asakusa-in-a-yukata"><img src="img/icons/heart.svg" alt="" width="18" height="18"></button>
-          </div>
-          <div class="spot-text">
-            <p class="spot-day">DAY 1</p>
-            <h3 class="spot-title">Asakusa in a Yukata</h3>
-            <p class="spot-desc">We rented yukata and walked around Senso-ji. Stopped at pretty much every snack stall.</p>
-            <p class="spot-meta">
-              <span><img src="img/icons/pin-gray.svg" alt="" width="15" height="15"> Asakusa</span>
-              <span><img src="img/icons/clock-gray.svg" alt="" width="15" height="15"> Morning</span>
-            </p>
-          </div>
-        </article>
-        <article class="spot-card">
-          <div class="spot-photo">
-            <img src="img/japan/japan-04.jpg" alt="The golden flame on the Asahi building across the river">
-            <span class="spot-tag">City · Views</span>
-            <button class="circle-btn like-btn" aria-label="Like Sumida Riverside" aria-pressed="false" data-like-id="tokyo-sumida-riverside"><img src="img/icons/heart.svg" alt="" width="18" height="18"></button>
-          </div>
-          <div class="spot-text">
-            <p class="spot-day">DAY 2</p>
-            <h3 class="spot-title">Sumida Riverside</h3>
-            <p class="spot-desc">Right across from Asakusa. You can't miss the gold "flame" on the Asahi building lol.</p>
-            <p class="spot-meta">
-              <span><img src="img/icons/pin-gray.svg" alt="" width="15" height="15"> Sumida</span>
-              <span><img src="img/icons/clock-gray.svg" alt="" width="15" height="15"> Afternoon</span>
-            </p>
-          </div>
-        </article>
-        <article class="spot-card">
-          <div class="spot-photo">
-            <img src="img/japan/japan-10.jpg" alt="Standing between bright red shrine pillars">
-            <span class="spot-tag">Shrine · Nature</span>
-            <button class="circle-btn like-btn" aria-label="Like Red Shrine Gates" aria-pressed="false" data-like-id="tokyo-red-shrine-gates"><img src="img/icons/heart.svg" alt="" width="18" height="18"></button>
-          </div>
-          <div class="spot-text">
-            <p class="spot-day">DAY 4</p>
-            <h3 class="spot-title">Red Shrine Gates</h3>
-            <p class="spot-desc">Found a quiet shrine with bright red pillars. Nice break from the crowds.</p>
-            <p class="spot-meta">
-              <span><img src="img/icons/pin-gray.svg" alt="" width="15" height="15"> Tokyo</span>
-              <span><img src="img/icons/clock-gray.svg" alt="" width="15" height="15"> Rainy afternoon</span>
-            </p>
-          </div>
-        </article>
-      </div>
-    </section>
 
-    <!-- food -->
-    <section class="section" data-section="food">
-      <div class="section-head">
-        <div>
-          <p class="eyebrow">FOOD</p>
-          <h2 class="section-title">What I ate</h2>
-          <p class="section-sub">Food I still think about.</p>
-        </div>
-      </div>
-      <div class="card-row">
-        <article class="food-card">
-          <img src="img/japan/japan-07.jpg" alt="A bowl of ramen on a wooden counter">
-          <div>
-            <h3 class="food-name">Ramen <span class="food-type">Noodles</span></h3>
-            <p class="food-desc">Tiny counter shop, really rich broth. So good.</p>
-            <span class="rating">★ 4.8</span>
-          </div>
-        </article>
-        <article class="food-card">
-          <img src="img/japan/japan-08.jpg" alt="A beef rice bowl topped with a raw egg yolk">
-          <div>
-            <h3 class="food-name">Beef Bowl <span class="food-type">Rice bowl</span></h3>
-            <p class="food-desc">Beef with a raw egg yolk on top. Mix it all together, trust me.</p>
-            <span class="rating">★ 5.0</span>
-          </div>
-        </article>
-        <article class="food-card">
-          <img src="img/japan/japan-05.jpg" alt="A Japanese set-meal menu with pictures">
-          <div>
-            <h3 class="food-name">Set Meal <span class="food-type">Lunch</span></h3>
-            <p class="food-desc">Couldn't read the menu so I just pointed at the pictures. Worked out fine.</p>
-            <span class="rating">★ 4.2</span>
-          </div>
-        </article>
-      </div>
-    </section>
+      <p class="post-date">April 2023</p>
 
-    <!-- photos -->
-    <section class="section" data-section="photos" id="photos">
-      <div class="section-head">
-        <div>
-          <p class="eyebrow">PHOTOS</p>
-          <h2 class="section-title">From my camera roll</h2>
-          <p class="section-sub">Random photos from my phone.</p>
+      <!-- hero: intro + photo gallery -->
+      <section class="city-hero">
+        <div class="city-intro">
+          <div class="trip-meta">
+            <span class="pill"><img class="flag" src="img/flags/jp.svg" alt=""> Japan · East Asia</span>
+            <span class="pill blue"><img src="img/icons/calendar-blue.svg" alt="" width="16" height="16"> Apr 2023 · 5 days</span>
+          </div>
+
+          <div>
+            <h1 class="city-name">Tokyo</h1>
+            <p class="city-desc">Walked around Asakusa in yukata with my friends and had ramen way too many times.</p>
+          </div>
+
+          <div class="facts">
+            <div class="fact">
+              <span class="fact-icon"><img src="img/icons/calendar.svg" alt="" width="20" height="20"></span>
+              <div><p class="fact-label">When</p><p class="fact-value">April 2023</p></div>
+            </div>
+            <div class="fact">
+              <span class="fact-icon"><img src="img/icons/clock-blue.svg" alt="" width="20" height="20"></span>
+              <div><p class="fact-label">How long</p><p class="fact-value">5 days</p></div>
+            </div>
+            <div class="fact">
+              <span class="fact-icon"><img src="img/icons/heart-blue.svg" alt="" width="20" height="20"></span>
+              <div><p class="fact-label">Travelled</p><p class="fact-value">With friends</p></div>
+            </div>
+            <div class="fact">
+              <span class="fact-icon"><img src="img/icons/sun-blue.svg" alt="" width="20" height="20"></span>
+              <div><p class="fact-label">Weather</p><p class="fact-value">Spring · 18°C</p></div>
+            </div>
+          </div>
+
+          <div class="hero-buttons">
+            <a class="btn-primary" href="#photos">
+              See all photos
+              <img src="img/icons/arrow-right-dark.svg" alt="" width="18" height="18">
+            </a>
+            <button class="circle-btn like-btn" aria-label="Like this trip" aria-pressed="false" data-like-id="tokyo-trip"><img src="img/icons/heart.svg" alt="" width="18" height="18"></button>
+            <button class="circle-btn" id="share-btn" aria-label="Copy link to this trip"><img src="img/icons/share.svg" alt="" width="18" height="18"></button>
+            <span class="share-message" id="share-message" aria-live="polite"></span>
+          </div>
         </div>
+
+        <!-- Gallery: click a thumbnail or the arrows (see script.js) -->
+        <div class="gallery">
+          <div class="main-photo">
+            <img id="main-photo" src="img/japan/japan-02.jpg" alt="Walking down a busy Asakusa street in a yukata">
+            <button class="photo-btn expand-btn" id="expand-photo" aria-label="View photo larger">
+              <img src="img/icons/expand.svg" alt="" width="17" height="17">
+            </button>
+            <span class="photo-count">
+              <img src="img/icons/image-white.svg" alt="" width="16" height="16">
+              <span id="photo-count">1 / 3</span>
+            </span>
+            <button class="photo-btn prev-btn" id="prev-photo" aria-label="Previous photo"><img src="img/icons/chevron-left.svg" alt="" width="18" height="18"></button>
+            <button class="photo-btn next-btn" id="next-photo" aria-label="Next photo"><img src="img/icons/chevron-right.svg" alt="" width="18" height="18"></button>
+          </div>
+          <div class="thumbs">
+            <button class="thumb active"><img src="img/japan/japan-02.jpg" alt="Walking down a busy Asakusa street in a yukata"></button>
+            <button class="thumb"><img src="img/japan/japan-04.jpg" alt="The golden flame on the Asahi building across the river"></button>
+            <button class="thumb"><img src="img/japan/japan-10.jpg" alt="Standing between bright red shrine pillars"></button>
+            <!-- Choosing a file adds it to the gallery (see script.js) -->
+            <label class="add-photo">
+              <input class="visually-hidden" id="add-photo-input" type="file" accept="image/*">
+              <img src="img/icons/plus-gray.svg" alt="" width="20" height="20">
+              Add your photo
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- filter tabs -->
+      <div class="filter-bar">
+        <div class="tabs">
+          <button class="tab active" aria-pressed="true" data-filter="all"><img src="img/icons/grid-white.svg" alt="" width="18" height="18"> All</button>
+          <button class="tab" aria-pressed="false" data-filter="places"><img src="img/icons/landmark.svg" alt="" width="18" height="18"> Places</button>
+          <button class="tab" aria-pressed="false" data-filter="food"><img src="img/icons/utensils.svg" alt="" width="18" height="18"> Food</button>
+          <button class="tab" aria-pressed="false" data-filter="photos"><img src="img/icons/image-gray.svg" alt="" width="18" height="18"> Photos</button>
+        </div>
+        <p class="filter-summary">3 places · 3 foods · photos</p>
       </div>
-      <div class="photo-grid">
-          <!-- My own photos from Japan (img/japan). The first one is tall. -->
-          <figure class="photo tall">
-            <img src="img/japan/japan-02.jpg" alt="Walking down a busy Asakusa street in a yukata">
-            <figcaption class="caption"><img src="img/icons/pin.svg" alt="" width="14" height="14"> Yukata walk · Asakusa</figcaption>
-          </figure>
-          <figure class="photo">
-            <img src="img/japan/japan-03.jpg" alt="Asakusa shop signs and anime posters">
-            <figcaption class="caption"><img src="img/icons/pin.svg" alt="" width="14" height="14"> Asakusa</figcaption>
-          </figure>
-          <figure class="photo">
+
+      <!-- places -->
+      <section class="section" data-section="places">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">PLACES</p>
+            <h2 class="section-title"><span aria-hidden="true">⊹ .</span> Places I loved <span aria-hidden="true">⊹</span></h2>
+            <p class="section-sub">My favorite spots from this trip.</p>
+          </div>
+          <a class="text-link" href="index.html#trips">
+            <img src="img/icons/arrow-right-dark.svg" alt="" width="18" height="18">
+            See all trips
+          </a>
+        </div>
+        <div class="card-row">
+          <article class="spot-card">
+            <div class="spot-photo">
+              <img src="img/japan/japan-02.jpg" alt="Walking down a busy Asakusa street in a yukata">
+              <span class="spot-tag">Temple · Heritage</span>
+              <button class="circle-btn like-btn" aria-label="Like Asakusa in a Yukata" aria-pressed="false" data-like-id="tokyo-asakusa-in-a-yukata"><img src="img/icons/heart.svg" alt="" width="18" height="18"></button>
+            </div>
+            <div class="spot-text">
+              <p class="spot-day">DAY 1</p>
+              <h3 class="spot-title">Asakusa in a Yukata</h3>
+              <p class="spot-desc">We rented yukata and walked around Senso-ji. Stopped at pretty much every snack stall.</p>
+              <p class="spot-meta">
+                <span><img src="img/icons/pin-gray.svg" alt="" width="15" height="15"> Asakusa</span>
+                <span><img src="img/icons/clock-gray.svg" alt="" width="15" height="15"> Morning</span>
+              </p>
+            </div>
+          </article>
+          <article class="spot-card">
+            <div class="spot-photo">
+              <img src="img/japan/japan-04.jpg" alt="The golden flame on the Asahi building across the river">
+              <span class="spot-tag">City · Views</span>
+              <button class="circle-btn like-btn" aria-label="Like Sumida Riverside" aria-pressed="false" data-like-id="tokyo-sumida-riverside"><img src="img/icons/heart.svg" alt="" width="18" height="18"></button>
+            </div>
+            <div class="spot-text">
+              <p class="spot-day">DAY 2</p>
+              <h3 class="spot-title">Sumida Riverside</h3>
+              <p class="spot-desc">Right across from Asakusa. You can't miss the gold "flame" on the Asahi building lol.</p>
+              <p class="spot-meta">
+                <span><img src="img/icons/pin-gray.svg" alt="" width="15" height="15"> Sumida</span>
+                <span><img src="img/icons/clock-gray.svg" alt="" width="15" height="15"> Afternoon</span>
+              </p>
+            </div>
+          </article>
+          <article class="spot-card">
+            <div class="spot-photo">
+              <img src="img/japan/japan-10.jpg" alt="Standing between bright red shrine pillars">
+              <span class="spot-tag">Shrine · Nature</span>
+              <button class="circle-btn like-btn" aria-label="Like Red Shrine Gates" aria-pressed="false" data-like-id="tokyo-red-shrine-gates"><img src="img/icons/heart.svg" alt="" width="18" height="18"></button>
+            </div>
+            <div class="spot-text">
+              <p class="spot-day">DAY 4</p>
+              <h3 class="spot-title">Red Shrine Gates</h3>
+              <p class="spot-desc">Found a quiet shrine with bright red pillars. Nice break from the crowds.</p>
+              <p class="spot-meta">
+                <span><img src="img/icons/pin-gray.svg" alt="" width="15" height="15"> Tokyo</span>
+                <span><img src="img/icons/clock-gray.svg" alt="" width="15" height="15"> Rainy afternoon</span>
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- food -->
+      <section class="section" data-section="food">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">FOOD</p>
+            <h2 class="section-title"><span aria-hidden="true">⊹ .</span> What I ate <span aria-hidden="true">⊹</span></h2>
+            <p class="section-sub">Food I still think about.</p>
+          </div>
+        </div>
+        <div class="card-row">
+          <article class="food-card">
             <img src="img/japan/japan-07.jpg" alt="A bowl of ramen on a wooden counter">
-            <figcaption class="caption"><img src="img/icons/pin.svg" alt="" width="14" height="14"> Late-night ramen</figcaption>
-          </figure>
-          <figure class="photo">
-            <img src="img/japan/japan-10.jpg" alt="Posing between red shrine pillars">
-            <figcaption class="caption"><img src="img/icons/pin.svg" alt="" width="14" height="14"> Shrine walk</figcaption>
-          </figure>
-          <figure class="photo">
-            <img src="img/japan/japan-06.jpg" alt="A Japanese drugstore display">
-            <figcaption class="caption"><img src="img/icons/pin.svg" alt="" width="14" height="14"> Little details</figcaption>
-          </figure>
-          <figure class="photo">
-            <img src="img/japan/japan-01.jpg" alt="Mirror selfie with a friend, both in yukata">
-          </figure>
-          <figure class="photo">
-            <img src="img/japan/japan-04.jpg" alt="Asakusa skyline with the golden flame building">
-          </figure>
-          <figure class="photo">
-            <img src="img/japan/japan-05.jpg" alt="A Japanese restaurant menu">
-          </figure>
-          <figure class="photo">
-            <img src="img/japan/japan-08.jpg" alt="Ramen and soup on a tray">
-          </figure>
-          <figure class="photo">
-            <img src="img/japan/japan-09.jpg" alt="Reading a menu together in yukata">
-          </figure>
-          <figure class="photo">
-            <img src="img/japan/japan-11.jpg" alt="A selfie in a convenience store mirror">
-          </figure>
-      </div>
-    </section>
+            <div>
+              <h3 class="food-name">Ramen <span class="food-type">Noodles</span></h3>
+              <p class="food-desc">Tiny counter shop, really rich broth. So good.</p>
+              <span class="rating">★ 4.8</span>
+            </div>
+          </article>
+          <article class="food-card">
+            <img src="img/japan/japan-08.jpg" alt="A beef rice bowl topped with a raw egg yolk">
+            <div>
+              <h3 class="food-name">Beef Bowl <span class="food-type">Rice bowl</span></h3>
+              <p class="food-desc">Beef with a raw egg yolk on top. Mix it all together, trust me.</p>
+              <span class="rating">★ 5.0</span>
+            </div>
+          </article>
+          <article class="food-card">
+            <img src="img/japan/japan-05.jpg" alt="A Japanese set-meal menu with pictures">
+            <div>
+              <h3 class="food-name">Set Meal <span class="food-type">Lunch</span></h3>
+              <p class="food-desc">Couldn't read the menu so I just pointed at the pictures. Worked out fine.</p>
+              <span class="rating">★ 4.2</span>
+            </div>
+          </article>
+        </div>
+      </section>
 
-    <!-- next trip -->
-    <a class="next-trip" href="seoul.html">
-      <img src="img/korea/korea-02.jpg" alt="Seoul">
-      <div class="next-text">
-        <p class="eyebrow">NEXT TRIP</p>
-        <p class="next-name">Seoul</p>
-        <p class="next-desc">Oct 2024 · Bukchon, COEX and a lot of bread</p>
-      </div>
-      <span class="btn-primary">
-        Go to Seoul
-        <img src="img/icons/arrow-right-white.svg" alt="" width="18" height="18">
-      </span>
-    </a>
-  </main>
+      <!-- photos -->
+      <section class="section" data-section="photos" id="photos">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">PHOTOS</p>
+            <h2 class="section-title"><span aria-hidden="true">⊹ .</span> From my camera roll <span aria-hidden="true">⊹</span></h2>
+            <p class="section-sub">Random photos from my phone.</p>
+          </div>
+        </div>
+        <div class="photo-grid">
+            <!-- My own photos from Japan (img/japan). The first one is tall. -->
+            <figure class="photo tall">
+              <img src="img/japan/japan-02.jpg" alt="Walking down a busy Asakusa street in a yukata">
+              <figcaption class="caption"><img src="img/icons/pin.svg" alt="" width="14" height="14"> Yukata walk · Asakusa</figcaption>
+            </figure>
+            <figure class="photo">
+              <img src="img/japan/japan-03.jpg" alt="Asakusa shop signs and anime posters">
+              <figcaption class="caption"><img src="img/icons/pin.svg" alt="" width="14" height="14"> Asakusa</figcaption>
+            </figure>
+            <figure class="photo">
+              <img src="img/japan/japan-07.jpg" alt="A bowl of ramen on a wooden counter">
+              <figcaption class="caption"><img src="img/icons/pin.svg" alt="" width="14" height="14"> Late-night ramen</figcaption>
+            </figure>
+            <figure class="photo">
+              <img src="img/japan/japan-10.jpg" alt="Posing between red shrine pillars">
+              <figcaption class="caption"><img src="img/icons/pin.svg" alt="" width="14" height="14"> Shrine walk</figcaption>
+            </figure>
+            <figure class="photo">
+              <img src="img/japan/japan-06.jpg" alt="A Japanese drugstore display">
+              <figcaption class="caption"><img src="img/icons/pin.svg" alt="" width="14" height="14"> Little details</figcaption>
+            </figure>
+            <figure class="photo">
+              <img src="img/japan/japan-01.jpg" alt="Mirror selfie with a friend, both in yukata">
+            </figure>
+            <figure class="photo">
+              <img src="img/japan/japan-04.jpg" alt="Asakusa skyline with the golden flame building">
+            </figure>
+            <figure class="photo">
+              <img src="img/japan/japan-05.jpg" alt="A Japanese restaurant menu">
+            </figure>
+            <figure class="photo">
+              <img src="img/japan/japan-08.jpg" alt="Ramen and soup on a tray">
+            </figure>
+            <figure class="photo">
+              <img src="img/japan/japan-09.jpg" alt="Reading a menu together in yukata">
+            </figure>
+            <figure class="photo">
+              <img src="img/japan/japan-11.jpg" alt="A selfie in a convenience store mirror">
+            </figure>
+        </div>
+      </section>
+
+      <!-- next trip -->
+      <a class="next-trip" href="seoul.html">
+        <img src="img/korea/korea-02.jpg" alt="Seoul">
+        <div class="next-text">
+          <p class="eyebrow">NEXT TRIP</p>
+          <p class="next-name">Seoul</p>
+          <p class="next-desc">Oct 2024 · Bukchon, COEX and a lot of bread</p>
+        </div>
+        <span class="btn-primary">
+          Go to Seoul
+          <img src="img/icons/arrow-right-dark.svg" alt="" width="18" height="18">
+        </span>
+      </a>
+    </main>
+
+    <!-- right sidebar -->
+    <aside class="sidebar">
+      <section class="widget">
+        <h2 class="widget-title">.whatcha looking for?</h2>
+        <!-- search: type a city or country and press Enter (see script.js) -->
+        <form class="search" id="search-form" role="search">
+          <input class="search-input" id="search-input" type="search" placeholder="search a city..."
+                 aria-label="Search a city or country" list="city-list">
+          <datalist id="city-list">
+            <option value="Tokyo"></option>
+            <option value="Seoul"></option>
+            <option value="Beijing"></option>
+            <option value="Sicily"></option>
+            <option value="Switzerland"></option>
+          </datalist>
+          <button class="search-btn" type="submit">search</button>
+          <p class="search-message" id="search-message" aria-live="polite"></p>
+        </form>
+      </section>
+      <section class="widget">
+        <h2 class="widget-title">.fav pics</h2>
+        <div class="fav-pics">
+          <a href="seoul.html"><img src="img/korea/korea-05.jpg" alt="Cherry blossoms in Seoul"></a>
+          <a href="sicily.html"><img src="img/sicily/sicily-02.jpg" alt="A blue bay in Sicily"></a>
+          <a href="beijing.html"><img src="img/china/china-03.jpg" alt="A dragon lantern in Beijing"></a>
+          <a href="switzerland.html"><img src="img/swiss/swiss-03.jpg" alt="Friends at a waterfall in Switzerland"></a>
+        </div>
+      </section>
+      <section class="widget">
+        <h2 class="widget-title">.made with</h2>
+        <p class="widget-text">HTML, CSS and JavaScript for SI 539 &lt;3</p>
+      </section>
+    </aside>
+  </div>
 
   <!-- footer -->
   <footer class="footer">
-    <p class="footer-brand">Memorable Places</p>
-    <p class="footer-note">SI 539 final project · all photos are mine</p>
+    <p>Memorable Places · SI 539 final project · all photos are mine</p>
   </footer>
 
   <!-- Big photo viewer. Hidden until a photo is clicked (see script.js) -->
@@ -314,6 +359,6 @@
     <p class="lightbox-caption" id="lightbox-caption"></p>
   </div>
 
-  <script src="js/script.js?v=8"></script>
+  <script src="js/script.js?v=10"></script>
 </body>
 </html>
