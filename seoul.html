@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=2">
+  <link rel="stylesheet" href="css/style.css?v=3">
 </head>
 <body>
   <!-- Lets keyboard users jump past the menu -->
@@ -242,36 +242,56 @@
           <h2 class="section-title">From my camera roll</h2>
           <p class="section-sub">Little moments from the trip that didn’t fit anywhere else.</p>
         </div>
-        <a class="text-link" href="#photos">
+        <button class="text-link view-all" id="view-all">
           <img src="img/icons/image.svg" alt="" width="18" height="18">
           <span>View all photos</span>
-        </a>
+        </button>
       </div>
       <div class="photo-grid">
-          <!-- Empty photo slots, like in the Figma design -->
+          <!-- My own photos from Korea (img/korea). The first one is tall. -->
           <figure class="photo tall">
-            <img class="placeholder-icon" src="img/icons/image-light.svg" alt="" width="32" height="32">
-            <span class="photo-label">Photo 1</span>
-            <figcaption class="caption"><img src="img/icons/pin.svg" alt="" width="14" height="14"> Gyeongbokgung Palace · Day 1</figcaption>
+            <img src="img/korea/korea-01.jpg" alt="Giant digital screens between skyscrapers">
+            <figcaption class="caption"><img src="img/icons/pin.svg" alt="" width="14" height="14"> City screens</figcaption>
           </figure>
           <figure class="photo">
-            <img class="placeholder-icon" src="img/icons/image-light.svg" alt="" width="32" height="32">
-            <span class="photo-label">Photo 2</span>
-            <figcaption class="caption"><img src="img/icons/pin.svg" alt="" width="14" height="14"> Bukchon Hanok Village · Day 2</figcaption>
+            <img src="img/korea/korea-02.jpg" alt="A palace and gardens seen from above, with the city behind">
+            <figcaption class="caption"><img src="img/icons/pin.svg" alt="" width="14" height="14"> Palace from above</figcaption>
           </figure>
           <figure class="photo">
-            <img class="placeholder-icon" src="img/icons/image-light.svg" alt="" width="32" height="32">
-            <span class="photo-label">Photo 4</span>
-            <figcaption class="caption"><img src="img/icons/pin.svg" alt="" width="14" height="14"> Little details</figcaption>
+            <img src="img/korea/korea-03.jpg" alt="A big plate of grilled meat for dinner">
+            <figcaption class="caption"><img src="img/icons/pin.svg" alt="" width="14" height="14"> Night food</figcaption>
           </figure>
           <figure class="photo">
-            <img class="placeholder-icon" src="img/icons/image-light.svg" alt="" width="32" height="32">
-            <span class="photo-label">Photo 3</span>
-            <figcaption class="caption"><img src="img/icons/pin.svg" alt="" width="14" height="14"> N Seoul Tower · Day 3</figcaption>
+            <img src="img/korea/korea-04.jpg" alt="Rooftops of a hillside neighborhood">
+            <figcaption class="caption"><img src="img/icons/pin.svg" alt="" width="14" height="14"> Hillside alley</figcaption>
           </figure>
           <figure class="photo">
-            <img class="placeholder-icon" src="img/icons/image-light.svg" alt="" width="32" height="32">
-            <span class="photo-label">Photo 5</span>
+            <img src="img/korea/korea-05.jpg" alt="Cherry blossom trees in spring">
+            <figcaption class="caption"><img src="img/icons/pin.svg" alt="" width="14" height="14"> Spring blossoms</figcaption>
+          </figure>
+          <figure class="photo extra">
+            <img src="img/korea/korea-06.jpg" alt="Riding a motorcycle game at an arcade">
+          </figure>
+          <figure class="photo extra">
+            <img src="img/korea/korea-07.jpg" alt="A glass of milk and a lamp in a café">
+          </figure>
+          <figure class="photo extra">
+            <img src="img/korea/korea-08.jpg" alt="Iced tea and a meringue dessert">
+          </figure>
+          <figure class="photo extra">
+            <img src="img/korea/korea-09.jpg" alt="Walking a red path with an umbrella">
+          </figure>
+          <figure class="photo extra">
+            <img src="img/korea/korea-10.jpg" alt="Fresh pastries in a bakery case">
+          </figure>
+          <figure class="photo extra">
+            <img src="img/korea/korea-11.jpg" alt="Sharing street-food skewers">
+          </figure>
+          <figure class="photo extra">
+            <img src="img/korea/korea-12.jpg" alt="Pink cosmetic samples on a shop shelf">
+          </figure>
+          <figure class="photo extra">
+            <img src="img/korea/korea-13.jpg" alt="A green stream running through the city">
           </figure>
       </div>
     </section>
@@ -304,6 +324,6 @@
     <p class="lightbox-caption" id="lightbox-caption"></p>
   </div>
 
-  <script src="js/script.js?v=2"></script>
+  <script src="js/script.js?v=3"></script>
 </body>
 </html>

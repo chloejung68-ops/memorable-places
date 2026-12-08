@@ -13,9 +13,10 @@ plain **HTML, CSS and JavaScript** (no frameworks, no build tools).
 
 | Page | What it shows |
 |------|---------------|
-| `index.html` | Hero, travel stats, and a dotted map of Europe & Asia with a pin for every trip |
+| `index.html` | Hero and a dotted map of Europe & Asia with a pin for every trip |
 | `tokyo.html` | Tokyo trip: gallery, places, food, and **my own photos from Japan** |
-| `seoul.html`, `beijing.html`, `sicily.html`, `switzerland.html` | Same layout for the other trips (camera roll left empty, like the design) |
+| `seoul.html`, `beijing.html`, `switzerland.html` | Same layout with **my own photos from Korea, China and Switzerland** |
+| `sicily.html` | Same layout (camera roll left empty, like the design) |
 
 ## Features (what the JavaScript does)
 
@@ -26,7 +27,7 @@ plain **HTML, CSS and JavaScript** (no frameworks, no build tools).
 5. **Filter tabs**: show only Places, Food, or Photos.
 6. **Like buttons** that are **remembered with `localStorage`**, so hearts stay red after a reload.
 7. **Share button**: copies the page link to the clipboard.
-8. **"View all photos"** shows the extra Japan photos, and any photo opens in a **big photo viewer (lightbox)** that closes with ×, a click outside, or Esc.
+8. **"View all photos"** shows the extra photos from each trip, and any photo opens in a **big photo viewer (lightbox)** that closes with ×, a click outside, or Esc.
 
 ## What goes beyond what we did in class
 
@@ -72,7 +73,7 @@ plain **HTML, CSS and JavaScript** (no frameworks, no build tools).
 
 ## Credits
 
-- Design, trip notes and Japan photos: my own.
+- Design, trip notes, and Japan, Korea, China & Switzerland photos: my own.
 - Place and food images: from my Figma design file.
 - Font: [Inter](https://fonts.google.com/specimen/Inter) from Google Fonts.
 - Tools: Figma, VS Code, Chrome DevTools, W3C validators, GitHub Pages.
@@ -86,5 +87,5 @@ memorable-places/
 ├── tokyo.html, seoul.html, beijing.html, sicily.html, switzerland.html
 ├── css/style.css
 ├── js/script.js
-└── img/ (icons, flags, food, places, japan, dot-map.png)
+└── img/ (icons, flags, food, places, japan, korea, china, swiss, dot-map.png)
 ```

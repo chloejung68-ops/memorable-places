@@ -4,7 +4,7 @@
    Sections:
      1. Colors & base
      2. Shared pieces (nav, buttons, section titles, footer)
-     3. Home page (hero, stats, travel map)
+     3. Home page (hero, travel map)
      4. City page (breadcrumb, hero, gallery, tabs, cards, photos)
      5. Small screens
    ========================================================= */
@@ -267,36 +267,6 @@ button {
   color: var(--text-muted);
   font-size: 18px;
   line-height: 1.65;
-}
-
-/* White box with 4 numbers */
-.stats {
-  display: flex;
-  align-items: center;
-  margin-top: 8px;
-  padding: 18px 12px;
-  border-radius: 24px;
-  background-color: var(--surface);
-  box-shadow: var(--shadow-soft);
-}
-
-.stat {
-  padding: 0 32px;
-}
-
-.stat + .stat {
-  border-left: 1px solid var(--border);
-}
-
-.stat-number {
-  font-size: 30px;
-  font-weight: 700;
-  line-height: 1.3;
-}
-
-.stat-label {
-  color: var(--text-muted);
-  font-size: 13px;
 }
 
 /* Big white card that holds the map */
@@ -1172,42 +1142,110 @@ input:focus-visible,
 }
 
 
-/* ---------- 5. Small screens ---------- */
+/* ---------- 5. Smaller screens (tablet + phone) ---------- */
 
+/* Note under the map; only shown when the map is wider than the screen */
+.map-hint {
+  display: none;
+  margin-bottom: 12px;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+/* Laptops / small desktops */
 @media (max-width: 1400px) {
   .container {
     padding: 0 40px;
   }
+
+  .map-hint {
+    display: block;
+  }
 }
 
-@media (max-width: 900px) {
-  .nav {
-    padding: 0 20px;
+/* Tablets: stack the city hero, 2 cards per row */
+@media (max-width: 1100px) {
+  .city-hero {
+    flex-direction: column;
+    align-items: stretch;
   }
 
-  .nav-links {
-    display: none;
+  .city-intro,
+  .gallery {
+    width: 100%;
+  }
+
+  .card-row {
+    grid-template-columns: repeat(2, 1fr);
   }
 
   .search-input {
-    width: 150px;
+    width: 160px;
+  }
+}
+
+/* Phones */
+@media (max-width: 700px) {
+  /* Nav becomes two rows: logo + links, then a full-width search box */
+  .nav {
+    flex-wrap: wrap;
+    gap: 12px;
+    height: auto;
+    padding: 14px 20px;
+  }
+
+  .logo {
+    font-size: 16px;
+  }
+
+  .logo-mark {
+    width: 34px;
+    height: 34px;
+  }
+
+  .nav-links {
+    gap: 20px;
+  }
+
+  .search {
+    width: 100%;
+  }
+
+  .search-input {
+    flex: 1;
+    width: auto;
+  }
+
+  .search-message {
+    top: 50px;
   }
 
   .container {
-    padding: 0 20px;
+    padding: 0 16px;
+  }
+
+  /* Home */
+  .home-hero {
+    padding: 32px 16px 32px;
   }
 
   .home-title {
-    font-size: 48px;
+    font-size: 44px;
+    letter-spacing: -1.5px;
   }
 
-  .stats {
-    flex-wrap: wrap;
-    justify-content: center;
+  .home-intro {
+    font-size: 16px;
+  }
+
+  .home-intro br {
+    display: none;
   }
 
   .map-card {
-    padding: 24px 20px;
+    margin-bottom: 60px;
+    padding: 24px 16px;
+    border-radius: 28px;
   }
 
   .map-head,
@@ -1218,19 +1256,22 @@ input:focus-visible,
     gap: 16px;
   }
 
-  .city-hero,
-  .next-trip {
-    flex-direction: column;
-    align-items: stretch;
+  /* City page */
+  .breadcrumb {
+    padding: 12px 0 20px;
   }
 
-  .city-intro,
-  .gallery {
-    width: 100%;
+  .city-hero {
+    gap: 28px;
+    padding-bottom: 48px;
   }
 
   .city-name {
     font-size: 56px;
+  }
+
+  .city-desc {
+    font-size: 16px;
   }
 
   .trip-meta {
@@ -1239,45 +1280,114 @@ input:focus-visible,
 
   .facts {
     grid-template-columns: 1fr 1fr;
+    gap: 16px 12px;
   }
 
   .main-photo {
-    height: 280px;
+    height: 260px;
+    border-radius: 24px;
   }
 
-  /* Let wide rows scroll sideways instead of breaking the page */
-  .thumbs,
+  .thumb,
+  .add-photo {
+    width: 110px;
+    height: 72px;
+  }
+
+  /* Tabs: drop the icons so all four fit */
   .tabs {
     max-width: 100%;
     overflow-x: auto;
   }
 
-  .thumb,
-  .add-photo,
   .tab {
     flex-shrink: 0;
+    padding: 10px 14px;
   }
 
-  .card-row,
-  .photo-grid {
+  .tab img {
+    display: none;
+  }
+
+  .section {
+    padding-bottom: 56px;
+  }
+
+  .section-title {
+    font-size: 26px;
+  }
+
+  .card-row {
     grid-template-columns: 1fr;
   }
 
-  .photo.tall {
-    grid-row: span 1;
+  .spot-photo {
+    height: 220px;
+  }
+
+  .food-card img {
+    width: 88px;
+    height: 88px;
+  }
+
+  .food-type {
+    display: block;
+    margin: 2px 0 0;
+  }
+
+  /* Camera roll: 2 small columns instead of 3 big ones */
+  .photo-grid {
+    grid-template-columns: 1fr 1fr;
+    grid-auto-rows: 160px;
+    gap: 10px;
+  }
+
+  .photo {
+    border-radius: 18px;
+  }
+
+  .caption {
+    left: 8px;
+    bottom: 8px;
+    max-width: calc(100% - 16px);
+    font-size: 11px;
   }
 
   .next-trip {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+    margin-bottom: 60px;
     padding: 12px 12px 24px;
+    border-radius: 28px;
   }
 
   .next-trip > img {
     width: 100%;
+    height: 180px;
+  }
+
+  .next-text {
+    padding: 0 8px;
+  }
+
+  .next-name {
+    font-size: 36px;
+  }
+
+  .next-trip .btn-primary {
+    align-self: flex-start;
+    margin-left: 8px;
   }
 
   .footer {
     flex-direction: column;
     gap: 8px;
     padding: 24px 20px;
+    text-align: center;
+  }
+
+  .lightbox {
+    padding: 16px;
   }
 }
