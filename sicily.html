@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sicily · Memorable Places</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===== Navigation ===== -->
+  <header class="nav">
+    <a class="logo" href="index.html">
+      <span class="logo-mark"><img src="img/icons/logo-pin.svg" alt="" width="20" height="20"></span>
+      Memorable Places
+    </a>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a class="active" href="tokyo.html">Trips</a>
+    </nav>
+    <div class="nav-actions">
+      <span class="lang">
+        <img src="img/icons/globe.svg" alt="" width="18" height="18">
+        English
+        <img src="img/icons/chevron-down.svg" alt="" width="16" height="16">
+      </span>
+      <button class="circle-btn" aria-label="Search"><img src="img/icons/search.svg" alt="" width="20" height="20"></button>
+      <button class="circle-btn dark" aria-label="Add a trip"><img src="img/icons/plus-white.svg" alt="" width="22" height="22"></button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ===== Breadcrumb ===== -->
+    <div class="breadcrumb">
+      <a class="back-link" href="index.html">
+        <img src="img/icons/arrow-left.svg" alt="" width="16" height="16">
+        All trips
+      </a>
+      <span class="crumb-sep">/</span>
+      <span class="crumb-current">Sicily</span>
+    </div>
+
+    <!-- ===== Hero: intro + photo gallery ===== -->
+    <section class="city-hero">
+      <div class="city-intro">
+        <div class="trip-meta">
+          <span class="pill"><img class="flag" src="img/flags/it.svg" alt=""> Italy · Europe</span>
+          <span class="pill blue"><img src="img/icons/calendar-blue.svg" alt="" width="16" height="16"> Sep 2022 · 7 days</span>
+        </div>
+
+        <div>
+          <h1 class="city-name">Sicily</h1>
+          <p class="city-desc">A week-long road trip of Greek ruins, emerald beaches and a cannoli a day.</p>
+        </div>
+
+        <div class="facts">
+          <div class="fact">
+            <span class="fact-icon"><img src="img/icons/calendar.svg" alt="" width="20" height="20"></span>
+            <div><p class="fact-label">When</p><p class="fact-value">September 2022</p></div>
+          </div>
+          <div class="fact">
+            <span class="fact-icon"><img src="img/icons/clock-blue.svg" alt="" width="20" height="20"></span>
+            <div><p class="fact-label">How long</p><p class="fact-value">7 days</p></div>
+          </div>
+          <div class="fact">
+            <span class="fact-icon"><img src="img/icons/heart-blue.svg" alt="" width="20" height="20"></span>
+            <div><p class="fact-label">Travelled</p><p class="fact-value">Road trip</p></div>
+          </div>
+          <div class="fact">
+            <span class="fact-icon"><img src="img/icons/sun-blue.svg" alt="" width="20" height="20"></span>
+            <div><p class="fact-label">Weather</p><p class="fact-value">Late summer · 28°C</p></div>
+          </div>
+        </div>
+
+        <div class="hero-buttons">
+          <a class="btn-primary" href="#photos">
+            See all photos
+            <img src="img/icons/arrow-right-white.svg" alt="" width="18" height="18">
+          </a>
+          <button class="circle-btn like-btn" aria-label="Like this trip"><img src="img/icons/heart.svg" alt="" width="18" height="18"></button>
+          <button class="circle-btn" aria-label="Share"><img src="img/icons/share.svg" alt="" width="18" height="18"></button>
+        </div>
+      </div>
+
+      <!-- Gallery: click a thumbnail or the arrows (see script.js) -->
+      <div class="gallery">
+        <div class="main-photo">
+          <img id="main-photo" src="img/places/sicily-1.jpg" alt="Taormina">
+          <a class="photo-btn expand-btn" id="expand-photo" href="img/places/sicily-1.jpg" target="_blank" aria-label="Open photo">
+            <img src="img/icons/expand.svg" alt="" width="17" height="17">
+          </a>
+          <span class="photo-count">
+            <img src="img/icons/image-white.svg" alt="" width="16" height="16">
+            <span id="photo-count">1 / 3</span>
+          </span>
+          <button class="photo-btn prev-btn" id="prev-photo" aria-label="Previous photo"><img src="img/icons/chevron-left.svg" alt="" width="18" height="18"></button>
+          <button class="photo-btn next-btn" id="next-photo" aria-label="Next photo"><img src="img/icons/chevron-right.svg" alt="" width="18" height="18"></button>
+        </div>
+        <div class="thumbs">
+          <button class="thumb active"><img src="img/places/sicily-1.jpg" alt="Taormina"></button>
+          <button class="thumb"><img src="img/places/sicily-2.jpg" alt="Palermo Cathedral"></button>
+          <button class="thumb"><img src="img/places/sicily-3.jpg" alt="Cefalù Beach"></button>
+          <div class="add-photo">
+            <img src="img/icons/plus-gray.svg" alt="" width="20" height="20">
+            Add your photo
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Filter tabs ===== -->
+    <div class="filter-bar">
+      <div class="tabs">
+        <button class="tab active" data-filter="all"><img src="img/icons/grid-white.svg" alt="" width="18" height="18"> All</button>
+        <button class="tab" data-filter="places"><img src="img/icons/landmark.svg" alt="" width="18" height="18"> Places</button>
+        <button class="tab" data-filter="food"><img src="img/icons/utensils.svg" alt="" width="18" height="18"> Food</button>
+        <button class="tab" data-filter="photos"><img src="img/icons/image-gray.svg" alt="" width="18" height="18"> Photos</button>
+      </div>
+      <p class="filter-summary">3 places · 3 dishes · photo diary</p>
+    </div>
+
+    <!-- ===== Places ===== -->
+    <section class="section" data-section="places">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">PLACES</p>
+          <h2 class="section-title">Places I loved</h2>
+          <p class="section-sub">The spots I keep thinking about from this trip.</p>
+        </div>
+        <a class="text-link" href="index.html#map">
+          <img src="img/icons/map.svg" alt="" width="18" height="18">
+          View on map
+        </a>
+      </div>
+      <div class="card-row">
+        <article class="spot-card">
+          <div class="spot-photo">
+            <img src="img/places/sicily-1.jpg" alt="Taormina">
+            <span class="spot-tag">Ruins · Views</span>
+            <button class="circle-btn like-btn" aria-label="Like Taormina"><img src="img/icons/heart.svg" alt="" width="18" height="18"></button>
+          </div>
+          <div class="spot-text">
+            <p class="spot-day">DAY 2</p>
+            <h3 class="spot-title">Taormina</h3>
+            <p class="spot-desc">Sat in the ancient theatre at sunset with Etna on one side and the sea on the other. Unreal.</p>
+            <p class="spot-meta">
+              <span><img src="img/icons/pin-gray.svg" alt="" width="15" height="15"> Messina</span>
+              <span><img src="img/icons/clock-gray.svg" alt="" width="15" height="15"> Sunset</span>
+            </p>
+          </div>
+        </article>
+        <article class="spot-card">
+          <div class="spot-photo">
+            <img src="img/places/sicily-2.jpg" alt="Palermo Cathedral">
+            <span class="spot-tag">Architecture</span>
+            <button class="circle-btn like-btn" aria-label="Like Palermo Cathedral"><img src="img/icons/heart.svg" alt="" width="18" height="18"></button>
+          </div>
+          <div class="spot-text">
+            <p class="spot-day">DAY 4</p>
+            <h3 class="spot-title">Palermo Cathedral</h3>
+            <p class="spot-desc">A wild mix of Arab, Norman and Gothic. Climbed onto the roof for views over the whole city.</p>
+            <p class="spot-meta">
+              <span><img src="img/icons/pin-gray.svg" alt="" width="15" height="15"> Palermo</span>
+              <span><img src="img/icons/clock-gray.svg" alt="" width="15" height="15"> Afternoon</span>
+            </p>
+          </div>
+        </article>
+        <article class="spot-card">
+          <div class="spot-photo">
+            <img src="img/places/sicily-3.jpg" alt="Cefalù Beach">
+            <span class="spot-tag">Beach · Old town</span>
+            <button class="circle-btn like-btn" aria-label="Like Cefalù Beach"><img src="img/icons/heart.svg" alt="" width="18" height="18"></button>
+          </div>
+          <div class="spot-text">
+            <p class="spot-day">DAY 6</p>
+            <h3 class="spot-title">Cefalù Beach</h3>
+            <p class="spot-desc">Swam in impossibly clear water with the medieval town right behind me. Best beach day ever.</p>
+            <p class="spot-meta">
+              <span><img src="img/icons/pin-gray.svg" alt="" width="15" height="15"> Cefalù</span>
+              <span><img src="img/icons/clock-gray.svg" alt="" width="15" height="15"> Beach day</span>
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== Food ===== -->
+    <section class="section" data-section="food">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">FOOD</p>
+          <h2 class="section-title">What I ate</h2>
+          <p class="section-sub">Dishes I’d fly back for.</p>
+        </div>
+      </div>
+      <div class="card-row">
+        <article class="food-card">
+          <img src="img/food/arancini.jpg" alt="Arancini">
+          <div>
+            <h3 class="food-name">Arancini <span class="food-type">Street food</span></h3>
+            <p class="food-desc">Crispy fried rice balls stuffed with ragù — the perfect road-trip snack.</p>
+            <span class="rating">★ 4.8</span>
+          </div>
+        </article>
+        <article class="food-card">
+          <img src="img/food/cannoli.jpg" alt="Cannoli">
+          <div>
+            <h3 class="food-name">Cannoli <span class="food-type">Dessert</span></h3>
+            <p class="food-desc">Filled fresh while I waited. I had one every day and regret nothing.</p>
+            <span class="rating">★ 5.0</span>
+          </div>
+        </article>
+        <article class="food-card">
+          <img src="img/food/granita.jpg" alt="Granita">
+          <div>
+            <h3 class="food-name">Granita <span class="food-type">Breakfast</span></h3>
+            <p class="food-desc">Lemon granita with a warm brioche for breakfast — the Sicilian way.</p>
+            <span class="rating">★ 4.9</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== Photos ===== -->
+    <section class="section" data-section="photos" id="photos">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">PHOTOS</p>
+          <h2 class="section-title">From my camera roll</h2>
+          <p class="section-sub">Little moments from the trip that didn’t fit anywhere else.</p>
+        </div>
+        <a class="text-link" href="#photos">
+          <img src="img/icons/image.svg" alt="" width="18" height="18">
+          <span>View all photos</span>
+        </a>
+      </div>
+      <div class="photo-grid">
+          <!-- Empty photo slots, like in the Figma design -->
+          <figure class="photo tall">
+            <img class="placeholder-icon" src="img/icons/image-light.svg" alt="" width="32" height="32">
+            <figcaption>Photo 1</figcaption>
+            <span class="caption"><img src="img/icons/pin.svg" alt="" width="14" height="14"> Taormina · Day 2</span>
+          </figure>
+          <figure class="photo">
+            <img class="placeholder-icon" src="img/icons/image-light.svg" alt="" width="32" height="32">
+            <figcaption>Photo 2</figcaption>
+            <span class="caption"><img src="img/icons/pin.svg" alt="" width="14" height="14"> Palermo Cathedral · Day 4</span>
+          </figure>
+          <figure class="photo">
+            <img class="placeholder-icon" src="img/icons/image-light.svg" alt="" width="32" height="32">
+            <figcaption>Photo 4</figcaption>
+            <span class="caption"><img src="img/icons/pin.svg" alt="" width="14" height="14"> Little details</span>
+          </figure>
+          <figure class="photo">
+            <img class="placeholder-icon" src="img/icons/image-light.svg" alt="" width="32" height="32">
+            <figcaption>Photo 3</figcaption>
+            <span class="caption"><img src="img/icons/pin.svg" alt="" width="14" height="14"> Cefalù Beach · Day 6</span>
+          </figure>
+          <figure class="photo">
+            <img class="placeholder-icon" src="img/icons/image-light.svg" alt="" width="32" height="32">
+            <figcaption>Photo 5</figcaption>
+          </figure>
+      </div>
+    </section>
+
+    <!-- ===== Next trip ===== -->
+    <a class="next-trip" href="switzerland.html">
+      <img src="img/places/switzerland-1.jpg" alt="Switzerland">
+      <div class="next-text">
+        <p class="eyebrow">NEXT TRIP IN MY LOG</p>
+        <p class="next-name">Switzerland</p>
+        <p class="next-desc">Jul 2024 · Alpine trains, glacier views and way too much cheese.</p>
+      </div>
+      <span class="btn-primary">
+        Open my Switzerland trip
+        <img src="img/icons/arrow-right-white.svg" alt="" width="18" height="18">
+      </span>
+    </a>
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="footer">
+    <p class="footer-brand">Memorable Places</p>
+    <p class="footer-note">© 2026 · All photos taken on my own trips</p>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

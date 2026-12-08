@@ -1,0 +1,15 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="35" height="25" viewBox="0 0 35 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Flag">
+<g clip-path="url(#clip0_0_1436)">
+<path id="Vector" d="M35 0H0V25H35V0Z" fill="white"/>
+<path id="Vector_2" d="M11.675 0H0V25H11.675V0Z" fill="#009246"/>
+<path id="Vector_3" d="M35 0H23.325V25H35V0Z" fill="#CE2B37"/>
+</g>
+<rect x="0.625" y="0.625" width="33.75" height="23.75" rx="4.375" stroke="black" stroke-opacity="0.08" stroke-width="1.25"/>
+</g>
+<defs>
+<clipPath id="clip0_0_1436">
+<rect width="35" height="25" rx="5" fill="white"/>
+</clipPath>
+</defs>
+</svg>

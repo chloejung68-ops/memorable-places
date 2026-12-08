@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Memorable Places</title>
+  <!-- Inter font from Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===== Navigation ===== -->
+  <header class="nav">
+    <a class="logo" href="index.html">
+      <span class="logo-mark"><img src="img/icons/logo-pin.svg" alt="" width="20" height="20"></span>
+      Memorable Places
+    </a>
+    <nav class="nav-links">
+      <a class="active" href="index.html">Home</a>
+      <a href="tokyo.html">Trips</a>
+    </nav>
+    <div class="nav-actions">
+      <span class="lang">
+        <img src="img/icons/globe.svg" alt="" width="18" height="18">
+        English
+        <img src="img/icons/chevron-down.svg" alt="" width="16" height="16">
+      </span>
+      <button class="circle-btn" aria-label="Search"><img src="img/icons/search.svg" alt="" width="20" height="20"></button>
+      <button class="circle-btn dark" aria-label="Add a trip"><img src="img/icons/plus-white.svg" alt="" width="22" height="22"></button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== Hero ===== -->
+    <section class="home-hero">
+      <p class="badge">
+        <img src="img/icons/sparkle.svg" alt="" width="16" height="16">
+        5 cities · 5 countries · 2019 – 2024
+      </p>
+      <h1 class="home-title">Memorable Places</h1>
+      <p class="home-intro">
+        A little archive of the cities I’ve wandered —<br>
+        the spots I loved, the food I still crave, and notes for next time.
+      </p>
+
+      <div class="stats">
+        <div class="stat">
+          <p class="stat-number">5</p>
+          <p class="stat-label">Cities</p>
+        </div>
+        <div class="stat">
+          <p class="stat-number">5</p>
+          <p class="stat-label">Countries</p>
+        </div>
+        <div class="stat">
+          <p class="stat-number">29</p>
+          <p class="stat-label">Days on the road</p>
+        </div>
+        <div class="stat">
+          <p class="stat-number">15</p>
+          <p class="stat-label">Favourite spots</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Travel map ===== -->
+    <section class="container" id="map">
+      <div class="map-card">
+        <div class="map-head">
+          <div>
+            <h2 class="section-title">My Travel Map</h2>
+            <p class="section-sub">Every pin is somewhere I’ve been — tap one to open that trip.</p>
+          </div>
+          <!-- Region filter (script.js hides pins that don't match) -->
+          <div class="chips">
+            <button class="chip active" data-region="all">All</button>
+            <button class="chip" data-region="asia">Asia</button>
+            <button class="chip" data-region="europe">Europe</button>
+          </div>
+        </div>
+
+        <div class="map-scroll">
+          <div class="dot-map">
+            <div class="dot-map-inner" id="map-inner">
+              <img class="dots" src="img/dot-map.png" alt="Dotted map of Europe and Asia">
+
+              <!-- Each pin keeps its trip info in data-* attributes.
+                   script.js reads them to fill the preview card. -->
+              <a class="pin label-bottom" href="tokyo.html" style="left: 1085px; top: 233px;"
+                 data-region="asia" data-name="Tokyo" data-meta="Apr 2023 · 5 days · with friends"
+                 data-photo="img/places/tokyo-1.jpg">
+                <span class="pin-dot"></span>
+                <span class="pin-label">
+                  <span class="flag-wrap"><img src="img/flags/jp.svg" alt=""></span>
+                  Tokyo
+                  <img class="pin-arrow" src="img/icons/arrow-up-right-white.svg" alt="" width="16" height="16">
+                </span>
+              </a>
+
+              <a class="pin" href="seoul.html" style="left: 994px; top: 174px;"
+                 data-region="asia" data-name="Seoul" data-meta="Oct 2024 · 4 days · with family"
+                 data-photo="img/places/seoul-1.jpg">
+                <span class="pin-label">
+                  <span class="flag-wrap"><img src="img/flags/kr.svg" alt=""></span>
+                  Seoul
+                  <img class="pin-arrow" src="img/icons/arrow-up-right-white.svg" alt="" width="16" height="16">
+                </span>
+                <span class="pin-dot"></span>
+              </a>
+
+              <a class="pin label-left" href="beijing.html" style="left: 842px; top: 196px;"
+                 data-region="asia" data-name="Beijing" data-meta="May 2019 · 5 days · solo trip"
+                 data-photo="img/places/beijing-1.jpg">
+                <span class="pin-label">
+                  <span class="flag-wrap"><img src="img/flags/cn.svg" alt=""></span>
+                  Beijing
+                  <img class="pin-arrow" src="img/icons/arrow-up-right-white.svg" alt="" width="16" height="16">
+                </span>
+                <span class="pin-dot"></span>
+              </a>
+
+              <a class="pin label-bottom" href="sicily.html" style="left: 172px; top: 219px;"
+                 data-region="europe" data-name="Sicily" data-meta="Sep 2022 · 7 days · road trip"
+                 data-photo="img/places/sicily-1.jpg">
+                <span class="pin-dot"></span>
+                <span class="pin-label">
+                  <span class="flag-wrap"><img src="img/flags/it.svg" alt=""></span>
+                  Sicily
+                  <img class="pin-arrow" src="img/icons/arrow-up-right-white.svg" alt="" width="16" height="16">
+                </span>
+              </a>
+
+              <a class="pin active" href="switzerland.html" style="left: 97px; top: 106px;"
+                 data-region="europe" data-name="Switzerland" data-meta="Jul 2024 · 8 days · with friends"
+                 data-photo="img/places/switzerland-1.jpg">
+                <span class="pin-label">
+                  <span class="flag-wrap"><img src="img/flags/ch.svg" alt=""></span>
+                  Switzerland
+                  <img class="pin-arrow" src="img/icons/arrow-up-right-white.svg" alt="" width="16" height="16">
+                </span>
+                <span class="pin-dot"></span>
+              </a>
+
+              <!-- Preview card for the selected pin -->
+              <div class="pin-preview" id="pin-preview" style="left: 273px; top: 76px;">
+                <img id="preview-photo" src="img/places/switzerland-1.jpg" alt="">
+                <div class="preview-text">
+                  <p class="preview-title" id="preview-title">Switzerland</p>
+                  <p class="preview-meta" id="preview-meta">Jul 2024 · 8 days · with friends</p>
+                  <a class="preview-link" id="preview-link" href="switzerland.html">
+                    Open my trip
+                    <img src="img/icons/arrow-right-blue.svg" alt="" width="16" height="16">
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="map-foot">
+          <div class="legend">
+            <span><i class="legend-dot"></i> Visited</span>
+            <span><i class="legend-dot dark"></i> Selected</span>
+          </div>
+          <div class="zoom">
+            <button id="zoom-in" aria-label="Zoom in">+</button>
+            <button id="zoom-out" aria-label="Zoom out">−</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="footer">
+    <p class="footer-brand">Memorable Places</p>
+    <p class="footer-note">© 2026 · All photos taken on my own trips</p>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
