@@ -3,7 +3,7 @@
 My final project for SI 539. It's a travel journal site for 5 trips I've taken,
 based on a design I made in Figma ("추천 여행지 - Travel Guide").
 Plain HTML, CSS and JavaScript, no frameworks.
-The look is inspired by old pastel Blogger blogs: striped background, pink posts and sidebars.
+The look is inspired by old pastel Blogger blogs: striped background, baby blue posts and sidebars.
 
 Live site: https://chloejung68-ops.github.io/memorable-places/
 
