@@ -910,6 +910,18 @@ button {
   object-fit: cover;
 }
 
+/* Gray tile with a fork-and-knife icon, for dishes I have no photo of */
+.food-icon {
+  flex-shrink: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 116px;
+  height: 116px;
+  border-radius: 22px;
+  background-color: var(--border);
+}
+
 .food-name {
   font-size: 20px;
   font-weight: 600;
@@ -1299,7 +1311,8 @@ input:focus-visible,
     height: 220px;
   }
 
-  .food-card img {
+  .food-card > img,
+  .food-icon {
     width: 88px;
     height: 88px;
   }

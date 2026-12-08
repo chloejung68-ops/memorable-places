@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=5">
+  <link rel="stylesheet" href="css/style.css?v=6">
 </head>
 <body>
   <!-- Lets keyboard users jump past the menu -->
@@ -96,7 +96,7 @@
       <!-- Gallery: click a thumbnail or the arrows (see script.js) -->
       <div class="gallery">
         <div class="main-photo">
-          <img id="main-photo" src="img/places/seoul-1.jpg" alt="Gyeongbokgung Palace">
+          <img id="main-photo" src="img/korea/korea-02.jpg" alt="An old palace surrounded by office towers, seen from above">
           <button class="photo-btn expand-btn" id="expand-photo" aria-label="View photo larger">
             <img src="img/icons/expand.svg" alt="" width="17" height="17">
           </button>
@@ -108,9 +108,9 @@
           <button class="photo-btn next-btn" id="next-photo" aria-label="Next photo"><img src="img/icons/chevron-right.svg" alt="" width="18" height="18"></button>
         </div>
         <div class="thumbs">
-          <button class="thumb active"><img src="img/places/seoul-1.jpg" alt="Gyeongbokgung Palace"></button>
-          <button class="thumb"><img src="img/places/seoul-2.jpg" alt="Bukchon Hanok Village"></button>
-          <button class="thumb"><img src="img/places/seoul-3.jpg" alt="N Seoul Tower"></button>
+          <button class="thumb active"><img src="img/korea/korea-02.jpg" alt="An old palace surrounded by office towers, seen from above"></button>
+          <button class="thumb"><img src="img/korea/korea-04.jpg" alt="A ‘Be quiet’ sign over hanok rooftops"></button>
+          <button class="thumb"><img src="img/korea/korea-01.jpg" alt="Giant digital screens over a plaza in Gangnam"></button>
           <!-- Choosing a file adds it to the gallery (see script.js) -->
           <label class="add-photo">
             <input class="visually-hidden" id="add-photo-input" type="file" accept="image/*">
@@ -148,14 +148,14 @@
       <div class="card-row">
         <article class="spot-card">
           <div class="spot-photo">
-            <img src="img/places/seoul-1.jpg" alt="Gyeongbokgung Palace">
+            <img src="img/korea/korea-02.jpg" alt="An old palace surrounded by office towers, seen from above">
             <span class="spot-tag">Palace · Heritage</span>
-            <button class="circle-btn like-btn" aria-label="Like Gyeongbokgung Palace" aria-pressed="false" data-like-id="seoul-gyeongbokgung-palace"><img src="img/icons/heart.svg" alt="" width="18" height="18"></button>
+            <button class="circle-btn like-btn" aria-label="Like Palace in the City" aria-pressed="false" data-like-id="seoul-palace-in-the-city"><img src="img/icons/heart.svg" alt="" width="18" height="18"></button>
           </div>
           <div class="spot-text">
             <p class="spot-day">DAY 1</p>
-            <h3 class="spot-title">Gyeongbokgung Palace</h3>
-            <p class="spot-desc">Rented a hanbok (free entry!) and caught the guard-changing ceremony. Felt like walking through a period drama.</p>
+            <h3 class="spot-title">Palace in the City</h3>
+            <p class="spot-desc">Looked down on an old palace surrounded by glass towers — old and new Seoul in one view.</p>
             <p class="spot-meta">
               <span><img src="img/icons/pin-gray.svg" alt="" width="15" height="15"> Jongno</span>
               <span><img src="img/icons/clock-gray.svg" alt="" width="15" height="15"> Morning</span>
@@ -164,14 +164,14 @@
         </article>
         <article class="spot-card">
           <div class="spot-photo">
-            <img src="img/places/seoul-2.jpg" alt="Bukchon Hanok Village">
+            <img src="img/korea/korea-04.jpg" alt="A ‘Be quiet’ sign over hanok rooftops">
             <span class="spot-tag">Village · Walk</span>
             <button class="circle-btn like-btn" aria-label="Like Bukchon Hanok Village" aria-pressed="false" data-like-id="seoul-bukchon-hanok-village"><img src="img/icons/heart.svg" alt="" width="18" height="18"></button>
           </div>
           <div class="spot-text">
             <p class="spot-day">DAY 2</p>
             <h3 class="spot-title">Bukchon Hanok Village</h3>
-            <p class="spot-desc">Wandered the hillside lanes at golden hour — tiled roofs in front, the city skyline behind.</p>
+            <p class="spot-desc">Residents put up “Be quiet” signs, so we whispered our way up the hill to the rooftop views.</p>
             <p class="spot-meta">
               <span><img src="img/icons/pin-gray.svg" alt="" width="15" height="15"> Bukchon</span>
               <span><img src="img/icons/clock-gray.svg" alt="" width="15" height="15"> Golden hour</span>
@@ -180,17 +180,17 @@
         </article>
         <article class="spot-card">
           <div class="spot-photo">
-            <img src="img/places/seoul-3.jpg" alt="N Seoul Tower">
-            <span class="spot-tag">Viewpoint · Night</span>
-            <button class="circle-btn like-btn" aria-label="Like N Seoul Tower" aria-pressed="false" data-like-id="seoul-n-seoul-tower"><img src="img/icons/heart.svg" alt="" width="18" height="18"></button>
+            <img src="img/korea/korea-01.jpg" alt="Giant digital screens over a plaza in Gangnam">
+            <span class="spot-tag">City · Shopping</span>
+            <button class="circle-btn like-btn" aria-label="Like COEX K-Pop Square" aria-pressed="false" data-like-id="seoul-coex-k-pop-square"><img src="img/icons/heart.svg" alt="" width="18" height="18"></button>
           </div>
           <div class="spot-text">
             <p class="spot-day">DAY 3</p>
-            <h3 class="spot-title">N Seoul Tower</h3>
-            <p class="spot-desc">Took the cable car up after dinner. The whole city glittering below was worth the queue.</p>
+            <h3 class="spot-title">COEX K-Pop Square</h3>
+            <p class="spot-desc">Giant screens over the plaza and a huge mall underneath to get lost in.</p>
             <p class="spot-meta">
-              <span><img src="img/icons/pin-gray.svg" alt="" width="15" height="15"> Namsan</span>
-              <span><img src="img/icons/clock-gray.svg" alt="" width="15" height="15"> Night</span>
+              <span><img src="img/icons/pin-gray.svg" alt="" width="15" height="15"> Gangnam</span>
+              <span><img src="img/icons/clock-gray.svg" alt="" width="15" height="15"> Afternoon</span>
             </p>
           </div>
         </article>
@@ -208,26 +208,26 @@
       </div>
       <div class="card-row">
         <article class="food-card">
-          <img src="img/food/bibimbap.jpg" alt="Bibimbap">
+          <img src="img/korea/korea-03.jpg" alt="Glazed braised pork topped with crushed peanuts">
           <div>
-            <h3 class="food-name">Bibimbap <span class="food-type">Rice bowl</span></h3>
-            <p class="food-desc">Sizzling stone-bowl bibimbap on a chilly afternoon — mixed it way too enthusiastically.</p>
-            <span class="rating">★ 4.7</span>
-          </div>
-        </article>
-        <article class="food-card">
-          <img src="img/food/samgyeopsal.jpg" alt="Samgyeopsal">
-          <div>
-            <h3 class="food-name">Samgyeopsal <span class="food-type">Korean BBQ</span></h3>
-            <p class="food-desc">Pork belly grilled at the table and wrapped in lettuce. It turned into a whole evening.</p>
+            <h3 class="food-name">Braised Pork <span class="food-type">Main dish</span></h3>
+            <p class="food-desc">Sweet, sticky and tender. We finished the whole plate in minutes.</p>
             <span class="rating">★ 5.0</span>
           </div>
         </article>
         <article class="food-card">
-          <img src="img/food/tteokbokki.jpg" alt="Tteokbokki">
+          <img src="img/korea/korea-10.jpg" alt="Fresh breads in a bakery display case">
           <div>
-            <h3 class="food-name">Tteokbokki <span class="food-type">Street food</span></h3>
-            <p class="food-desc">Sweet-spicy rice cakes at Gwangjang Market. Went back twice.</p>
+            <h3 class="food-name">Bakery Run <span class="food-type">Bread</span></h3>
+            <p class="food-desc">Seoul bakeries are dangerous — I wanted one of everything in the case.</p>
+            <span class="rating">★ 4.7</span>
+          </div>
+        </article>
+        <article class="food-card">
+          <img src="img/korea/korea-08.jpg" alt="A meringue dessert and iced tea at a café">
+          <div>
+            <h3 class="food-name">Café Dessert <span class="food-type">Café</span></h3>
+            <p class="food-desc">A toasted meringue dessert and iced tea in a quiet café.</p>
             <span class="rating">★ 4.9</span>
           </div>
         </article>
@@ -294,7 +294,7 @@
 
     <!-- ===== Next trip ===== -->
     <a class="next-trip" href="beijing.html">
-      <img src="img/places/beijing-1.jpg" alt="Beijing">
+      <img src="img/china/china-01.jpg" alt="Beijing">
       <div class="next-text">
         <p class="eyebrow">NEXT TRIP IN MY LOG</p>
         <p class="next-name">Beijing</p>
@@ -316,10 +316,10 @@
   <!-- Big photo viewer. Hidden until a photo is clicked (see script.js) -->
   <div class="lightbox hidden" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
     <button class="lightbox-close" id="lightbox-close" aria-label="Close photo viewer">×</button>
-    <img id="lightbox-img" src="img/places/seoul-1.jpg" alt="">
+    <img id="lightbox-img" src="img/korea/korea-02.jpg" alt="">
     <p class="lightbox-caption" id="lightbox-caption"></p>
   </div>
 
-  <script src="js/script.js?v=5"></script>
+  <script src="js/script.js?v=6"></script>
 </body>
 </html>

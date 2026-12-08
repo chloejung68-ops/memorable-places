@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=5">
+  <link rel="stylesheet" href="css/style.css?v=6">
 </head>
 <body>
   <!-- Lets keyboard users jump past the menu -->
@@ -96,7 +96,7 @@
       <!-- Gallery: click a thumbnail or the arrows (see script.js) -->
       <div class="gallery">
         <div class="main-photo">
-          <img id="main-photo" src="img/places/sicily-1.jpg" alt="Taormina">
+          <img id="main-photo" src="img/sicily/sicily-05.jpg" alt="Old volcanic craters on Mount Etna">
           <button class="photo-btn expand-btn" id="expand-photo" aria-label="View photo larger">
             <img src="img/icons/expand.svg" alt="" width="17" height="17">
           </button>
@@ -108,9 +108,9 @@
           <button class="photo-btn next-btn" id="next-photo" aria-label="Next photo"><img src="img/icons/chevron-right.svg" alt="" width="18" height="18"></button>
         </div>
         <div class="thumbs">
-          <button class="thumb active"><img src="img/places/sicily-1.jpg" alt="Taormina"></button>
-          <button class="thumb"><img src="img/places/sicily-2.jpg" alt="Palermo Cathedral"></button>
-          <button class="thumb"><img src="img/places/sicily-3.jpg" alt="Cefalù Beach"></button>
+          <button class="thumb active"><img src="img/sicily/sicily-05.jpg" alt="Old volcanic craters on Mount Etna"></button>
+          <button class="thumb"><img src="img/sicily/sicily-09.jpg" alt="Golden mosaic ceiling inside a Palermo church"></button>
+          <button class="thumb"><img src="img/sicily/sicily-02.jpg" alt="Blue bay and harbor seen from a hilltop"></button>
           <!-- Choosing a file adds it to the gallery (see script.js) -->
           <label class="add-photo">
             <input class="visually-hidden" id="add-photo-input" type="file" accept="image/*">
@@ -148,30 +148,30 @@
       <div class="card-row">
         <article class="spot-card">
           <div class="spot-photo">
-            <img src="img/places/sicily-1.jpg" alt="Taormina">
-            <span class="spot-tag">Ruins · Views</span>
-            <button class="circle-btn like-btn" aria-label="Like Taormina" aria-pressed="false" data-like-id="sicily-taormina"><img src="img/icons/heart.svg" alt="" width="18" height="18"></button>
+            <img src="img/sicily/sicily-05.jpg" alt="Old volcanic craters on Mount Etna">
+            <span class="spot-tag">Volcano · Hiking</span>
+            <button class="circle-btn like-btn" aria-label="Like Mount Etna" aria-pressed="false" data-like-id="sicily-mount-etna"><img src="img/icons/heart.svg" alt="" width="18" height="18"></button>
           </div>
           <div class="spot-text">
             <p class="spot-day">DAY 2</p>
-            <h3 class="spot-title">Taormina</h3>
-            <p class="spot-desc">Sat in the ancient theatre at sunset with Etna on one side and the sea on the other. Unreal.</p>
+            <h3 class="spot-title">Mount Etna</h3>
+            <p class="spot-desc">Walked between old craters on black volcanic ground, with the island spread out below.</p>
             <p class="spot-meta">
-              <span><img src="img/icons/pin-gray.svg" alt="" width="15" height="15"> Messina</span>
-              <span><img src="img/icons/clock-gray.svg" alt="" width="15" height="15"> Sunset</span>
+              <span><img src="img/icons/pin-gray.svg" alt="" width="15" height="15"> Catania</span>
+              <span><img src="img/icons/clock-gray.svg" alt="" width="15" height="15"> Full day</span>
             </p>
           </div>
         </article>
         <article class="spot-card">
           <div class="spot-photo">
-            <img src="img/places/sicily-2.jpg" alt="Palermo Cathedral">
+            <img src="img/sicily/sicily-09.jpg" alt="Golden mosaic ceiling inside a Palermo church">
             <span class="spot-tag">Architecture</span>
-            <button class="circle-btn like-btn" aria-label="Like Palermo Cathedral" aria-pressed="false" data-like-id="sicily-palermo-cathedral"><img src="img/icons/heart.svg" alt="" width="18" height="18"></button>
+            <button class="circle-btn like-btn" aria-label="Like Palermo’s Golden Mosaics" aria-pressed="false" data-like-id="sicily-palermo-s-golden-mosaics"><img src="img/icons/heart.svg" alt="" width="18" height="18"></button>
           </div>
           <div class="spot-text">
             <p class="spot-day">DAY 4</p>
-            <h3 class="spot-title">Palermo Cathedral</h3>
-            <p class="spot-desc">A wild mix of Arab, Norman and Gothic. Climbed onto the roof for views over the whole city.</p>
+            <h3 class="spot-title">Palermo’s Golden Mosaics</h3>
+            <p class="spot-desc">Every inch of the church ceiling glitters with gold mosaics. I kept forgetting to close my mouth.</p>
             <p class="spot-meta">
               <span><img src="img/icons/pin-gray.svg" alt="" width="15" height="15"> Palermo</span>
               <span><img src="img/icons/clock-gray.svg" alt="" width="15" height="15"> Afternoon</span>
@@ -180,16 +180,16 @@
         </article>
         <article class="spot-card">
           <div class="spot-photo">
-            <img src="img/places/sicily-3.jpg" alt="Cefalù Beach">
-            <span class="spot-tag">Beach · Old town</span>
-            <button class="circle-btn like-btn" aria-label="Like Cefalù Beach" aria-pressed="false" data-like-id="sicily-cefal-beach"><img src="img/icons/heart.svg" alt="" width="18" height="18"></button>
+            <img src="img/sicily/sicily-02.jpg" alt="Blue bay and harbor seen from a hilltop">
+            <span class="spot-tag">Sea · Views</span>
+            <button class="circle-btn like-btn" aria-label="Like Coastal Lookout" aria-pressed="false" data-like-id="sicily-coastal-lookout"><img src="img/icons/heart.svg" alt="" width="18" height="18"></button>
           </div>
           <div class="spot-text">
             <p class="spot-day">DAY 6</p>
-            <h3 class="spot-title">Cefalù Beach</h3>
-            <p class="spot-desc">Swam in impossibly clear water with the medieval town right behind me. Best beach day ever.</p>
+            <h3 class="spot-title">Coastal Lookout</h3>
+            <p class="spot-desc">Climbed up for a view over the bay — turquoise water and tiny boats below.</p>
             <p class="spot-meta">
-              <span><img src="img/icons/pin-gray.svg" alt="" width="15" height="15"> Cefalù</span>
+              <span><img src="img/icons/pin-gray.svg" alt="" width="15" height="15"> Sicilian coast</span>
               <span><img src="img/icons/clock-gray.svg" alt="" width="15" height="15"> Beach day</span>
             </p>
           </div>
@@ -208,7 +208,7 @@
       </div>
       <div class="card-row">
         <article class="food-card">
-          <img src="img/food/arancini.jpg" alt="Arancini">
+          <img src="img/sicily/sicily-03.jpg" alt="A golden fried arancina rice ball">
           <div>
             <h3 class="food-name">Arancini <span class="food-type">Street food</span></h3>
             <p class="food-desc">Crispy fried rice balls stuffed with ragù — the perfect road-trip snack.</p>
@@ -216,7 +216,7 @@
           </div>
         </article>
         <article class="food-card">
-          <img src="img/food/cannoli.jpg" alt="Cannoli">
+          <img src="img/sicily/sicily-08.jpg" alt="Cannoli and a pastry by a garden fountain">
           <div>
             <h3 class="food-name">Cannoli <span class="food-type">Dessert</span></h3>
             <p class="food-desc">Filled fresh while I waited. I had one every day and regret nothing.</p>
@@ -224,10 +224,10 @@
           </div>
         </article>
         <article class="food-card">
-          <img src="img/food/granita.jpg" alt="Granita">
+          <img src="img/sicily/sicily-28.jpg" alt="A lemon granita topped with whipped cream">
           <div>
             <h3 class="food-name">Granita <span class="food-type">Breakfast</span></h3>
-            <p class="food-desc">Lemon granita with a warm brioche for breakfast — the Sicilian way.</p>
+            <p class="food-desc">Lemon granita with cream on a hot morning — the Sicilian way.</p>
             <span class="rating">★ 4.9</span>
           </div>
         </article>
@@ -360,7 +360,7 @@
 
     <!-- ===== Next trip ===== -->
     <a class="next-trip" href="switzerland.html">
-      <img src="img/places/switzerland-1.jpg" alt="Switzerland">
+      <img src="img/swiss/swiss-04.jpg" alt="Switzerland">
       <div class="next-text">
         <p class="eyebrow">NEXT TRIP IN MY LOG</p>
         <p class="next-name">Switzerland</p>
@@ -382,10 +382,10 @@
   <!-- Big photo viewer. Hidden until a photo is clicked (see script.js) -->
   <div class="lightbox hidden" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
     <button class="lightbox-close" id="lightbox-close" aria-label="Close photo viewer">×</button>
-    <img id="lightbox-img" src="img/places/sicily-1.jpg" alt="">
+    <img id="lightbox-img" src="img/sicily/sicily-05.jpg" alt="">
     <p class="lightbox-caption" id="lightbox-caption"></p>
   </div>
 
-  <script src="js/script.js?v=5"></script>
+  <script src="js/script.js?v=6"></script>
 </body>
 </html>

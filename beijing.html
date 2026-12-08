@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=5">
+  <link rel="stylesheet" href="css/style.css?v=6">
 </head>
 <body>
   <!-- Lets keyboard users jump past the menu -->
@@ -96,7 +96,7 @@
       <!-- Gallery: click a thumbnail or the arrows (see script.js) -->
       <div class="gallery">
         <div class="main-photo">
-          <img id="main-photo" src="img/places/beijing-1.jpg" alt="Great Wall at Mutianyu">
+          <img id="main-photo" src="img/china/china-01.jpg" alt="Selfie with a friend on the Great Wall">
           <button class="photo-btn expand-btn" id="expand-photo" aria-label="View photo larger">
             <img src="img/icons/expand.svg" alt="" width="17" height="17">
           </button>
@@ -108,9 +108,9 @@
           <button class="photo-btn next-btn" id="next-photo" aria-label="Next photo"><img src="img/icons/chevron-right.svg" alt="" width="18" height="18"></button>
         </div>
         <div class="thumbs">
-          <button class="thumb active"><img src="img/places/beijing-1.jpg" alt="Great Wall at Mutianyu"></button>
-          <button class="thumb"><img src="img/places/beijing-2.jpg" alt="Forbidden City"></button>
-          <button class="thumb"><img src="img/places/beijing-3.jpg" alt="Temple of Heaven"></button>
+          <button class="thumb active"><img src="img/china/china-01.jpg" alt="Selfie with a friend on the Great Wall"></button>
+          <button class="thumb"><img src="img/china/china-04.jpg" alt="A red door decorated for New Year in a hutong alley"></button>
+          <button class="thumb"><img src="img/china/china-03.jpg" alt="A glowing dragon lantern over a crowd at night"></button>
           <!-- Choosing a file adds it to the gallery (see script.js) -->
           <label class="add-photo">
             <input class="visually-hidden" id="add-photo-input" type="file" accept="image/*">
@@ -148,7 +148,7 @@
       <div class="card-row">
         <article class="spot-card">
           <div class="spot-photo">
-            <img src="img/places/beijing-1.jpg" alt="Great Wall at Mutianyu">
+            <img src="img/china/china-01.jpg" alt="Selfie with a friend on the Great Wall">
             <span class="spot-tag">Landmark · Hiking</span>
             <button class="circle-btn like-btn" aria-label="Like Great Wall at Mutianyu" aria-pressed="false" data-like-id="beijing-great-wall-at-mutianyu"><img src="img/icons/heart.svg" alt="" width="18" height="18"></button>
           </div>
@@ -164,14 +164,14 @@
         </article>
         <article class="spot-card">
           <div class="spot-photo">
-            <img src="img/places/beijing-2.jpg" alt="Forbidden City">
-            <span class="spot-tag">Palace · History</span>
-            <button class="circle-btn like-btn" aria-label="Like Forbidden City" aria-pressed="false" data-like-id="beijing-forbidden-city"><img src="img/icons/heart.svg" alt="" width="18" height="18"></button>
+            <img src="img/china/china-04.jpg" alt="A red door decorated for New Year in a hutong alley">
+            <span class="spot-tag">Old town · Walk</span>
+            <button class="circle-btn like-btn" aria-label="Like Hutong Alleys" aria-pressed="false" data-like-id="beijing-hutong-alleys"><img src="img/icons/heart.svg" alt="" width="18" height="18"></button>
           </div>
           <div class="spot-text">
             <p class="spot-day">DAY 3</p>
-            <h3 class="spot-title">Forbidden City</h3>
-            <p class="spot-desc">So big I lost track of the halls. Climbed Jingshan Park afterwards for the view over the golden roofs.</p>
+            <h3 class="spot-title">Hutong Alleys</h3>
+            <p class="spot-desc">Wandered the narrow hutong lanes, peeking at red doors and New Year decorations.</p>
             <p class="spot-meta">
               <span><img src="img/icons/pin-gray.svg" alt="" width="15" height="15"> Dongcheng</span>
               <span><img src="img/icons/clock-gray.svg" alt="" width="15" height="15"> Afternoon</span>
@@ -180,17 +180,17 @@
         </article>
         <article class="spot-card">
           <div class="spot-photo">
-            <img src="img/places/beijing-3.jpg" alt="Temple of Heaven">
-            <span class="spot-tag">Temple · Park</span>
-            <button class="circle-btn like-btn" aria-label="Like Temple of Heaven" aria-pressed="false" data-like-id="beijing-temple-of-heaven"><img src="img/icons/heart.svg" alt="" width="18" height="18"></button>
+            <img src="img/china/china-03.jpg" alt="A glowing dragon lantern over a crowd at night">
+            <span class="spot-tag">Night · Festival</span>
+            <button class="circle-btn like-btn" aria-label="Like Lantern Night" aria-pressed="false" data-like-id="beijing-lantern-night"><img src="img/icons/heart.svg" alt="" width="18" height="18"></button>
           </div>
           <div class="spot-text">
             <p class="spot-day">DAY 4</p>
-            <h3 class="spot-title">Temple of Heaven</h3>
-            <p class="spot-desc">Went at dawn to watch locals doing tai chi and dancing. One of my favourite mornings of any trip.</p>
+            <h3 class="spot-title">Lantern Night</h3>
+            <p class="spot-desc">A glowing dragon lantern stretched over the crowd — the best night walk of the trip.</p>
             <p class="spot-meta">
-              <span><img src="img/icons/pin-gray.svg" alt="" width="15" height="15"> Dongcheng</span>
-              <span><img src="img/icons/clock-gray.svg" alt="" width="15" height="15"> 6 am</span>
+              <span><img src="img/icons/pin-gray.svg" alt="" width="15" height="15"> Beijing</span>
+              <span><img src="img/icons/clock-gray.svg" alt="" width="15" height="15"> Evening</span>
             </p>
           </div>
         </article>
@@ -208,27 +208,27 @@
       </div>
       <div class="card-row">
         <article class="food-card">
-          <img src="img/food/peking-duck.jpg" alt="Peking Duck">
+          <img src="img/china/china-05.jpg" alt="A hot pot dinner with many side dishes">
           <div>
-            <h3 class="food-name">Peking Duck <span class="food-type">Roast</span></h3>
-            <p class="food-desc">Crispy skin, thin pancakes, sweet sauce. I still dream about it.</p>
+            <h3 class="food-name">Hot Pot <span class="food-type">Spicy</span></h3>
+            <p class="food-desc">A split pot of spicy and mild broth with endless plates to dip.</p>
             <span class="rating">★ 5.0</span>
           </div>
         </article>
         <article class="food-card">
-          <img src="img/food/zhajiangmian.jpg" alt="Zhajiangmian">
+          <img src="img/china/china-12.jpg" alt="Two giant soup dumplings with straws">
           <div>
-            <h3 class="food-name">Zhajiangmian <span class="food-type">Noodles</span></h3>
-            <p class="food-desc">Thick noodles with savoury bean sauce from a hole-in-the-wall shop.</p>
-            <span class="rating">★ 4.5</span>
+            <h3 class="food-name">Soup Dumpling <span class="food-type">Dumplings</span></h3>
+            <p class="food-desc">A giant dumpling you drink through a straw first, then eat.</p>
+            <span class="rating">★ 4.8</span>
           </div>
         </article>
         <article class="food-card">
-          <img src="img/food/jianbing.jpg" alt="Jianbing">
+          <img src="img/china/china-16.jpg" alt="A round platter of steamed buns and shumai">
           <div>
-            <h3 class="food-name">Jianbing <span class="food-type">Street breakfast</span></h3>
-            <p class="food-desc">My breakfast every single day — crispy egg crepe straight off the griddle.</p>
-            <span class="rating">★ 4.8</span>
+            <h3 class="food-name">Dim Sum Platter <span class="food-type">Shared plates</span></h3>
+            <p class="food-desc">A ring of little steamed buns and shumai that disappeared in minutes.</p>
+            <span class="rating">★ 4.5</span>
           </div>
         </article>
       </div>
@@ -312,7 +312,7 @@
 
     <!-- ===== Next trip ===== -->
     <a class="next-trip" href="sicily.html">
-      <img src="img/places/sicily-1.jpg" alt="Sicily">
+      <img src="img/sicily/sicily-05.jpg" alt="Sicily">
       <div class="next-text">
         <p class="eyebrow">NEXT TRIP IN MY LOG</p>
         <p class="next-name">Sicily</p>
@@ -334,10 +334,10 @@
   <!-- Big photo viewer. Hidden until a photo is clicked (see script.js) -->
   <div class="lightbox hidden" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
     <button class="lightbox-close" id="lightbox-close" aria-label="Close photo viewer">×</button>
-    <img id="lightbox-img" src="img/places/beijing-1.jpg" alt="">
+    <img id="lightbox-img" src="img/china/china-01.jpg" alt="">
     <p class="lightbox-caption" id="lightbox-caption"></p>
   </div>
 
-  <script src="js/script.js?v=5"></script>
+  <script src="js/script.js?v=6"></script>
 </body>
 </html>

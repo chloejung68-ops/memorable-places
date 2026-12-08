@@ -72,8 +72,7 @@ plain **HTML, CSS and JavaScript** (no frameworks, no build tools).
 
 ## Credits
 
-- Design, trip notes, and Japan, Korea, China, Sicily & Switzerland photos: my own.
-- Place and food images: from my Figma design file.
+- Design, trip notes, and every photo on the site (Japan, Korea, China, Sicily & Switzerland): my own.
 - Font: [Inter](https://fonts.google.com/specimen/Inter) from Google Fonts.
 - Tools: Figma, VS Code, Chrome DevTools, W3C validators, GitHub Pages.
 <!-- If your course asks you to disclose AI help, add it here (e.g. "Built with help from Claude Code"). -->
@@ -86,5 +85,5 @@ memorable-places/
 ├── tokyo.html, seoul.html, beijing.html, sicily.html, switzerland.html
 ├── css/style.css
 ├── js/script.js
-└── img/ (icons, flags, food, places, japan, korea, china, sicily, swiss, dot-map.png)
+└── img/ (icons, flags, japan, korea, china, sicily, swiss, dot-map.png)
 ```
