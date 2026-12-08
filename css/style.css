@@ -4,7 +4,7 @@
    Sections:
      1. Colors & base
      2. Shared pieces (nav, buttons, section titles, footer)
-     3. Home page (hero, travel map)
+     3. Home page (hero, trip cards)
      4. City page (breadcrumb, hero, gallery, tabs, cards, photos)
      5. Small screens
    ========================================================= */
@@ -174,7 +174,7 @@ button {
   background-color: #000;
 }
 
-/* Small text link with an icon, e.g. "View on map" */
+/* Small text link with an icon, e.g. "See all trips" */
 .text-link {
   display: flex;
   align-items: center;
@@ -269,20 +269,24 @@ button {
   line-height: 1.65;
 }
 
-/* Big white card that holds the map */
-.map-card {
+/* "Where I've been": title + buttons, then a grid of trip cards */
+.trips {
   margin-bottom: 90px;
-  padding: 36px 40px 32px;
-  border-radius: 40px;
-  background-color: var(--surface);
-  box-shadow: var(--shadow-soft);
 }
 
-.map-head {
+.trips-head {
   display: flex;
   justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  margin-bottom: 12px;
+}
+
+.trips-controls {
+  flex-wrap: wrap;
+  display: flex;
   align-items: center;
-  margin-bottom: 24px;
+  gap: 12px;
 }
 
 /* Region filter chips: All / Asia / Europe */
@@ -291,7 +295,8 @@ button {
   gap: 8px;
 }
 
-.chip {
+.chip,
+.sort-btn {
   padding: 10px 18px;
   border: 1px solid var(--border);
   border-radius: 999px;
@@ -307,212 +312,104 @@ button {
   color: white;
 }
 
-/* The dotted world map. Pins are placed on top with position: absolute */
-.map-scroll {
-  overflow-x: auto;
-  border-radius: 28px;
+.trips-count {
+  margin: 0 0 24px;
+  color: var(--text-muted);
+  font-size: 14px;
 }
 
-.dot-map {
-  position: relative;
-  width: 1240px;
-  height: 532px;
-  margin: 0 auto;
-  border-radius: 28px;
-  background-color: var(--surface-2);
-  overflow: hidden;
+/* 3 cards per row (2 on tablets, 1 on phones) */
+.trip-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
 }
 
-.dot-map-inner {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  transition: transform 0.3s;
-}
-
-.dots {
-  position: absolute;
-  left: 25px;
-  top: 35px;
-  width: 1190px;
-  height: 458px;
-}
-
-/* One pin = a label (flag + city name) and a blue dot */
-.pin {
-  position: absolute;
+/* One trip = photo on top, text below. The whole card is a link. */
+.trip-card {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 6px;
-  cursor: pointer;
-}
-
-.pin.label-left {
-  flex-direction: row;
-}
-
-.pin.hidden {
-  display: none;
-}
-
-.pin-label {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 14px 6px 6px;
-  border-radius: 999px;
+  overflow: hidden;
+  border-radius: 28px;
   background-color: var(--surface);
-  box-shadow: var(--shadow-float);
-  font-weight: 500;
-  white-space: nowrap;
+  box-shadow: var(--shadow-soft);
+  color: var(--text);
+  text-decoration: none;
+  transition: transform 0.2s, box-shadow 0.2s;
 }
 
-.flag-wrap {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  background-color: var(--surface-2);
-}
-
-.flag-wrap img {
-  width: 20px;
-  height: 14px;
-  border-radius: 2px;
-}
-
-.pin-arrow {
-  display: none;
-}
-
-/* Blue dot with a white ring */
-.pin-dot {
-  width: 26px;
-  height: 26px;
-  border: 4px solid var(--accent);
-  border-radius: 50%;
-  background-color: var(--accent);
-  box-shadow: inset 0 0 0 3px white;
-}
-
-/* Selected pin turns dark */
-.pin.active .pin-label {
-  background-color: var(--ink);
-  color: white;
-}
-
-.pin.active .flag-wrap {
-  background-color: white;
-}
-
-.pin.active .pin-arrow {
-  display: block;
-}
-
-.pin.active .pin-dot {
-  background-color: var(--ink);
-}
-
-/* Little photo card that appears next to the selected pin */
-.pin-preview {
-  position: absolute;
-  z-index: 5;
-  width: 272px;
-  padding: 10px 10px 16px;
-  border-radius: 24px;
-  background-color: var(--surface);
+.trip-card:hover {
+  transform: translateY(-4px);
   box-shadow: var(--shadow-float);
 }
 
-.pin-preview.hidden {
-  display: none;
-}
-
-.pin-preview > img {
+.trip-photo {
   width: 100%;
-  height: 128px;
-  border-radius: 16px;
+  height: 240px;
   object-fit: cover;
 }
 
-.preview-text {
-  padding: 12px 6px 0;
+.trip-body {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  padding: 20px 24px 24px;
 }
 
-.preview-title {
-  font-size: 20px;
-  font-weight: 600;
-  letter-spacing: -0.3px;
-}
-
-.preview-meta {
+.trip-country {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
   color: var(--text-muted);
-  font-size: 13px;
+  font-size: 14px;
 }
 
-.preview-link {
-  display: inline-flex;
+.trip-country .flag {
+  width: 20px;
+  height: 14px;
+  border-radius: 3px;
+  object-fit: cover;
+}
+
+.trip-name {
+  margin: 6px 0 8px;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.trip-desc {
+  margin: 0 0 16px;
+  color: var(--text-muted);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.trip-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin: 0 0 18px;
+  font-size: 14px;
+}
+
+.trip-meta span {
+  display: flex;
   align-items: center;
   gap: 6px;
-  padding-top: 6px;
+}
+
+/* "Open my trip →" sits at the bottom of every card */
+.trip-link {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: auto;
   color: var(--accent);
-  font-weight: 500;
-}
-
-/* Legend + zoom buttons under the map */
-.map-foot {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-top: 24px;
-}
-
-.legend {
-  display: flex;
-  gap: 20px;
-  color: var(--text-muted);
-  font-size: 13px;
-}
-
-.legend span {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.legend-dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background-color: var(--accent);
-}
-
-.legend-dot.dark {
-  background-color: var(--ink);
-}
-
-.zoom {
-  display: flex;
-  gap: 8px;
-}
-
-.zoom button {
-  width: 40px;
-  height: 40px;
-  border: none;
-  border-radius: 50%;
-  background-color: var(--surface-2);
-  font-size: 20px;
+  font-size: 15px;
   font-weight: 600;
 }
-
-.zoom button:hover {
-  background-color: var(--border);
-}
-
 
 /* ---------- 4. City page ---------- */
 
@@ -1130,22 +1027,10 @@ input:focus-visible,
 
 /* ---------- 5. Smaller screens (tablet + phone) ---------- */
 
-/* Note under the map; only shown when the map is wider than the screen */
-.map-hint {
-  display: none;
-  margin-bottom: 12px;
-  color: var(--text-muted);
-  font-size: 13px;
-}
-
 /* Laptops / small desktops */
 @media (max-width: 1400px) {
   .container {
     padding: 0 40px;
-  }
-
-  .map-hint {
-    display: block;
   }
 }
 
@@ -1161,7 +1046,8 @@ input:focus-visible,
     width: 100%;
   }
 
-  .card-row {
+  .card-row,
+  .trip-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 
@@ -1228,13 +1114,20 @@ input:focus-visible,
     display: none;
   }
 
-  .map-card {
+  .trips {
     margin-bottom: 60px;
-    padding: 24px 16px;
-    border-radius: 28px;
   }
 
-  .map-head,
+  .trip-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .trip-photo {
+    height: 200px;
+  }
+
+  .trips-head,
   .section-head,
   .filter-bar {
     flex-direction: column;

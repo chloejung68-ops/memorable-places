@@ -5,7 +5,7 @@
 // current page, so this one file works on all pages.
 //
 //   1. Search box (every page)
-//   2. Home: map pins, region filter, zoom
+//   2. Home: trip cards (region filter + sort)
 //   3. City: photo gallery + "Add your photo"
 //   4. City: filter tabs
 //   5. City: like buttons (remembered with localStorage)
@@ -60,51 +60,27 @@ if (searchForm) {
 }
 
 
-// ---------- 2. HOME: map pins + preview card ----------
+// ---------- 2. HOME: trip cards ----------
 
-const pins = document.querySelectorAll(".pin");
-const preview = document.querySelector("#pin-preview");
+const tripGrid = document.querySelector("#trip-grid");
+const tripCards = document.querySelectorAll(".trip-card");
+const tripsCount = document.querySelector("#trips-count");
 
-// Show the preview card for one pin
-function selectPin(pin) {
-  // 1. Only this pin should look "active" (dark)
-  for (const p of pins) {
-    p.classList.remove("active");
+// "Showing 3 trips in Asia" under the buttons
+function updateCount(region) {
+  let shown = 0;
+  for (const card of tripCards) {
+    if (!card.classList.contains("hidden")) {
+      shown = shown + 1;
+    }
   }
-  pin.classList.add("active");
-
-  // 2. Copy the trip info from the pin's data-* attributes
-  document.querySelector("#preview-title").textContent = pin.dataset.name;
-  document.querySelector("#preview-meta").textContent = pin.dataset.meta;
-  document.querySelector("#preview-photo").src = pin.dataset.photo;
-  document.querySelector("#preview-link").href = pin.getAttribute("href");
-
-  // 3. Place the card to the right of the pin,
-  //    or to the left if it would go off the map
-  let left = pin.offsetLeft + pin.offsetWidth + 16;
-  if (left + 272 > 1240) {
-    left = pin.offsetLeft - 272 - 16;
+  let text = "Showing " + shown + " trips";
+  if (region === "asia") {
+    text = text + " in Asia";
+  } else if (region === "europe") {
+    text = text + " in Europe";
   }
-  let top = pin.offsetTop - 30;
-  if (top < 10) {
-    top = 10;
-  }
-  preview.style.left = left + "px";
-  preview.style.top = top + "px";
-  preview.classList.remove("hidden");
-}
-
-if (preview) {
-  for (const pin of pins) {
-    // Mouse users: hover a pin. Keyboard users: Tab to a pin.
-    // (Clicking still opens the trip page.)
-    pin.addEventListener("mouseenter", function () {
-      selectPin(pin);
-    });
-    pin.addEventListener("focus", function () {
-      selectPin(pin);
-    });
-  }
+  tripsCount.textContent = text;
 }
 
 
@@ -124,41 +100,49 @@ for (const chip of chips) {
     chip.classList.add("active");
     chip.setAttribute("aria-pressed", "true");
 
-    // Hide pins that are not in the chosen region
-    for (const pin of pins) {
-      if (region === "all" || pin.dataset.region === region) {
-        pin.classList.remove("hidden");
+    // Hide cards that are not in the chosen region
+    for (const card of tripCards) {
+      if (region === "all" || card.dataset.region === region) {
+        card.classList.remove("hidden");
       } else {
-        pin.classList.add("hidden");
+        card.classList.add("hidden");
       }
     }
 
-    // Hide the preview card if its pin was hidden
-    const activePin = document.querySelector(".pin.active");
-    if (activePin && activePin.classList.contains("hidden")) {
-      preview.classList.add("hidden");
+    updateCount(region);
+  });
+}
+
+
+// ---------- HOME: sort button (newest first / oldest first) ----------
+
+const sortButton = document.querySelector("#sort-btn");
+let newestFirst = true;
+
+if (sortButton && tripGrid) {
+  sortButton.addEventListener("click", function () {
+    newestFirst = !newestFirst;
+
+    // Turn the cards into an array so they can be sorted.
+    // data-date looks like "2023-04", so normal text order = date order.
+    const sorted = Array.from(tripCards);
+    sorted.sort(function (a, b) {
+      if (newestFirst) {
+        return b.dataset.date.localeCompare(a.dataset.date);
+      }
+      return a.dataset.date.localeCompare(b.dataset.date);
+    });
+
+    // appendChild moves each card to the end, so they end up in the new order
+    for (const card of sorted) {
+      tripGrid.appendChild(card);
     }
-  });
-}
 
-
-// ---------- HOME: zoom buttons ----------
-
-const mapInner = document.querySelector("#map-inner");
-let zoom = 1;
-
-function setZoom(newZoom) {
-  // Keep the zoom between 1x and 2x
-  zoom = Math.min(2, Math.max(1, newZoom));
-  mapInner.style.transform = "scale(" + zoom + ")";
-}
-
-if (mapInner) {
-  document.querySelector("#zoom-in").addEventListener("click", function () {
-    setZoom(zoom + 0.25);
-  });
-  document.querySelector("#zoom-out").addEventListener("click", function () {
-    setZoom(zoom - 0.25);
+    if (newestFirst) {
+      sortButton.textContent = "Newest first";
+    } else {
+      sortButton.textContent = "Oldest first";
+    }
   });
 }
 

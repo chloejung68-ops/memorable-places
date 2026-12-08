@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=6">
+  <link rel="stylesheet" href="css/style.css?v=7">
 </head>
 <body>
   <!-- Lets keyboard users jump past the menu -->
@@ -22,7 +22,7 @@
     </a>
     <nav class="nav-links">
       <a class="active" aria-current="page" href="index.html">Home</a>
-      <a href="tokyo.html">Trips</a>
+      <a href="#trips">Trips</a>
     </nav>
     <!-- Search: type a city or country and press Enter (see script.js) -->
     <form class="search" id="search-form" role="search">
@@ -54,111 +54,98 @@
       </p>
     </section>
 
-    <!-- ===== Travel map ===== -->
-    <section class="container" id="map">
-      <div class="map-card">
-        <div class="map-head">
-          <div>
-            <h2 class="section-title">My Travel Map</h2>
-            <p class="section-sub">Every pin is somewhere I’ve been — tap one to open that trip.</p>
-          </div>
-          <!-- Region filter (script.js hides pins that don't match) -->
+    <!-- ===== My trips (one card per city) ===== -->
+    <section class="container trips" id="trips">
+      <div class="trips-head">
+        <div>
+          <h2 class="section-title">Where I’ve been</h2>
+          <p class="section-sub">Pick a trip to see the places, food and photos.</p>
+        </div>
+        <div class="trips-controls">
+          <!-- Region filter (script.js hides cards that don't match) -->
           <div class="chips">
             <button class="chip active" aria-pressed="true" data-region="all">All</button>
             <button class="chip" aria-pressed="false" data-region="asia">Asia</button>
             <button class="chip" aria-pressed="false" data-region="europe">Europe</button>
           </div>
+          <!-- Sort button (script.js reorders the cards by data-date) -->
+          <button class="sort-btn" id="sort-btn">Newest first</button>
         </div>
+      </div>
 
-        <p class="map-hint">Swipe or scroll the map sideways to see every trip →</p>
-        <div class="map-scroll">
-          <div class="dot-map">
-            <div class="dot-map-inner" id="map-inner">
-              <img class="dots" src="img/dot-map.png" alt="Dotted map of Europe and Asia">
+      <p class="trips-count" id="trips-count" aria-live="polite">Showing 5 trips</p>
 
-              <!-- Each pin keeps its trip info in data-* attributes.
-                   script.js reads them to fill the preview card. -->
-              <a class="pin label-bottom" href="tokyo.html" style="left: 1085px; top: 233px;"
-                 data-region="asia" data-name="Tokyo" data-meta="Apr 2023 · 5 days · with friends"
-                 data-photo="img/japan/japan-02.jpg">
-                <span class="pin-dot"></span>
-                <span class="pin-label">
-                  <span class="flag-wrap"><img src="img/flags/jp.svg" alt=""></span>
-                  Tokyo
-                  <img class="pin-arrow" src="img/icons/arrow-up-right-white.svg" alt="" width="16" height="16">
-                </span>
-              </a>
-
-              <a class="pin" href="seoul.html" style="left: 994px; top: 174px;"
-                 data-region="asia" data-name="Seoul" data-meta="Oct 2024 · 4 days · with family"
-                 data-photo="img/korea/korea-02.jpg">
-                <span class="pin-label">
-                  <span class="flag-wrap"><img src="img/flags/kr.svg" alt=""></span>
-                  Seoul
-                  <img class="pin-arrow" src="img/icons/arrow-up-right-white.svg" alt="" width="16" height="16">
-                </span>
-                <span class="pin-dot"></span>
-              </a>
-
-              <a class="pin label-left" href="beijing.html" style="left: 842px; top: 196px;"
-                 data-region="asia" data-name="Beijing" data-meta="May 2019 · 5 days · solo trip"
-                 data-photo="img/china/china-01.jpg">
-                <span class="pin-label">
-                  <span class="flag-wrap"><img src="img/flags/cn.svg" alt=""></span>
-                  Beijing
-                  <img class="pin-arrow" src="img/icons/arrow-up-right-white.svg" alt="" width="16" height="16">
-                </span>
-                <span class="pin-dot"></span>
-              </a>
-
-              <a class="pin label-bottom" href="sicily.html" style="left: 172px; top: 219px;"
-                 data-region="europe" data-name="Sicily" data-meta="Sep 2022 · 7 days · road trip"
-                 data-photo="img/sicily/sicily-05.jpg">
-                <span class="pin-dot"></span>
-                <span class="pin-label">
-                  <span class="flag-wrap"><img src="img/flags/it.svg" alt=""></span>
-                  Sicily
-                  <img class="pin-arrow" src="img/icons/arrow-up-right-white.svg" alt="" width="16" height="16">
-                </span>
-              </a>
-
-              <a class="pin active" href="switzerland.html" style="left: 97px; top: 106px;"
-                 data-region="europe" data-name="Switzerland" data-meta="Jul 2024 · 8 days · with friends"
-                 data-photo="img/swiss/swiss-04.jpg">
-                <span class="pin-label">
-                  <span class="flag-wrap"><img src="img/flags/ch.svg" alt=""></span>
-                  Switzerland
-                  <img class="pin-arrow" src="img/icons/arrow-up-right-white.svg" alt="" width="16" height="16">
-                </span>
-                <span class="pin-dot"></span>
-              </a>
-
-              <!-- Preview card for the selected pin -->
-              <div class="pin-preview" id="pin-preview" style="left: 273px; top: 76px;">
-                <img id="preview-photo" src="img/swiss/swiss-04.jpg" alt="">
-                <div class="preview-text">
-                  <p class="preview-title" id="preview-title">Switzerland</p>
-                  <p class="preview-meta" id="preview-meta">Jul 2024 · 8 days · with friends</p>
-                  <a class="preview-link" id="preview-link" href="switzerland.html">
-                    Open my trip
-                    <img src="img/icons/arrow-right-blue.svg" alt="" width="16" height="16">
-                  </a>
-                </div>
-              </div>
-            </div>
+      <div class="trip-grid" id="trip-grid">
+        <a class="trip-card" href="seoul.html" data-region="asia" data-date="2024-10">
+          <img class="trip-photo" src="img/korea/korea-04.jpg" alt="A ‘Be quiet’ sign over hanok rooftops in Bukchon">
+          <div class="trip-body">
+            <p class="trip-country"><img class="flag" src="img/flags/kr.svg" alt=""> South Korea · Asia</p>
+            <h3 class="trip-name">Seoul</h3>
+            <p class="trip-desc">Four crisp autumn days of palace walks, hanok alleys and street food at midnight.</p>
+            <p class="trip-meta">
+              <span><img src="img/icons/calendar.svg" alt="" width="16" height="16"> Oct 2024</span>
+              <span><img src="img/icons/clock-gray.svg" alt="" width="16" height="16"> 4 days</span>
+              <span><img src="img/icons/heart-blue.svg" alt="" width="16" height="16"> With family</span>
+            </p>
+            <span class="trip-link">Open my trip <img src="img/icons/arrow-right-blue.svg" alt="" width="16" height="16"></span>
           </div>
-        </div>
-
-        <div class="map-foot">
-          <div class="legend">
-            <span><i class="legend-dot"></i> Visited</span>
-            <span><i class="legend-dot dark"></i> Selected</span>
+        </a>
+        <a class="trip-card" href="switzerland.html" data-region="europe" data-date="2024-07">
+          <img class="trip-photo" src="img/swiss/swiss-04.jpg" alt="Hikers by a yellow signpost in green alpine meadows">
+          <div class="trip-body">
+            <p class="trip-country"><img class="flag" src="img/flags/ch.svg" alt=""> Switzerland · Europe</p>
+            <h3 class="trip-name">Switzerland</h3>
+            <p class="trip-desc">Eight days chasing alpine views by train — and eating way too much cheese.</p>
+            <p class="trip-meta">
+              <span><img src="img/icons/calendar.svg" alt="" width="16" height="16"> Jul 2024</span>
+              <span><img src="img/icons/clock-gray.svg" alt="" width="16" height="16"> 8 days</span>
+              <span><img src="img/icons/heart-blue.svg" alt="" width="16" height="16"> With friends</span>
+            </p>
+            <span class="trip-link">Open my trip <img src="img/icons/arrow-right-blue.svg" alt="" width="16" height="16"></span>
           </div>
-          <div class="zoom">
-            <button id="zoom-in" aria-label="Zoom in">+</button>
-            <button id="zoom-out" aria-label="Zoom out">−</button>
+        </a>
+        <a class="trip-card" href="tokyo.html" data-region="asia" data-date="2023-04">
+          <img class="trip-photo" src="img/japan/japan-02.jpg" alt="Walking down a busy Asakusa street in a yukata">
+          <div class="trip-body">
+            <p class="trip-country"><img class="flag" src="img/flags/jp.svg" alt=""> Japan · Asia</p>
+            <h3 class="trip-name">Tokyo</h3>
+            <p class="trip-desc">Five days of cherry blossoms, late-night ramen and getting happily lost in neon alleys.</p>
+            <p class="trip-meta">
+              <span><img src="img/icons/calendar.svg" alt="" width="16" height="16"> Apr 2023</span>
+              <span><img src="img/icons/clock-gray.svg" alt="" width="16" height="16"> 5 days</span>
+              <span><img src="img/icons/heart-blue.svg" alt="" width="16" height="16"> With friends</span>
+            </p>
+            <span class="trip-link">Open my trip <img src="img/icons/arrow-right-blue.svg" alt="" width="16" height="16"></span>
           </div>
-        </div>
+        </a>
+        <a class="trip-card" href="sicily.html" data-region="europe" data-date="2022-09">
+          <img class="trip-photo" src="img/sicily/sicily-05.jpg" alt="Old volcanic craters on Mount Etna">
+          <div class="trip-body">
+            <p class="trip-country"><img class="flag" src="img/flags/it.svg" alt=""> Italy · Europe</p>
+            <h3 class="trip-name">Sicily</h3>
+            <p class="trip-desc">A week-long road trip of Greek ruins, emerald beaches and a cannoli a day.</p>
+            <p class="trip-meta">
+              <span><img src="img/icons/calendar.svg" alt="" width="16" height="16"> Sep 2022</span>
+              <span><img src="img/icons/clock-gray.svg" alt="" width="16" height="16"> 7 days</span>
+              <span><img src="img/icons/heart-blue.svg" alt="" width="16" height="16"> Road trip</span>
+            </p>
+            <span class="trip-link">Open my trip <img src="img/icons/arrow-right-blue.svg" alt="" width="16" height="16"></span>
+          </div>
+        </a>
+        <a class="trip-card" href="beijing.html" data-region="asia" data-date="2019-05">
+          <img class="trip-photo" src="img/china/china-01.jpg" alt="Selfie with a friend on the Great Wall">
+          <div class="trip-body">
+            <p class="trip-country"><img class="flag" src="img/flags/cn.svg" alt=""> China · Asia</p>
+            <h3 class="trip-name">Beijing</h3>
+            <p class="trip-desc">My first big solo trip — ancient walls, imperial palaces and a lot of dumplings.</p>
+            <p class="trip-meta">
+              <span><img src="img/icons/calendar.svg" alt="" width="16" height="16"> May 2019</span>
+              <span><img src="img/icons/clock-gray.svg" alt="" width="16" height="16"> 5 days</span>
+              <span><img src="img/icons/heart-blue.svg" alt="" width="16" height="16"> Solo trip</span>
+            </p>
+            <span class="trip-link">Open my trip <img src="img/icons/arrow-right-blue.svg" alt="" width="16" height="16"></span>
+          </div>
+        </a>
       </div>
     </section>
   </main>
@@ -169,6 +156,6 @@
     <p class="footer-note">© 2026 · All photos taken on my own trips</p>
   </footer>
 
-  <script src="js/script.js?v=6"></script>
+  <script src="js/script.js?v=7"></script>
 </body>
 </html>

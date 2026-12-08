@@ -13,14 +13,14 @@ plain **HTML, CSS and JavaScript** (no frameworks, no build tools).
 
 | Page | What it shows |
 |------|---------------|
-| `index.html` | Hero and a dotted map of Europe & Asia with a pin for every trip |
+| `index.html` | Hero and a card for every trip (photo, dates, who I went with) |
 | `tokyo.html` | Tokyo trip: gallery, places, food, and **my own photos from Japan** |
 | `seoul.html`, `beijing.html`, `sicily.html`, `switzerland.html` | Same layout with **my own photos from Korea, China, Sicily and Switzerland** |
 
 ## Features (what the JavaScript does)
 
 1. **City search** in the top bar: type a city or country ("Japan", "Swiss"…) and press Enter to open that trip.
-2. **Travel map**: hover or Tab to a pin to see a preview card, filter pins by region (All / Asia / Europe), zoom in and out.
+2. **Trip cards** on the home page: filter by region (All / Asia / Europe) with a live “Showing N trips” count, and sort newest or oldest first.
 3. **Photo gallery**: thumbnails, previous/next buttons, and left/right arrow keys.
 4. **Add your photo**: pick an image from your computer and it is added to the gallery (stays until the page is reloaded).
 5. **Filter tabs**: show only Places, Food, or Photos.
@@ -32,7 +32,7 @@ plain **HTML, CSS and JavaScript** (no frameworks, no build tools).
 
 <!-- Edit this list so it matches what was actually new for you. -->
 - Building a multi-page site from my own Figma file (exporting assets, matching spacing, colors and fonts).
-- Positioning map pins with `position: absolute` on top of an image, and placing the preview card with `offsetLeft` / `offsetTop`.
+- Sorting the trip cards with `Array.from()`, `sort()` and `localeCompare()` on `data-date`, then moving them with `appendChild()`.
 - `localStorage` to remember likes between visits.
 - `URL.createObjectURL()` to show a photo the visitor picks with `<input type="file">`.
 - `navigator.clipboard.writeText()` for the share button.
@@ -49,6 +49,7 @@ plain **HTML, CSS and JavaScript** (no frameworks, no build tools).
 4. **HTML didn't validate.** In the empty photo slots, `<figcaption>` was in the middle of the `<figure>`, but it must be the first or last child. Fix: made the caption pill the `<figcaption>` and put it last.
 5. **CSS order/specificity for hiding things.** `.lightbox { display: flex; }` comes later in the file than `.hidden { display: none; }`, so it would win and the viewer would never hide. Fix: a more specific `.lightbox.hidden` rule.
 6. **Photos were too heavy** (3–4 MB each straight from the phone). Fix: resized them to 1600 px wide JPGs (about 0.5 MB).
+7. **The travel map was hard to use.** The first home page had a dotted map with pins placed by pixel position. On smaller screens you had to scroll it sideways and the pins were tiny to tap. Fix: replaced it with a grid of trip cards that reflows to 2 and then 1 column, and kept the region filter working on the cards.
 
 ## Validation
 
@@ -85,5 +86,5 @@ memorable-places/
 ├── tokyo.html, seoul.html, beijing.html, sicily.html, switzerland.html
 ├── css/style.css
 ├── js/script.js
-└── img/ (icons, flags, japan, korea, china, sicily, swiss, dot-map.png)
+└── img/ (icons, flags, japan, korea, china, sicily, swiss)
 ```
