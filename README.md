@@ -15,14 +15,13 @@ Live site: https://chloejung68-ops.github.io/memorable-places/
 
 ## What the JavaScript does
 
-1. Search box in the nav. Type a city or country (like "Japan" or "swiss") and press Enter to go to that trip.
-2. Home page posts can be filtered by region (All / Asia / Europe). It also shows how many trips are showing, and there's a button to sort newest or oldest first.
-3. Photo gallery with thumbnails, prev/next buttons, and the left/right arrow keys.
-4. "Add your photo" lets you pick an image from your computer and adds it to the gallery (it goes away when you reload).
-5. Tabs to show only Places, Food or Photos.
-6. Heart buttons. They're saved in localStorage so they stay red after you reload.
-7. Share button copies the page link.
-8. Clicking any photo opens it bigger (lightbox). Close it with the x, by clicking outside, or with Esc.
+1. Home page posts can be filtered by region (All / Asia / Europe). It also shows how many trips are showing, and there's a button to sort newest or oldest first.
+2. Photo gallery with thumbnails, prev/next buttons, and the left/right arrow keys.
+3. "Add your photo" lets you pick an image from your computer and adds it to the gallery (it goes away when you reload).
+4. Tabs to show only Places, Food or Photos.
+5. Heart buttons. They're saved in localStorage so they stay red after you reload.
+6. Share button copies the page link.
+7. Clicking any photo opens it bigger (lightbox). Close it with the x, by clicking outside, or with Esc.
 
 ## Stuff that goes beyond what we did in class
 

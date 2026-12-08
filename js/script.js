@@ -3,52 +3,6 @@
 // if its elements are on the page before doing anything.
 
 
-// --- Search box (every page) ---
-
-// Words people might type, and the page each one opens
-const searchPages = {
-  tokyo: "tokyo.html",
-  japan: "tokyo.html",
-  seoul: "seoul.html",
-  korea: "seoul.html",
-  "south korea": "seoul.html",
-  beijing: "beijing.html",
-  china: "beijing.html",
-  sicily: "sicily.html",
-  italy: "sicily.html",
-  switzerland: "switzerland.html",
-  swiss: "switzerland.html"
-};
-
-const searchForm = document.querySelector("#search-form");
-
-if (searchForm) {
-  const searchInput = document.querySelector("#search-input");
-  const searchMessage = document.querySelector("#search-message");
-
-  searchForm.addEventListener("submit", function (event) {
-    // Stop the form from reloading the page
-    event.preventDefault();
-
-    // Clean up what was typed: remove spaces at the ends, make it lowercase
-    const words = searchInput.value.trim().toLowerCase();
-
-    if (words === "") {
-      searchMessage.textContent = "Type a city, e.g. Tokyo";
-    } else if (searchPages[words]) {
-      window.location.href = searchPages[words];
-    } else {
-      searchMessage.textContent = "No trip to \"" + searchInput.value + "\" yet";
-    }
-  });
-
-  // Clear the message when the person starts typing again
-  searchInput.addEventListener("input", function () {
-    searchMessage.textContent = "";
-  });
-}
-
-
 // --- home: trip cards ---
 
 const tripGrid = document.querySelector("#trip-grid");
@@ -194,10 +148,6 @@ if (mainPhoto) {
 
   // Left / right arrow keys also change the photo
   document.addEventListener("keydown", function (event) {
-    // ...but not while typing in the search box
-    if (event.target.tagName === "INPUT") {
-      return;
-    }
     if (event.key === "ArrowLeft") {
       showPhoto(current - 1);
     } else if (event.key === "ArrowRight") {

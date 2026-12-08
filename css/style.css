@@ -12,7 +12,6 @@
   --navy: #23527a;        /* links, buttons */
   --title: #3b7cb0;       /* post titles */
   --teal: #23806f;        /* dates and little headings */
-  --teal-soft: #d6f2ec;
   --post: #d7ecfb;        /* light blue post boxes */
   --soft: #bfe1f8;        /* tabs, chips */
   --cream: #f7fbff;       /* cards inside posts */
@@ -195,40 +194,6 @@ button {
   transform: rotate(-2deg);
 }
 
-/* Search box (city search, see script.js) */
-.search {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.search-input {
-  flex: 1;
-  min-width: 0;
-  padding: 7px 12px;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  background-color: #fff;
-  color: var(--text);
-  font-family: var(--text-font);
-  font-size: 14px;
-}
-
-.search-btn {
-  padding: 6px 14px;
-  border: none;
-  border-radius: 999px;
-  background-color: #2378c0;
-  color: #fff;
-  font-size: 13px;
-}
-
-.search-message {
-  width: 100%;
-  color: #b3261e;
-  font-size: 13px;
-}
-
 
 /* --- Posts (shared by home and city pages) --- */
 
@@ -392,32 +357,6 @@ button {
   display: flex;
   flex-direction: column;
   gap: 18px;
-}
-
-.trip-meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.pill {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 2px 12px 2px 8px;
-  border-radius: 999px;
-  background-color: #fff;
-  font-size: 14px;
-}
-
-.pill .flag {
-  width: 24px;
-  height: 16px;
-}
-
-.pill.blue {
-  background-color: var(--teal-soft);
-  color: var(--teal);
 }
 
 .city-name {
@@ -991,7 +930,6 @@ button {
 /* Clear outline when you move around with the Tab key */
 a:focus-visible,
 button:focus-visible,
-input:focus-visible,
 .photo > img:focus-visible,
 .add-photo:focus-within {
   outline: 3px solid var(--teal);
