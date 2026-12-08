@@ -115,22 +115,35 @@ button {
   color: var(--text);
 }
 
-.nav-actions {
+/* Search box in the nav (city search, see script.js) */
+.search {
+  position: relative;
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
 }
 
-.lang {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 0 8px;
-  color: var(--text-muted);
-  font-weight: 500;
+.search-input {
+  width: 200px;
+  padding: 12px 18px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background-color: var(--surface);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 15px;
 }
 
-/* Round icon buttons (search, add, heart, share ...) */
+.search-message {
+  position: absolute;
+  top: 54px;
+  left: 18px;
+  color: #c2410c;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+/* Round icon buttons (search, heart, share ...) */
 .circle-btn {
   display: flex;
   justify-content: center;
@@ -141,11 +154,6 @@ button {
   border-radius: 50%;
   background-color: var(--surface);
   box-shadow: var(--shadow-soft);
-}
-
-.circle-btn.dark {
-  background-color: var(--ink);
-  box-shadow: var(--shadow-float);
 }
 
 /* Black pill button with an arrow */
@@ -669,6 +677,13 @@ button {
   background-color: #ffe4e8;
 }
 
+/* Little "Link copied!" note next to the share button */
+.share-message {
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 500;
+}
+
 /* Main photo + thumbnails */
 .gallery {
   width: 660px;
@@ -733,6 +748,8 @@ button {
   display: flex;
   gap: 12px;
   margin-top: 16px;
+  overflow-x: auto; /* scroll sideways when photos are added */
+  padding-bottom: 4px;
 }
 
 .thumb {
@@ -758,6 +775,8 @@ button {
 }
 
 .add-photo {
+  flex-shrink: 0;
+  cursor: pointer;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -1060,6 +1079,98 @@ button {
   display: none;
 }
 
+/* Clickable photos in the camera roll open the big viewer */
+.photo > img {
+  cursor: zoom-in;
+}
+
+/* "Photo 1" text inside an empty slot */
+.photo-label {
+  font-size: 15px;
+}
+
+/* ---------- Big photo viewer (lightbox) ---------- */
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  padding: 40px;
+  background-color: rgba(18, 20, 25, 0.9);
+}
+
+/* .hidden must win over display: flex above */
+.lightbox.hidden {
+  display: none;
+}
+
+.lightbox img {
+  max-width: 100%;
+  max-height: 80vh;
+  border-radius: 20px;
+}
+
+.lightbox-caption {
+  color: white;
+  font-weight: 500;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  width: 48px;
+  height: 48px;
+  border: none;
+  border-radius: 50%;
+  background-color: white;
+  font-size: 28px;
+  line-height: 1;
+}
+
+/* ---------- Accessibility helpers ---------- */
+
+/* Clear outline when you move around with the Tab key */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+.photo > img:focus-visible,
+.add-photo:focus-within {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* "Skip to main content" link: hidden until it gets keyboard focus */
+.skip-link {
+  position: absolute;
+  top: -60px;
+  left: 20px;
+  z-index: 200;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background-color: var(--ink);
+  color: white;
+}
+
+.skip-link:focus {
+  top: 20px;
+}
+
+/* Hides an element on screen but keeps it for screen readers / keyboard */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 
 /* ---------- 5. Small screens ---------- */
 
@@ -1074,9 +1185,12 @@ button {
     padding: 0 20px;
   }
 
-  .nav-links,
-  .lang {
+  .nav-links {
     display: none;
+  }
+
+  .search-input {
+    width: 150px;
   }
 
   .container {

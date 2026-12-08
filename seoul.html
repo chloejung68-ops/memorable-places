@@ -7,9 +7,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=2">
 </head>
 <body>
+  <!-- Lets keyboard users jump past the menu -->
+  <a class="skip-link" href="#main">Skip to main content</a>
 
   <!-- ===== Navigation ===== -->
   <header class="nav">
@@ -19,20 +21,25 @@
     </a>
     <nav class="nav-links">
       <a href="index.html">Home</a>
-      <a class="active" href="tokyo.html">Trips</a>
+      <a class="active" aria-current="page" href="tokyo.html">Trips</a>
     </nav>
-    <div class="nav-actions">
-      <span class="lang">
-        <img src="img/icons/globe.svg" alt="" width="18" height="18">
-        English
-        <img src="img/icons/chevron-down.svg" alt="" width="16" height="16">
-      </span>
-      <button class="circle-btn" aria-label="Search"><img src="img/icons/search.svg" alt="" width="20" height="20"></button>
-      <button class="circle-btn dark" aria-label="Add a trip"><img src="img/icons/plus-white.svg" alt="" width="22" height="22"></button>
-    </div>
+    <!-- Search: type a city or country and press Enter (see script.js) -->
+    <form class="search" id="search-form" role="search">
+      <input class="search-input" id="search-input" type="search" placeholder="Search a city…"
+             aria-label="Search a city or country" list="city-list">
+      <datalist id="city-list">
+        <option value="Tokyo"></option>
+        <option value="Seoul"></option>
+        <option value="Beijing"></option>
+        <option value="Sicily"></option>
+        <option value="Switzerland"></option>
+      </datalist>
+      <button class="circle-btn" type="submit" aria-label="Search"><img src="img/icons/search.svg" alt="" width="20" height="20"></button>
+      <p class="search-message" id="search-message" aria-live="polite"></p>
+    </form>
   </header>
 
-  <main class="container">
+  <main class="container" id="main">
     <!-- ===== Breadcrumb ===== -->
     <div class="breadcrumb">
       <a class="back-link" href="index.html">
@@ -80,8 +87,9 @@
             See all photos
             <img src="img/icons/arrow-right-white.svg" alt="" width="18" height="18">
           </a>
-          <button class="circle-btn like-btn" aria-label="Like this trip"><img src="img/icons/heart.svg" alt="" width="18" height="18"></button>
-          <button class="circle-btn" aria-label="Share"><img src="img/icons/share.svg" alt="" width="18" height="18"></button>
+          <button class="circle-btn like-btn" aria-label="Like this trip" aria-pressed="false" data-like-id="seoul-trip"><img src="img/icons/heart.svg" alt="" width="18" height="18"></button>
+          <button class="circle-btn" id="share-btn" aria-label="Copy link to this trip"><img src="img/icons/share.svg" alt="" width="18" height="18"></button>
+          <span class="share-message" id="share-message" aria-live="polite"></span>
         </div>
       </div>
 
@@ -89,9 +97,9 @@
       <div class="gallery">
         <div class="main-photo">
           <img id="main-photo" src="img/places/seoul-1.jpg" alt="Gyeongbokgung Palace">
-          <a class="photo-btn expand-btn" id="expand-photo" href="img/places/seoul-1.jpg" target="_blank" aria-label="Open photo">
+          <button class="photo-btn expand-btn" id="expand-photo" aria-label="View photo larger">
             <img src="img/icons/expand.svg" alt="" width="17" height="17">
-          </a>
+          </button>
           <span class="photo-count">
             <img src="img/icons/image-white.svg" alt="" width="16" height="16">
             <span id="photo-count">1 / 3</span>
@@ -103,10 +111,12 @@
           <button class="thumb active"><img src="img/places/seoul-1.jpg" alt="Gyeongbokgung Palace"></button>
           <button class="thumb"><img src="img/places/seoul-2.jpg" alt="Bukchon Hanok Village"></button>
           <button class="thumb"><img src="img/places/seoul-3.jpg" alt="N Seoul Tower"></button>
-          <div class="add-photo">
+          <!-- Choosing a file adds it to the gallery (see script.js) -->
+          <label class="add-photo">
+            <input class="visually-hidden" id="add-photo-input" type="file" accept="image/*">
             <img src="img/icons/plus-gray.svg" alt="" width="20" height="20">
             Add your photo
-          </div>
+          </label>
         </div>
       </div>
     </section>
@@ -114,10 +124,10 @@
     <!-- ===== Filter tabs ===== -->
     <div class="filter-bar">
       <div class="tabs">
-        <button class="tab active" data-filter="all"><img src="img/icons/grid-white.svg" alt="" width="18" height="18"> All</button>
-        <button class="tab" data-filter="places"><img src="img/icons/landmark.svg" alt="" width="18" height="18"> Places</button>
-        <button class="tab" data-filter="food"><img src="img/icons/utensils.svg" alt="" width="18" height="18"> Food</button>
-        <button class="tab" data-filter="photos"><img src="img/icons/image-gray.svg" alt="" width="18" height="18"> Photos</button>
+        <button class="tab active" aria-pressed="true" data-filter="all"><img src="img/icons/grid-white.svg" alt="" width="18" height="18"> All</button>
+        <button class="tab" aria-pressed="false" data-filter="places"><img src="img/icons/landmark.svg" alt="" width="18" height="18"> Places</button>
+        <button class="tab" aria-pressed="false" data-filter="food"><img src="img/icons/utensils.svg" alt="" width="18" height="18"> Food</button>
+        <button class="tab" aria-pressed="false" data-filter="photos"><img src="img/icons/image-gray.svg" alt="" width="18" height="18"> Photos</button>
       </div>
       <p class="filter-summary">3 places · 3 dishes · photo diary</p>
     </div>
@@ -140,7 +150,7 @@
           <div class="spot-photo">
             <img src="img/places/seoul-1.jpg" alt="Gyeongbokgung Palace">
             <span class="spot-tag">Palace · Heritage</span>
-            <button class="circle-btn like-btn" aria-label="Like Gyeongbokgung Palace"><img src="img/icons/heart.svg" alt="" width="18" height="18"></button>
+            <button class="circle-btn like-btn" aria-label="Like Gyeongbokgung Palace" aria-pressed="false" data-like-id="seoul-gyeongbokgung-palace"><img src="img/icons/heart.svg" alt="" width="18" height="18"></button>
           </div>
           <div class="spot-text">
             <p class="spot-day">DAY 1</p>
@@ -156,7 +166,7 @@
           <div class="spot-photo">
             <img src="img/places/seoul-2.jpg" alt="Bukchon Hanok Village">
             <span class="spot-tag">Village · Walk</span>
-            <button class="circle-btn like-btn" aria-label="Like Bukchon Hanok Village"><img src="img/icons/heart.svg" alt="" width="18" height="18"></button>
+            <button class="circle-btn like-btn" aria-label="Like Bukchon Hanok Village" aria-pressed="false" data-like-id="seoul-bukchon-hanok-village"><img src="img/icons/heart.svg" alt="" width="18" height="18"></button>
           </div>
           <div class="spot-text">
             <p class="spot-day">DAY 2</p>
@@ -172,7 +182,7 @@
           <div class="spot-photo">
             <img src="img/places/seoul-3.jpg" alt="N Seoul Tower">
             <span class="spot-tag">Viewpoint · Night</span>
-            <button class="circle-btn like-btn" aria-label="Like N Seoul Tower"><img src="img/icons/heart.svg" alt="" width="18" height="18"></button>
+            <button class="circle-btn like-btn" aria-label="Like N Seoul Tower" aria-pressed="false" data-like-id="seoul-n-seoul-tower"><img src="img/icons/heart.svg" alt="" width="18" height="18"></button>
           </div>
           <div class="spot-text">
             <p class="spot-day">DAY 3</p>
@@ -241,27 +251,27 @@
           <!-- Empty photo slots, like in the Figma design -->
           <figure class="photo tall">
             <img class="placeholder-icon" src="img/icons/image-light.svg" alt="" width="32" height="32">
-            <figcaption>Photo 1</figcaption>
-            <span class="caption"><img src="img/icons/pin.svg" alt="" width="14" height="14"> Gyeongbokgung Palace · Day 1</span>
+            <span class="photo-label">Photo 1</span>
+            <figcaption class="caption"><img src="img/icons/pin.svg" alt="" width="14" height="14"> Gyeongbokgung Palace · Day 1</figcaption>
           </figure>
           <figure class="photo">
             <img class="placeholder-icon" src="img/icons/image-light.svg" alt="" width="32" height="32">
-            <figcaption>Photo 2</figcaption>
-            <span class="caption"><img src="img/icons/pin.svg" alt="" width="14" height="14"> Bukchon Hanok Village · Day 2</span>
+            <span class="photo-label">Photo 2</span>
+            <figcaption class="caption"><img src="img/icons/pin.svg" alt="" width="14" height="14"> Bukchon Hanok Village · Day 2</figcaption>
           </figure>
           <figure class="photo">
             <img class="placeholder-icon" src="img/icons/image-light.svg" alt="" width="32" height="32">
-            <figcaption>Photo 4</figcaption>
-            <span class="caption"><img src="img/icons/pin.svg" alt="" width="14" height="14"> Little details</span>
+            <span class="photo-label">Photo 4</span>
+            <figcaption class="caption"><img src="img/icons/pin.svg" alt="" width="14" height="14"> Little details</figcaption>
           </figure>
           <figure class="photo">
             <img class="placeholder-icon" src="img/icons/image-light.svg" alt="" width="32" height="32">
-            <figcaption>Photo 3</figcaption>
-            <span class="caption"><img src="img/icons/pin.svg" alt="" width="14" height="14"> N Seoul Tower · Day 3</span>
+            <span class="photo-label">Photo 3</span>
+            <figcaption class="caption"><img src="img/icons/pin.svg" alt="" width="14" height="14"> N Seoul Tower · Day 3</figcaption>
           </figure>
           <figure class="photo">
             <img class="placeholder-icon" src="img/icons/image-light.svg" alt="" width="32" height="32">
-            <figcaption>Photo 5</figcaption>
+            <span class="photo-label">Photo 5</span>
           </figure>
       </div>
     </section>
@@ -287,6 +297,13 @@
     <p class="footer-note">© 2026 · All photos taken on my own trips</p>
   </footer>
 
-  <script src="js/script.js"></script>
+  <!-- Big photo viewer. Hidden until a photo is clicked (see script.js) -->
+  <div class="lightbox hidden" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <button class="lightbox-close" id="lightbox-close" aria-label="Close photo viewer">×</button>
+    <img id="lightbox-img" src="img/places/seoul-1.jpg" alt="">
+    <p class="lightbox-caption" id="lightbox-caption"></p>
+  </div>
+
+  <script src="js/script.js?v=2"></script>
 </body>
 </html>

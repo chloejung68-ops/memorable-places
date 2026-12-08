@@ -3,10 +3,64 @@
 // Small interactions for the home page and the city pages.
 // Every block first checks that its elements exist on the
 // current page, so this one file works on all pages.
+//
+//   1. Search box (every page)
+//   2. Home: map pins, region filter, zoom
+//   3. City: photo gallery + "Add your photo"
+//   4. City: filter tabs
+//   5. City: like buttons (remembered with localStorage)
+//   6. City: share button (copies the link)
+//   7. City: "View all photos" + big photo viewer (lightbox)
 // =========================================================
 
 
-// ---------- HOME: map pins + preview card ----------
+// ---------- 1. Search box (every page) ----------
+
+// Words people might type, and the page each one opens
+const searchPages = {
+  tokyo: "tokyo.html",
+  japan: "tokyo.html",
+  seoul: "seoul.html",
+  korea: "seoul.html",
+  "south korea": "seoul.html",
+  beijing: "beijing.html",
+  china: "beijing.html",
+  sicily: "sicily.html",
+  italy: "sicily.html",
+  switzerland: "switzerland.html",
+  swiss: "switzerland.html"
+};
+
+const searchForm = document.querySelector("#search-form");
+
+if (searchForm) {
+  const searchInput = document.querySelector("#search-input");
+  const searchMessage = document.querySelector("#search-message");
+
+  searchForm.addEventListener("submit", function (event) {
+    // Stop the form from reloading the page
+    event.preventDefault();
+
+    // Clean up what was typed: remove spaces at the ends, make it lowercase
+    const words = searchInput.value.trim().toLowerCase();
+
+    if (words === "") {
+      searchMessage.textContent = "Type a city, e.g. Tokyo";
+    } else if (searchPages[words]) {
+      window.location.href = searchPages[words];
+    } else {
+      searchMessage.textContent = "No trip to “" + searchInput.value + "” yet";
+    }
+  });
+
+  // Clear the message when the person starts typing again
+  searchInput.addEventListener("input", function () {
+    searchMessage.textContent = "";
+  });
+}
+
+
+// ---------- 2. HOME: map pins + preview card ----------
 
 const pins = document.querySelectorAll(".pin");
 const preview = document.querySelector("#pin-preview");
@@ -42,8 +96,12 @@ function selectPin(pin) {
 
 if (preview) {
   for (const pin of pins) {
-    // Hovering a pin shows its preview (clicking still opens the trip page)
+    // Mouse users: hover a pin. Keyboard users: Tab to a pin.
+    // (Clicking still opens the trip page.)
     pin.addEventListener("mouseenter", function () {
+      selectPin(pin);
+    });
+    pin.addEventListener("focus", function () {
       selectPin(pin);
     });
   }
@@ -61,8 +119,10 @@ for (const chip of chips) {
     // Highlight the clicked chip
     for (const c of chips) {
       c.classList.remove("active");
+      c.setAttribute("aria-pressed", "false");
     }
     chip.classList.add("active");
+    chip.setAttribute("aria-pressed", "true");
 
     // Hide pins that are not in the chosen region
     for (const pin of pins) {
@@ -103,14 +163,21 @@ if (mapInner) {
 }
 
 
-// ---------- CITY: hero photo gallery ----------
+// ---------- 3. CITY: hero photo gallery ----------
 
 const mainPhoto = document.querySelector("#main-photo");
-const thumbs = document.querySelectorAll(".thumb");
 const photoCount = document.querySelector("#photo-count");
 let current = 0; // index of the photo that is showing
 
+// The list of thumbnails can grow ("Add your photo"),
+// so we look them up again every time we need them.
+function getThumbs() {
+  return document.querySelectorAll(".thumb");
+}
+
 function showPhoto(index) {
+  const thumbs = getThumbs();
+
   // Wrap around: after the last photo comes the first one again
   if (index < 0) {
     index = thumbs.length - 1;
@@ -125,7 +192,6 @@ function showPhoto(index) {
   mainPhoto.src = thumbImg.src;
   mainPhoto.alt = thumbImg.alt;
   photoCount.textContent = (index + 1) + " / " + thumbs.length;
-  document.querySelector("#expand-photo").href = thumbImg.src;
 
   for (const t of thumbs) {
     t.classList.remove("active");
@@ -133,12 +199,18 @@ function showPhoto(index) {
   thumbs[index].classList.add("active");
 }
 
-if (mainPhoto) {
-  thumbs.forEach(function (thumb, index) {
-    thumb.addEventListener("click", function () {
-      showPhoto(index);
-    });
+// When a thumbnail is clicked, find its position and show that photo
+function addThumbClick(thumb) {
+  thumb.addEventListener("click", function () {
+    const thumbs = Array.from(getThumbs());
+    showPhoto(thumbs.indexOf(thumb));
   });
+}
+
+if (mainPhoto) {
+  for (const thumb of getThumbs()) {
+    addThumbClick(thumb);
+  }
 
   document.querySelector("#prev-photo").addEventListener("click", function () {
     showPhoto(current - 1);
@@ -146,10 +218,57 @@ if (mainPhoto) {
   document.querySelector("#next-photo").addEventListener("click", function () {
     showPhoto(current + 1);
   });
+
+  // Left / right arrow keys also change the photo
+  document.addEventListener("keydown", function (event) {
+    // ...but not while typing in the search box
+    if (event.target.tagName === "INPUT") {
+      return;
+    }
+    if (event.key === "ArrowLeft") {
+      showPhoto(current - 1);
+    } else if (event.key === "ArrowRight") {
+      showPhoto(current + 1);
+    }
+  });
 }
 
 
-// ---------- CITY: filter tabs (All / Places / Food / Photos) ----------
+// ---------- CITY: "Add your photo" ----------
+
+const addPhotoInput = document.querySelector("#add-photo-input");
+
+if (addPhotoInput) {
+  addPhotoInput.addEventListener("change", function () {
+    const file = addPhotoInput.files[0];
+    if (!file) {
+      return; // the person closed the file picker without choosing
+    }
+
+    // Make a temporary web address for the chosen file
+    const photoUrl = URL.createObjectURL(file);
+
+    // Build a new thumbnail: <button class="thumb"><img></button>
+    const newThumb = document.createElement("button");
+    newThumb.className = "thumb";
+    const newImg = document.createElement("img");
+    newImg.src = photoUrl;
+    newImg.alt = "My added photo: " + file.name;
+    newThumb.appendChild(newImg);
+
+    // Put it just before the "Add your photo" tile and show it
+    const addTile = addPhotoInput.closest(".add-photo");
+    addTile.before(newThumb);
+    addThumbClick(newThumb);
+    showPhoto(getThumbs().length - 1);
+
+    // Reset the input so the same file can be chosen again
+    addPhotoInput.value = "";
+  });
+}
+
+
+// ---------- 4. CITY: filter tabs (All / Places / Food / Photos) ----------
 
 const tabs = document.querySelectorAll(".tab");
 const sections = document.querySelectorAll("[data-section]");
@@ -160,8 +279,10 @@ for (const tab of tabs) {
 
     for (const t of tabs) {
       t.classList.remove("active");
+      t.setAttribute("aria-pressed", "false");
     }
     tab.classList.add("active");
+    tab.setAttribute("aria-pressed", "true");
 
     // Show every section for "all", otherwise only the matching one
     for (const section of sections) {
@@ -175,19 +296,71 @@ for (const tab of tabs) {
 }
 
 
-// ---------- CITY: heart (like) buttons ----------
+// ---------- 5. CITY: heart (like) buttons ----------
+// localStorage keeps small pieces of text in the browser,
+// so the hearts are still red after a reload or on the next visit.
 
 const likeButtons = document.querySelectorAll(".like-btn");
 
+// Make one button look liked / not liked
+function showLiked(button, isLiked) {
+  const icon = button.querySelector("img");
+  if (isLiked) {
+    button.classList.add("liked");
+    icon.src = "img/icons/heart-red.svg";
+  } else {
+    button.classList.remove("liked");
+    icon.src = "img/icons/heart.svg";
+  }
+  // Tells screen readers whether the button is "on"
+  button.setAttribute("aria-pressed", isLiked);
+}
+
 for (const button of likeButtons) {
+  const key = "liked-" + button.dataset.likeId;
+
+  // On page load: was this liked before?
+  showLiked(button, localStorage.getItem(key) === "yes");
+
   button.addEventListener("click", function () {
-    // toggle = add the class if missing, remove it if present
-    button.classList.toggle("liked");
+    const isLiked = !button.classList.contains("liked");
+    showLiked(button, isLiked);
+
+    if (isLiked) {
+      localStorage.setItem(key, "yes");
+    } else {
+      localStorage.removeItem(key);
+    }
   });
 }
 
 
-// ---------- CITY: "View all photos" in the camera roll ----------
+// ---------- 6. CITY: share button ----------
+
+const shareButton = document.querySelector("#share-btn");
+
+if (shareButton) {
+  const shareMessage = document.querySelector("#share-message");
+
+  shareButton.addEventListener("click", function () {
+    // Copy this page's address to the clipboard
+    navigator.clipboard.writeText(window.location.href)
+      .then(function () {
+        shareMessage.textContent = "Link copied!";
+      })
+      .catch(function () {
+        shareMessage.textContent = "Couldn’t copy — use the address bar";
+      });
+
+    // Hide the message again after 2 seconds
+    setTimeout(function () {
+      shareMessage.textContent = "";
+    }, 2000);
+  });
+}
+
+
+// ---------- 7. CITY: "View all photos" in the camera roll ----------
 
 const viewAllButton = document.querySelector("#view-all");
 const photoGrid = document.querySelector(".photo-grid");
@@ -202,6 +375,77 @@ if (viewAllButton && photoGrid) {
       label.textContent = "Show fewer photos";
     } else {
       label.textContent = "View all photos";
+    }
+  });
+}
+
+
+// ---------- CITY: big photo viewer (lightbox) ----------
+
+const lightbox = document.querySelector("#lightbox");
+
+if (lightbox) {
+  const lightboxImg = document.querySelector("#lightbox-img");
+  const lightboxCaption = document.querySelector("#lightbox-caption");
+  const closeButton = document.querySelector("#lightbox-close");
+  let lastFocused = null; // where to send keyboard focus after closing
+
+  function openLightbox(src, alt, caption) {
+    lastFocused = document.activeElement;
+    lightboxImg.src = src;
+    lightboxImg.alt = alt;
+    lightboxCaption.textContent = caption;
+    lightbox.classList.remove("hidden");
+    closeButton.focus();
+  }
+
+  function closeLightbox() {
+    lightbox.classList.add("hidden");
+    if (lastFocused) {
+      lastFocused.focus();
+    }
+  }
+
+  // Expand button on the big gallery photo
+  document.querySelector("#expand-photo").addEventListener("click", function () {
+    openLightbox(mainPhoto.src, mainPhoto.alt, mainPhoto.alt);
+  });
+
+  // Every real photo in the camera roll (empty slots have no photo)
+  const rollPhotos = document.querySelectorAll(".photo > img:not(.placeholder-icon)");
+
+  for (const img of rollPhotos) {
+    img.tabIndex = 0; // lets keyboard users reach the photo with Tab
+
+    // Use the figcaption text if the photo has one
+    const figcaption = img.parentElement.querySelector("figcaption");
+    let caption = img.alt;
+    if (figcaption) {
+      caption = figcaption.textContent.trim();
+    }
+
+    img.addEventListener("click", function () {
+      openLightbox(img.src, img.alt, caption);
+    });
+    img.addEventListener("keydown", function (event) {
+      if (event.key === "Enter") {
+        openLightbox(img.src, img.alt, caption);
+      }
+    });
+  }
+
+  // Close with the × button, a click on the dark background, or Esc
+  closeButton.addEventListener("click", closeLightbox);
+
+  lightbox.addEventListener("click", function (event) {
+    if (event.target === lightbox) {
+      closeLightbox();
+    }
+  });
+
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" && !lightbox.classList.contains("hidden")) {
+      closeLightbox();
     }
   });
 }
