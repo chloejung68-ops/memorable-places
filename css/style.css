@@ -365,13 +365,6 @@ button {
   line-height: 1.4;
 }
 
-.hero-buttons {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
-}
-
 /* white pill button with an arrow */
 .btn-primary {
   display: inline-flex;
@@ -388,30 +381,6 @@ button {
 
 .btn-primary:hover {
   background-color: #eef7ff;
-}
-
-/* round icon buttons (heart, share) */
-.circle-btn {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: 42px;
-  height: 42px;
-  border: 2px solid var(--line);
-  border-radius: 50%;
-  background-color: #fff;
-}
-
-/* Heart button turns red when "liked" (see script.js) */
-.like-btn.liked {
-  background-color: #ffe4e8;
-}
-
-/* Little "Link copied!" note next to the share button */
-.share-message {
-  color: var(--teal);
-  font-family: var(--hand-font);
-  font-size: 16px;
 }
 
 /* Main photo + thumbnails */
@@ -631,14 +600,6 @@ button {
   border-radius: 999px;
   background-color: #fff;
   font-size: 12px;
-}
-
-.spot-photo .like-btn {
-  position: absolute;
-  top: 8px;
-  right: 8px;
-  width: 34px;
-  height: 34px;
 }
 
 .spot-text {
