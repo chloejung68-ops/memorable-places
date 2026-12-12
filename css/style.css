@@ -469,22 +469,6 @@ button {
   opacity: 1;
 }
 
-.add-photo {
-  flex-shrink: 0;
-  cursor: pointer;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  width: 120px;
-  height: 80px;
-  border: 2px dashed var(--blue-dark);
-  background-color: var(--cream);
-  color: var(--navy);
-  font-family: var(--hand-font);
-  font-size: 15px;
-}
-
 /* Filter tabs: All / Places / Food / Photos */
 .filter-bar {
   display: flex;
@@ -847,8 +831,7 @@ button {
 /* Clear outline when you move around with the Tab key */
 a:focus-visible,
 button:focus-visible,
-.photo > img:focus-visible,
-.add-photo:focus-within {
+.photo > img:focus-visible {
   outline: 3px solid var(--teal);
   outline-offset: 3px;
 }
@@ -944,8 +927,7 @@ button:focus-visible,
     height: 240px;
   }
 
-  .thumb,
-  .add-photo {
+  .thumb {
     width: 96px;
     height: 66px;
   }

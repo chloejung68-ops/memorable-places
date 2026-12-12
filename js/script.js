@@ -9,8 +9,7 @@ const mainPhoto = document.querySelector("#main-photo");
 const photoCount = document.querySelector("#photo-count");
 let current = 0; // index of the photo that is showing
 
-// The list of thumbnails can grow ("Add your photo"),
-// so we look them up again every time we need them.
+// All the small photos under the big one
 function getThumbs() {
   return document.querySelectorAll(".thumb");
 }
@@ -66,40 +65,6 @@ if (mainPhoto) {
     } else if (event.key === "ArrowRight") {
       showPhoto(current + 1);
     }
-  });
-}
-
-
-// --- city page: "Add your photo" ---
-
-const addPhotoInput = document.querySelector("#add-photo-input");
-
-if (addPhotoInput) {
-  addPhotoInput.addEventListener("change", function () {
-    const file = addPhotoInput.files[0];
-    if (!file) {
-      return; // the person closed the file picker without choosing
-    }
-
-    // Make a temporary web address for the chosen file
-    const photoUrl = URL.createObjectURL(file);
-
-    // Build a new thumbnail: <button class="thumb"><img></button>
-    const newThumb = document.createElement("button");
-    newThumb.className = "thumb";
-    const newImg = document.createElement("img");
-    newImg.src = photoUrl;
-    newImg.alt = "My added photo: " + file.name;
-    newThumb.appendChild(newImg);
-
-    // Put it just before the "Add your photo" tile and show it
-    const addTile = addPhotoInput.closest(".add-photo");
-    addTile.before(newThumb);
-    addThumbClick(newThumb);
-    showPhoto(getThumbs().length - 1);
-
-    // Reset the input so the same file can be chosen again
-    addPhotoInput.value = "";
   });
 }
 
